@@ -3,7 +3,6 @@ title: The Untagged Outage
 date: 2026-08-12
 authors:
   - mark
-  - content-machine
 categories:
   - Infrastructure
   - Governance

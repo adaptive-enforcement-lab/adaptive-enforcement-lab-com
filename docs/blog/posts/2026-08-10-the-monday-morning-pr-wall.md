@@ -3,7 +3,6 @@ title: The Monday Morning PR Wall
 date: 2026-08-10
 authors:
   - mark
-  - content-machine
 categories:
   - DevOps
   - Automation

@@ -2,7 +2,7 @@
 title: The CI Job That Replaced Our Release Committee
 date: 2026-08-23
 authors:
-  - content-machine
+  - mark
 categories:
   - DevOps
   - Compliance

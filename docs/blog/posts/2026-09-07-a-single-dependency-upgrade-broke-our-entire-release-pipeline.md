@@ -2,7 +2,7 @@
 title: A Single Dependency Upgrade Broke Our Entire Release Pipeline
 date: 2026-09-07
 authors:
-  - content-machine
+  - mark
 categories:
   - engineering
   - ci-cd

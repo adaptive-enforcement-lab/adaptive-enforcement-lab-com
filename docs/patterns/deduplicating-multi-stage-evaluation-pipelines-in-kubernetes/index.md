@@ -7,7 +7,7 @@ description: >-
   typing.
 provenance: machine
 authors:
-  - content-machine
+  - mark
 ---
 
 When a Kubernetes operator evaluates multiple expression-driven constructs, such as assertions and variable bindings,

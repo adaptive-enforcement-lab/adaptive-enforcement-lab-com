@@ -3,7 +3,6 @@ title: From 220 Lines of Debt to a Single CI Template
 date: 2026-09-10
 authors:
   - mark
-  - content-machine
 categories:
   - DevOps
   - CI/CD
