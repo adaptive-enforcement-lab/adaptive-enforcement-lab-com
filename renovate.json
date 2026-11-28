@@ -17,6 +17,16 @@
         "FROM\\s+(?<depName>[a-z0-9][a-z0-9._/-]*):(?<currentValue>[\\w][\\w.-]*)"
       ],
       "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Binary version input of the readability action, marked by a renovate comment. The digits are captured without the v prefix so the value matches the action's version comment.",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.*\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>[^\\s]+)\\s+version: v(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ]
     }
   ],
   "packageRules": [
@@ -27,6 +37,13 @@
       ],
       "extractVersion": "^v?(?<version>\\d+\\.\\d+\\.\\d+)$",
       "versioning": "regex:^v?(?<major>\\d+)(\\.(?<minor>\\d+)\\.(?<patch>\\d+))?$"
+    },
+    {
+      "description": "Move the readability action SHA and its binary version input in one PR, so the downloaded binary always matches the pinned action release",
+      "matchPackageNames": [
+        "adaptive-enforcement-lab/readability"
+      ],
+      "groupName": "readability"
     },
     {
       "description": "template-library examples deliberately reference deprecated images to demonstrate what policies block",
