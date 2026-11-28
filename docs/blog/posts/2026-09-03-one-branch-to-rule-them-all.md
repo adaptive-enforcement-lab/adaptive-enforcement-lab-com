@@ -3,7 +3,6 @@ title: One Branch to Rule Them All
 date: 2026-09-03
 authors:
   - mark
-  - content-machine
 categories:
   - engineering
   - go

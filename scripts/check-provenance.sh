@@ -6,9 +6,9 @@
 #      `provenance:` key: human, human_edited or machine.
 #   2. A file whose first commit (following renames, not copies) is by the content-machine
 #      bot identity may not claim `human`.
-#   3. Blog posts list the authors their provenance implies:
-#      human -> mark; human_edited -> mark, content-machine;
-#      machine -> content-machine.
+#   3. The public author is always mark: blog posts list exactly
+#      `authors: [mark]` whatever their provenance, any other page that
+#      lists authors lists only mark, and no page lists content-machine.
 #
 # Rule 2 reads git history, so CI needs a full clone (fetch-depth: 0).
 
@@ -58,14 +58,6 @@ authors() {
     ' | tr -d "'" | sort | paste -sd, -
 }
 
-expected_authors() {
-    case "$1" in
-        human) echo "$HUMAN_AUTHOR" ;;
-        human_edited) printf '%s\n%s\n' "$HUMAN_AUTHOR" "$MACHINE_AUTHOR" | sort | paste -sd, - ;;
-        machine) echo "$MACHINE_AUTHOR" ;;
-    esac
-}
-
 # Author of the commit that first added a file, following renames only.
 # `git log --follow` also follows copies, which ties a new page to any
 # similar older page, so renames are traced one add commit at a time.
@@ -107,13 +99,12 @@ check_file() {
             ;;
     esac
 
-    if [[ "$file" == docs/blog/posts/* ]]; then
-        local got want
-        got=$(authors <<<"$fm")
-        want=$(expected_authors "$provenance")
-        if [[ "$got" != "$want" ]]; then
-            fail "$file" "provenance '$provenance' needs authors [$want], found [$got]"
-        fi
+    local got
+    got=$(authors <<<"$fm")
+    if [[ ",$got," == *",$MACHINE_AUTHOR,"* ]]; then
+        fail "$file" "lists '$MACHINE_AUTHOR' as an author; the public author is $HUMAN_AUTHOR only"
+    elif [[ -n "$got" || "$file" == docs/blog/posts/* ]] && [[ "$got" != "$HUMAN_AUTHOR" ]]; then
+        fail "$file" "needs authors [$HUMAN_AUTHOR], found [$got]"
     fi
 
     if [[ $IN_GIT -eq 1 && "$provenance" == "human" ]]; then

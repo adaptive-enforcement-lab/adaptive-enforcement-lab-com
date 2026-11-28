@@ -100,17 +100,19 @@ Opening hook paragraph - appears in RSS feed.
 
 ### Provenance
 
-Human work and machine drafts stay apart. Every page under `docs/` (except `docs/includes/`) carries a `provenance` key in its frontmatter:
+The public author of every page is `mark`. The content-machine pipeline never appears as an author or co-author on the published site.
+Its involvement is recorded internally, in git history, pull requests, the changelog and the `provenance` frontmatter key. Every page under `docs/` (except `docs/includes/`) carries that key:
 
-- `human`: written by a human. Blog posts list `authors: [mark]`.
-- `human_edited`: drafted by the content-machine pipeline, then edited by a human. Blog posts list `mark` and `content-machine`.
-- `machine`: drafted by the content-machine pipeline and merged without human edits. Blog posts list only `content-machine`.
+- `human`: written by a human.
+- `human_edited`: drafted by the content-machine pipeline, then edited by a human.
+- `machine`: drafted by the content-machine pipeline and merged without human edits.
 
-Pages marked `machine` or `human_edited` render a one-line note above the content. The blog's author pages separate the two authors; URLs do not change.
+Whatever the value, blog posts list `authors: [mark]`, and any other page that lists authors lists only `mark`. The site does not render the `provenance` value: no byline, author page, note, feed entry or metadata shows it to a reader.
 
 Machine drafts arrive as `machine`. The reviewer keeps that label or changes it to `human_edited` before merging, after reading the edit ratio between the pipeline's commit and the PR head.
 
-`scripts/check-provenance.sh` runs as a pre-commit hook and in CI. It fails a page with no or an unknown `provenance` value, a blog post whose authors do not match its provenance, and a file that claims `human` although its first commit (renames followed) is by `ael-content-machine[bot]`.
+`scripts/check-provenance.sh` runs as a pre-commit hook and in CI. It fails a page with no or an unknown `provenance` value, a page that lists `content-machine` as an author,
+a blog post whose authors are not exactly `[mark]`, and a file that claims `human` although its first commit (renames followed) is by `ael-content-machine[bot]`.
 
 ## Pre-commit Hooks
 

@@ -3,7 +3,6 @@ title: Operator RBAC from Code Markers
 date: 2026-08-10
 authors:
   - mark
-  - content-machine
 categories:
   - kubernetes
   - operators

@@ -3,7 +3,6 @@ title: The Cold Sweat Deploy
 date: 2026-08-09
 authors:
   - mark
-  - content-machine
 categories:
   - gitops
   - kubernetes

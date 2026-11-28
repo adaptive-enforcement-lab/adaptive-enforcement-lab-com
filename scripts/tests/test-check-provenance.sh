@@ -64,20 +64,34 @@ assert_exit 0 "human guide passes; body code is not frontmatter" "$SCRIPT" "$gui
 write_page "docs/includes/snippet.md" '*[CI]: Continuous Integration'
 assert_exit 0 "docs/includes is exempt" "$SCRIPT" "docs/includes/snippet.md"
 
-write_page "$post" '---' 'title: Post' 'provenance: machine' 'authors:' '  - mark' '---'
-assert_exit 1 "machine post listing mark fails" "$SCRIPT" "$post"
+for prov in human human_edited machine; do
+    write_page "$post" '---' 'title: Post' "provenance: $prov" 'authors:' '  - mark' '---'
+    assert_exit 0 "$prov post listing mark passes" "$SCRIPT" "$post"
 
-write_page "$post" '---' 'title: Post' 'provenance: machine' 'authors:' '  - content-machine' '---'
-assert_exit 0 "machine post listing content-machine passes" "$SCRIPT" "$post"
+    write_page "$post" '---' 'title: Post' "provenance: $prov" 'authors:' '  - content-machine' '---'
+    assert_exit 1 "$prov post listing content-machine fails" "$SCRIPT" "$post"
 
-write_page "$post" '---' 'title: Post' 'provenance: human_edited' 'authors: [content-machine, mark]' '---'
-assert_exit 0 "human_edited post with inline authors passes" "$SCRIPT" "$post"
+    write_page "$post" '---' 'title: Post' "provenance: $prov" 'authors: [content-machine, mark]' '---'
+    assert_exit 1 "$prov post co-listing content-machine fails" "$SCRIPT" "$post"
+done
 
-write_page "$post" '---' 'title: Post' 'provenance: human_edited' 'authors:' '  - mark' '---'
-assert_exit 1 "human_edited post without content-machine fails" "$SCRIPT" "$post"
+write_page "$post" '---' 'title: Post' 'provenance: machine' 'authors: [mark]' '---'
+assert_exit 0 "inline authors [mark] passes" "$SCRIPT" "$post"
+
+write_page "$post" '---' 'title: Post' 'provenance: machine' '---'
+assert_exit 1 "post without authors fails" "$SCRIPT" "$post"
+
+write_page "$post" '---' 'title: Post' 'provenance: human' 'authors:' '  - someone-else' '---'
+assert_exit 1 "post listing another author fails" "$SCRIPT" "$post"
+
+write_page "$guide" '---' 'title: Guide' 'provenance: machine' 'authors:' '  - content-machine' '---'
+assert_exit 1 "non-blog page listing content-machine fails" "$SCRIPT" "$guide"
+
+write_page "$guide" '---' 'title: Guide' 'provenance: machine' 'authors:' '  - mark' '---'
+assert_exit 0 "non-blog page listing mark passes" "$SCRIPT" "$guide"
 
 # First-commit rule: the bot creates the post, a human renames it.
-write_page "$post" '---' 'title: Post' 'provenance: machine' 'authors:' '  - content-machine' '---' '' 'Body text that survives the rename.'
+write_page "$post" '---' 'title: Post' 'provenance: machine' 'authors:' '  - mark' '---' '' 'Body text that survives the rename.'
 commit_as "ael-content-machine[bot]" "draft"
 renamed="docs/blog/posts/2026-01-01-renamed.md"
 git mv "$post" "$renamed"
@@ -86,7 +100,7 @@ commit_as "Human Editor" "rename"
 write_page "$renamed" '---' 'title: Post' 'provenance: human' 'authors:' '  - mark' '---' '' 'Body text that survives the rename.'
 assert_exit 1 "bot-first file claiming human fails across a rename" "$SCRIPT" "$renamed"
 
-write_page "$renamed" '---' 'title: Post' 'provenance: human_edited' 'authors:' '  - mark' '  - content-machine' '---' '' 'Body text that survives the rename.'
+write_page "$renamed" '---' 'title: Post' 'provenance: human_edited' 'authors:' '  - mark' '---' '' 'Body text that survives the rename.'
 assert_exit 0 "bot-first file claiming human_edited passes" "$SCRIPT" "$renamed"
 
 human_guide="docs/build/human/index.md"

@@ -3,7 +3,6 @@ title: The Verified Layout That Wasn't
 date: 2026-09-04
 authors:
   - mark
-  - content-machine
 categories:
   - architecture
   - documentation

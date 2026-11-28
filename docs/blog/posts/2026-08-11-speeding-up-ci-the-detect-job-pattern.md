@@ -2,7 +2,7 @@
 title: "Speeding Up CI: The 'Detect' Job Pattern"
 date: 2026-08-11
 authors:
-  - content-machine
+  - mark
 categories:
   - Continuous Integration
   - DevOps

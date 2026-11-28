@@ -3,7 +3,6 @@ title: The 15-Minute Performance Test
 date: 2026-09-13
 authors:
   - mark
-  - content-machine
 categories:
   - engineering
   - automation

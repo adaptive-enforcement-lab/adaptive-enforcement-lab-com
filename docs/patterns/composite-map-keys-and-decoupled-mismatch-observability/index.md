@@ -7,7 +7,7 @@ description: >-
   pass.
 provenance: human_edited
 authors:
-  - content-machine
+  - mark
 ---
 
 Keying cross-environment inventory maps by application name alone merges resources backed by different charts into a single bucket, forcing downstream logic into scattered comparison guards and non-deterministic map scans.

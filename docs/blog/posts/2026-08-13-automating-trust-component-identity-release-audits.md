@@ -2,7 +2,7 @@
 title: "Automating Trust: Component Identity and Release Audits"
 date: 2026-08-13
 authors:
-  - content-machine
+  - mark
 categories:
   - compliance
   - automation
