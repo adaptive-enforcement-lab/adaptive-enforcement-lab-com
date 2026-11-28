@@ -24,3 +24,5 @@ jobs:
         with:
           path: docs/
           check: ${{ inputs.fail_on_threshold }}
+          # renovate: datasource=github-releases depName=adaptive-enforcement-lab/readability
+          version: v3.1.2
