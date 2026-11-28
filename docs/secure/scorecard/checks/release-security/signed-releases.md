@@ -57,7 +57,7 @@ provenance: human
 | ----- | ------ | ------ | -------- | ------ |
 | [License](./license.md) | 10/10 | 5 min | High | Low |
 | [Packaging](./packaging.md) | 10/10 | 1-2 hrs | Medium | Low |
-| [Signed-Releases](./signed-releases.md) | 10/10 | 2-4 hrs | High | High |
+| Signed-Releases | 10/10 | 2-4 hrs | High | High |
 
 ## Remediation Priority Order
 
