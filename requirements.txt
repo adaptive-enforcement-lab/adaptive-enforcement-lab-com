@@ -1,7 +1,8 @@
 mkdocs-material
 pillow
 cairosvg
-# pinned below 1.18.0: 1.18.0+ added an unverified "properdocs" runtime dependency (supply-chain concern)
-mkdocs-rss-plugin<1.20.1
-# pinned below 1.2.3: 1.2.3+ added an unverified "properdocs" runtime dependency (supply-chain concern)
-mkdocs-redirects<1.2.4
+# 1.18.0 to 1.19.0 require the unverified "properdocs" package (supply-chain concern); 1.20.0 made it an optional extra.
+# Held at 1.20.0: check the metadata of a newer version before raising the bound.
+mkdocs-rss-plugin>=1.20.0,<1.20.1
+# 1.2.3 requires the unverified "properdocs" package (supply-chain concern); 1.2.2 is the last version without it.
+mkdocs-redirects<1.2.3
