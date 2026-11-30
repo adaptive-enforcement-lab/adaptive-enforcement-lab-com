@@ -5,7 +5,7 @@ description: >-
   A composite key, combining application name and packaging chart, prevents
   incorrect merges during automated promotions and ensures accurate selection
   of promotion candidates across environments.
-provenance: machine
+provenance: human_edited
 ---
 Employing a composite key made of an application's name and its packaging chart
 identifier is the most reliable method for uniquely identifying a deployable
@@ -43,7 +43,7 @@ identifier for an application in the central `Application Inventory Map` became
 a composite key combining both the application's `name` and its `package chart
 identifier`.
 
-This `AppKey{Name, Chart}` structure makes it impossible for the system to
+This `CompositeKey{Name, Chart}` structure makes it impossible for the system to
 confuse two applications that happen to share a name but are based on different
 underlying packages. At data-collection time, a same-named application deployed
 from two different charts is correctly bucketed into two separate, distinct
@@ -54,7 +54,7 @@ fundamental separation.
 
 The implementation resides within the platform's `deployment automation toolkit`.
 The logic that builds the `Application Inventory Map` was updated to key its
-central map object on the new composite `AppKey` struct.
+central map object on the new `CompositeKey` struct.
 
 When the toolkit scans environments, it now extracts both the application
 controller's resource name and the name of the packaging chart it depends on.
@@ -104,7 +104,7 @@ would create unnecessary friction.
 
 !!!tip
 To maintain backward compatibility and ease adoption, the `Application Inventory
-Map` provides a helper method, `ByAppName()`. This function flattens the detailed,
+Map` provides a helper method, `FlattenByName()`. This function flattens the detailed,
 composite-keyed map into a simpler view keyed only by application name. This
 provides a stable interface for legacy tools while allowing new, context-aware
 tools to benefit from the more precise data model.
@@ -117,7 +117,7 @@ shown side-by-side.
 
 | Aspect | Single Key Model (`appName`) | Composite Key Model (`appName`, `chart`) |
 | --- | --- | --- |
-| **Data Structure** | `map[string]ApplicationState` | `map[AppKey]ApplicationState` |
+| **Data Structure** | `map[string]ApplicationState` | `map[CompositeKey]ApplicationState` |
 | **Handling Migrations** | Ambiguous. Sees `app-A` (v1 chart) and `app-A` (v2 chart) as the same entity, leading to incorrect version comparisons. | Unambiguous. Sees two distinct entities, `(app-A, v1-chart)` and `(app-A, v2-chart)`. No comparison is possible. |
 | **Risk Profile** | High risk of invalid promotion proposals during any chart refactoring or migration. Requires complex, brittle guard rails. | Low risk. The data model structurally prevents invalid cross-chart comparisons. |
 | **Code Complexity** | Pushes complexity to consumers, which must perform their own validation checks before acting on the data. | Centralizes complexity in the data model, providing a safe and simple view to consumers. |
