@@ -9,6 +9,7 @@ provenance: human
 !!! tip "Key Insight"
     Fuzzing ROI depends on codebase complexity and risk tolerance.
 
+```markdown
 ## Fuzzing Assessment
 
 **Status**: Not implemented
@@ -31,8 +32,8 @@ fuzzing will be re-evaluated.
 
 **Decision date**: 2026-01-02
 **Next review**: 2026-07-01
+```
 
-```bash
 ### When to Implement Fuzzing
 
 If you parse untrusted input, invest in fuzzing:
@@ -73,8 +74,8 @@ jobs:
         with:
           name: fuzzing-crashes
           path: crash-*
+```
 
-```bash
 **Time investment**: 1-3 days initial setup, ongoing CI time cost.
 
 ---
@@ -106,7 +107,7 @@ If you decide to pursue the badge, see our [fast-track guide](../checks/security
 - **Silver level**: 8-12 hours (additional documentation and process)
 - **Gold level**: 20+ hours (comprehensive security program)
 
-**Most projects stop at Passing** - it signals good practices without gold-plating.
+**Most projects stop at Passing**: it signals good practices without gold-plating.
 
 ### Skipping the Badge
 
@@ -150,8 +151,8 @@ This is an internal tool with no external users. The questionnaire process
 (6-8 hours) provides no security benefit beyond the practices we already follow.
 
 **Decision date**: 2026-01-02
+```
 
-```bash
 ---
 
 ## Controversial Check: Auto-Merge for Dependencies
@@ -176,8 +177,8 @@ Auto-Merge Enabled:
 ✅ Dependencies stay current
 ✅ CI verification instead of human review
 ❌ No human eyes on changes
+```
 
-```bash
 ### Decision Matrix
 
 | Update Type | Human Review | Auto-Merge | Rationale |
@@ -228,8 +229,8 @@ Auto-Merge Enabled:
     }
   ]
 }
+```
 
-```bash
 **Result**:
 
 - Security patches: Auto-merged within hours
@@ -303,7 +304,7 @@ as a SAST tool, though it serves the same purpose.
 
       run: cargo audit
 
-    ```bash
+    ```
 **Decision**: Accept 0/10 Scorecard score. Our SAST implementation is equivalent
 to CodeQL for other languages, but Scorecard doesn't recognize Rust-specific tools.
 
@@ -311,8 +312,8 @@ to CodeQL for other languages, but Scorecard doesn't recognize Rust-specific too
 
 **Decision date**: 2026-01-02
 **Review date**: 2026-07-01
+```
 
-```bash
 ---
 
 ## Documentation Template: Comprehensive Exceptions
@@ -370,3 +371,4 @@ SHA pinning causes authentication failures.
 **Review frequency**: Annually
 
 ---
+```
