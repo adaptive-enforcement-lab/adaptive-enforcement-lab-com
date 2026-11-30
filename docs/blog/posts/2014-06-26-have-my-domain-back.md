@@ -6,7 +6,7 @@ authors:
 categories:
   - Operations
 description: >-
-  Describing the race against time when failing to adhere to data quality guidelines.
+  I ignored it and thought it was one of the many spam emails I receive daily, as I didn't know of nominet at this moment.
 slug: have-my-domain-back
 provenance: human
 ---
