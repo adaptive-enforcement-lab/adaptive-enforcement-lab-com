@@ -23,6 +23,27 @@ overrides:
       max_ari: 18
       min_ease: 20
 
+  # Original posts published word for word: no admonition required.
+  # All other blog thresholds still apply.
+  - path: docs/blog/posts/2014-06-26-have-my-domain-back.md
+    thresholds:
+      max_grade: 12
+      max_ari: 12
+      min_ease: 0
+      min_admonitions: -1
+  - path: docs/blog/posts/2021-03-01-footnotes-apologies.md
+    thresholds:
+      max_grade: 12
+      max_ari: 12
+      min_ease: 0
+      min_admonitions: -1
+  - path: docs/blog/posts/2021-05-02-this-website-is-an-open-book.md
+    thresholds:
+      max_grade: 12
+      max_ari: 12
+      min_ease: 0
+      min_admonitions: -1
+
   # Blog posts: MIL-STD-38784 level (accessible to broader audience)
   # Note: Blog posts don't need min_ease enforcement (narrative style varies)
   - path: docs/blog/
