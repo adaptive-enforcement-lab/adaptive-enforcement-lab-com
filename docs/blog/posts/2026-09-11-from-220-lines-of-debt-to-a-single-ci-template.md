@@ -97,7 +97,7 @@ command and uses its output.
 
 ## The Big Migration: A Case Study
 
-The commit that inspired this post (SHA `0eb07f99`) is a perfect example of the
+The commit that inspired this post is a perfect example of the
 migration process. The repository, `sandbox-service`, was using a pipeline
 template from January 2025 (version 1.0.2). It was a relic, full of the exact
 patterns we wanted to eliminate.

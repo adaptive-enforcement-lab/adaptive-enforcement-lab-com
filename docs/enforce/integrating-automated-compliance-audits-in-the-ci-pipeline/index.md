@@ -14,7 +14,7 @@ By defining compliance checks in version-controlled workflows, teams can move fr
 ## Isolate Audits into Single-Purpose Workflows
 
 Instead of a single, monolithic validation script, effective compliance automation relies on creating discrete, single-purpose audit workflows. This approach, where each workflow addresses a specific compliance concern, offers greater clarity, easier maintenance, and more precise failure analysis.
-For example, a `release-process-compliance.yml` can focus solely on the mechanics of a release, while a separate `component-identity-compliance.yml` can verify the integrity of the artifacts themselves.
+For example, a `release-check.yml` can focus solely on the mechanics of a release, while a separate `identity-check.yml` can verify the integrity of the artifacts themselves.
 This modularity allows for targeted execution and makes the system more adaptable as new compliance requirements emerge.
 
 ## Define Triggers for Continuous Validation

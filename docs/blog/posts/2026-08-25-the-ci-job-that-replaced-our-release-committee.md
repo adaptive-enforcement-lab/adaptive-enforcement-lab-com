@@ -8,12 +8,12 @@ categories:
   - Compliance
   - CI/CD
 description: >-
-  The Tuesday 10 AM release-review meeting was gone. In its place was a single, green checkmark in a pull request: `release-process-compliance: success`.
+  The Tuesday 10 AM release-review meeting was gone. In its place was a single, green checkmark in a pull request: `release-check: success`.
 slug: ci-job-replaced-release-committee
 provenance: machine
 ---
 
-The Tuesday 10 AM release-review meeting was gone. In its place was a single, green checkmark in a pull request: `release-process-compliance: success`.
+The Tuesday 10 AM release-review meeting was gone. In its place was a single, green checkmark in a pull request: `release-check: success`.
 No more checklists in a wiki, no more cross-referencing tickets, no more asking, "Did someone remember to update the changelog?" That single, automated check confirmed it all.
 
 <!-- more -->
@@ -44,7 +44,7 @@ We decided right then to stop policing people and start policing the process its
 
 ## Our First Check: A Simple Assertion
 
-We didn't try to boil the ocean. Our first step, embodied in a commit simply titled `add release process compliance audit`, was to build one automated check. We started with the most painful and error-prone part of our manual process: release notes.
+We didn't try to boil the ocean. Our first step, embodied in one small commit, was to build one automated check. We started with the most painful and error-prone part of our manual process: release notes.
 
 Our rule was simple: every release must have an updated `CHANGELOG.md`. It was a rule we broke constantly.
 
@@ -59,7 +59,7 @@ It wasn't a manager nagging them in a meeting; it was an impartial, automated ga
 
 ## From Script to Policy-as-Code
 
-That small success gave us momentum. We saw that we could translate our wiki-based checklist into executable policy. The initial script grew into a comprehensive `release-process-compliance.yml` workflow. This wasn't just a linter; it was an auditor, codified and automated.
+That small success gave us momentum. We saw that we could translate our wiki-based checklist into executable policy. The initial script grew into a comprehensive `release-check.yml` workflow. This wasn't just a linter; it was an auditor, codified and automated.
 
 We held a series of workshops where we took every line item from our old manual checklist and asked, "How can the CI pipeline verify this for us?"
 
@@ -71,12 +71,12 @@ Each rule became a step in our YAML file. The 44 lines of that initial commit la
 
 ## Codifying Component Identity
 
-Soon after, we expanded this concept with another check: `component-identity-compliance.yml`.
+Soon after, we expanded this concept with another check: `identity-check.yml`.
 As our architecture grew more complex, ensuring every deployable service, library, and function had a clear, traceable identity became critical.
 
 This new workflow enforced another set of rules:
 
--   Every component must have a `component-info.json` file.
+-   Every component must have a `metadata.json` file.
 -   This file must contain a valid semantic version number.
 -   It must declare a clear owner team.
 -   It must list the software bill-of-materials (SBOM) for its dependencies.
@@ -101,7 +101,7 @@ The most profound change was in our relationship with auditors.
 Our old process involved a frantic, backward-looking search for evidence.
 We'd pull up meeting notes, ticket histories, and email threads to prove we'd followed our own policies.
 
-Now, the conversation is different. We don't show them a wiki page; we show them the `release-process-compliance.yml` file. The policy is the code.
+Now, the conversation is different. We don't show them a wiki page; we show them the `release-check.yml` file. The policy is the code.
 
 The evidence is no longer a collection of screenshots and links. It's the log output of the CI job itself.
 Every green checkmark on a merged pull request is an immutable, timestamped record that every single compliance rule was met.
