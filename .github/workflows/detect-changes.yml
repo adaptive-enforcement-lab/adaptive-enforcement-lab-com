@@ -39,6 +39,7 @@ jobs:
             docs:
               - docs/**
               - mkdocs.yml
+              - requirements.txt
               - overrides/**
             workflows:
               - .github/workflows/**
