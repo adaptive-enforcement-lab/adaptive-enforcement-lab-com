@@ -9,7 +9,6 @@ provenance: human
 !!! tip "Key Insight"
     Fuzzing ROI depends on codebase complexity and risk tolerance.
 
-```markdown
 ## Fuzzing Assessment
 
 **Status**: Not implemented
@@ -32,7 +31,6 @@ fuzzing will be re-evaluated.
 
 **Decision date**: 2026-01-02
 **Next review**: 2026-07-01
-```
 
 ### When to Implement Fuzzing
 
