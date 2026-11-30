@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.14.1](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.14.0...1.14.1) (2026-11-30)
+
+
+### Documentation Updates
+
+* add post on a promotion being one line ([#402](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/402)) ([9104c31](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/9104c3163b79c550c0f8b7ab8a549aae89a90c74))
+* add post on green is not published ([#401](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/401)) ([0f675f0](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/0f675f0817f591082181a8ee4a3bc81049285f2b))
+* add post on the label you have to earn ([#398](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/398)) ([25a38b9](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/25a38b9789b97d82c692e49f6813e9099dacb95f))
+* generalise leftover identifiers on six pages ([#400](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/400)) ([97d4bbd](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/97d4bbdafa526d80e900f6b4e39ae89022095921))
+
+
+### Maintenance
+
+* consolidate renovate dependency updates ([#403](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/403)) ([aab82b2](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/aab82b24b40c62390de0f904279839456b262a5a))
+
 ## [1.14.0](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.13.3...1.14.0) (2026-11-30)
 
 
