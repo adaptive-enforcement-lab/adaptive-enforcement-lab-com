@@ -46,6 +46,17 @@
       "groupName": "readability"
     },
     {
+      "description": "Hold the bounds that keep the unverified properdocs package out of the build (supply-chain concern). Renovate raised them past the versions that require it (#304, #305, #403). Raise them by hand after checking the new version's metadata.",
+      "matchManagers": [
+        "pip_requirements"
+      ],
+      "matchPackageNames": [
+        "mkdocs-redirects",
+        "mkdocs-rss-plugin"
+      ],
+      "enabled": false
+    },
+    {
       "description": "template-library examples deliberately reference deprecated images to demonstrate what policies block",
       "matchManagers": [
         "custom.regex"
