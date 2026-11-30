@@ -955,6 +955,7 @@ nav:
                   - Matrix Filtering: patterns/efficiency/work-avoidance/techniques/matrix-filtering.md
                   - Queue Cleanup: patterns/efficiency/work-avoidance/techniques/queue-cleanup.md
               - Anti-Patterns: patterns/efficiency/work-avoidance/anti-patterns.md
+          - Mutex Work Avoidance: patterns/serializing-event-driven-collector-workflows-with-mutexes-and/index.md
       - Error Handling:
           - patterns/error-handling/index.md
           - Fail Fast:
