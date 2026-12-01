@@ -1,0 +1,11 @@
+{#-
+  Click-to-load player for extra.intro_video (javascripts/video.js).
+  Used by the home page and by posts with `intro_video: true`.
+-#}
+{% set video = config.extra.intro_video %}
+<div class="ael-player">
+  <a href="https://youtu.be/{{ video.id }}" data-ael-video="{{ video.id }}" data-title="{{ video.title | e }}"{% if page.is_homepage %} aria-describedby="intro-video"{% endif %}>
+    <span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 5v15M8 28v15M8 5l15 8.4M28 16.2 43 24 28 32M8 43l15-8.4"/></svg>Play video</span>
+    <img src="{{ video.poster | url }}" alt="{{ video.alt | e }}" width="1280" height="720" loading="lazy">
+  </a>
+</div>

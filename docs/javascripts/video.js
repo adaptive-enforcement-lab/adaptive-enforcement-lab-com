@@ -1,5 +1,5 @@
 /*
- * Home page video. Nothing is requested from YouTube until the poster is
+ * Click-to-load video. Nothing is requested from YouTube until the poster is
  * activated. Without this script the poster is a plain link to the video.
  * Delegated listeners and document$ keep it working with instant navigation.
  */

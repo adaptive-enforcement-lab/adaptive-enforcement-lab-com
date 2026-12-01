@@ -55,6 +55,9 @@
             </div>
           {% endfor %}
         </div>
+        {% if page.meta.intro_video %}
+          {% include "partials/video.html" %}
+        {% endif %}
         <div class="ael-prose">
           {{ body }}
           {% if page.config.links %}

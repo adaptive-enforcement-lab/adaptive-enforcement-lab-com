@@ -32,7 +32,7 @@ Some parts of a page come from other servers. Your browser asks for them directl
 | GitHub | The author's profile picture | Blog pages that show the author |
 | giscus | Comments | Pages with a comment section |
 | unpkg | The Mermaid diagram library | Pages with a diagram |
-| YouTube | The video player | Home page, only after you click play |
+| YouTube | The video player | Home page and one blog post, only after you click play |
 | bestpractices.dev | A badge image | One blog post |
 | img.shields.io | A badge image | One Scorecard page |
 
