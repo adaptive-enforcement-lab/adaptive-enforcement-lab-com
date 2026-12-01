@@ -14,6 +14,10 @@ provenance: human
 ### Dangerous: secrets: inherit
 
 ```yaml
+# Caller workflow
+jobs:
+  deploy:
+    uses: ./.github/workflows/reusable-deploy.yml
     with:
       environment: production
     secrets: inherit  # DANGEROUS: Passes all secrets
@@ -34,8 +38,7 @@ on:
     inputs:
       environment:
         required: true
-        type: choice
-        options: [dev, staging, production]
+        type: string
     secrets:
       wif_provider:
         required: true
@@ -53,6 +56,15 @@ jobs:
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     steps:
+      - name: Validate environment input
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+        run: |
+          case "$ENVIRONMENT" in
+            dev|staging|production) ;;
+            *) echo "::error::Invalid environment"; exit 1 ;;
+          esac
+
       - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11  # v4.1.1
 
       - uses: google-github-actions/auth@55bd3a7c6e2ae7cf1877fd1ccb9d54c0503c457c  # v2.1.2
@@ -60,7 +72,9 @@ jobs:
           workload_identity_provider: ${{ secrets.wif_provider }}
           service_account: ${{ secrets.wif_service_account }}
 
-      - run: ./scripts/deploy.sh ${{ inputs.environment }}
+      - run: ./scripts/deploy.sh "$ENVIRONMENT"
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
 ```
 
 ```yaml
@@ -77,7 +91,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: ./.github/workflows/reusable-deploy.yml@b4ffde65f46336ab88eb53be808477a3936bae11
+    uses: ./.github/workflows/reusable-deploy.yml
     with:
       environment: production
     secrets:
@@ -129,8 +143,7 @@ on:
     inputs:
       environment:
         required: true
-        type: choice
-        options: [dev, staging, production]
+        type: string
 
 permissions:
   contents: read
@@ -140,6 +153,15 @@ jobs:
   validate-caller:
     runs-on: ubuntu-latest
     steps:
+      - name: Validate environment input
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+        run: |
+          case "$ENVIRONMENT" in
+            dev|staging|production) ;;
+            *) echo "::error::Invalid environment"; exit 1 ;;
+          esac
+
       - name: Validate caller repository
         run: |
           ALLOWED_REPOS=(
@@ -172,7 +194,9 @@ jobs:
           workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
           service_account: ${{ secrets.WIF_SERVICE_ACCOUNT }}
 
-      - run: ./scripts/deploy.sh ${{ inputs.environment }}
+      - run: ./scripts/deploy.sh "$ENVIRONMENT"
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
 ```
 
 ### Organization-Level Caller Validation
@@ -278,7 +302,7 @@ jobs:
 ```yaml
 jobs:
   deploy:
-    uses: ./.github/workflows/reusable-deploy.yml@b4ffde65f46336ab88eb53be808477a3936bae11  # v1.2.3
+    uses: org/app/.github/workflows/reusable-deploy.yml@a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0  # v1.2.3
     with:
       environment: production
 ```
@@ -306,69 +330,4 @@ Dependabot will create PRs to update reusable workflow SHAs automatically.
 
 ## Complete Secure Reusable Workflow Example
 
-```yaml
-# .github/workflows/reusable-deploy-secure.yml
-name: Secure Reusable Deploy
-on:
-  workflow_call:
-    inputs:
-      environment:
-        required: true
-        type: string
-        description: 'Target deployment environment'
-      version:
-        required: true
-        type: string
-        description: 'Deployment version (semantic version format)'
-    secrets:
-      wif_provider:
-        required: true
-        description: 'GCP Workload Identity Federation provider'
-      wif_service_account:
-        required: true
-        description: 'GCP service account for deployment'
-      slack_webhook:
-        required: false
-        description: 'Slack webhook for deployment notifications'
-
-permissions:
-  contents: read
-  id-token: write
-
-jobs:
-  validate:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Validate caller repository
-        run: |
-          ALLOWED_REPOS=(
-            "org/service-frontend"
-            "org/service-backend"
-            "org/service-api"
-          )
-
-          CALLER_REPO="${{ github.repository }}"
-
-          for repo in "${ALLOWED_REPOS[@]}"; do
-            if [[ "$CALLER_REPO" == "$repo" ]]; then
-              echo "Authorized caller: $CALLER_REPO"
-              exit 0
-            fi
-          done
-
-          echo "::error::Unauthorized caller: $CALLER_REPO"
-          echo "::error::Allowed repositories: ${ALLOWED_REPOS[*]}"
-          exit 1
-
-      - name: Validate version format
-        run: |
-          VERSION="${{ inputs.version }}"
-
-          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9\.]+)?$ ]]; then
-            echo "::error::Invalid version format: $VERSION"
-            echo "::error::Expected format: vX.Y.Z or vX.Y.Z-prerelease"
-            exit 1
-          fi
-
-          echo "Valid version: $VERSION"
-```
+See [Caller Validation and Pinning](caller-validation-pinning.md) for the complete workflow.

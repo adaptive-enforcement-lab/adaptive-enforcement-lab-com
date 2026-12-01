@@ -9,156 +9,6 @@ provenance: human
 
     Configure environment protection rules in repository settings before deploying this workflow. Production environments require approval gates, wait timers, and restricted deployment branches to function as intended.
 
-```yaml
-      # SECURITY: Gradual traffic migration (canary deployment)
-      - name: Canary deployment (10% traffic)
-        run: |
-          LATEST_REVISION="${{ steps.verify.outputs.latest-revision }}"
-          CURRENT_REVISION="${{ steps.current.outputs.revision }}"
-
-          if [[ "${CURRENT_REVISION}" != "none" ]]; then
-            # Split traffic: 10% new, 90% old
-            gcloud run services update-traffic ${{ vars.SERVICE_NAME }} \
-              --region ${{ vars.GCP_REGION }} \
-              --to-revisions "${LATEST_REVISION}=10,${CURRENT_REVISION}=90"
-
-            echo "Canary deployment: 10% traffic to new revision"
-            sleep 60  # Wait 1 minute for canary metrics
-          else
-            # First deployment, route all traffic
-            gcloud run services update-traffic ${{ vars.SERVICE_NAME }} \
-              --region ${{ vars.GCP_REGION }} \
-              --to-revisions "${LATEST_REVISION}=100"
-          fi
-
-      # SECURITY: Monitor canary metrics before full rollout
-      - name: Monitor canary metrics
-        run: |
-          LATEST_REVISION="${{ steps.verify.outputs.latest-revision }}"
-
-          # Check Cloud Run metrics for error rate
-          # In production, integrate with monitoring platform (Prometheus, Datadog, etc.)
-          echo "Monitoring canary deployment for ${LATEST_REVISION}"
-          sleep 120  # Wait 2 minutes for metrics
-
-          # Verify error rate is acceptable
-          ERROR_RATE=$(gcloud logging read \
-            "resource.type=cloud_run_revision AND resource.labels.service_name=${{ vars.SERVICE_NAME }} AND resource.labels.revision_name=${LATEST_REVISION} AND severity>=ERROR" \
-            --limit 50 \
-            --format json | jq '. | length')
-
-          if [[ ${ERROR_RATE} -gt 5 ]]; then
-            echo "::error::High error rate detected in canary deployment"
-            exit 1
-          fi
-
-      # SECURITY: Full traffic migration after canary success
-      - name: Complete deployment (100% traffic)
-        run: |
-          LATEST_REVISION="${{ steps.verify.outputs.latest-revision }}"
-
-          gcloud run services update-traffic ${{ vars.SERVICE_NAME }} \
-            --region ${{ vars.GCP_REGION }} \
-            --to-revisions "${LATEST_REVISION}=100"
-
-          echo "Deployment complete: 100% traffic to ${LATEST_REVISION}"
-
-      # SECURITY: Post-deployment verification
-      - name: Post-deployment verification
-        run: |
-          SERVICE_URL=$(gcloud run services describe ${{ vars.SERVICE_NAME }} \
-            --region ${{ vars.GCP_REGION }} \
-            --format 'value(status.url)')
-
-          # Verify production health
-          curl -f -s "${SERVICE_URL}/health" || {
-            echo "::error::Post-deployment health check failed"
-            exit 1
-          }
-
-          # Verify version endpoint
-          DEPLOYED_COMMIT=$(curl -s "${SERVICE_URL}/version" | jq -r '.commit')
-          if [[ "${DEPLOYED_COMMIT}" != "${{ github.sha }}" ]]; then
-            echo "::error::Deployed commit mismatch"
-            exit 1
-          fi
-
-          echo "Post-deployment verification passed"
-
-# Job 4: Rollback on failure
-
-  rollback:
-    needs: [deploy-production]
-    runs-on: ubuntu-latest
-    if: failure()
-    environment:
-      name: production
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@55bd3a7c6e2ae7cf1877fd1ccb9d54c0503c457c  # v2.1.2
-        with:
-          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT_PRODUCTION }}
-
-      - name: Set up Cloud SDK
-        uses: google-github-actions/setup-gcloud@98ddc00a17442e89a24bbf282954a3b65ce6d200  # v2.1.0
-
-      # SECURITY: Automatic rollback to previous stable revision
-      - name: Rollback to previous revision
-        run: |
-          # Get previous stable revision (second in list)
-          PREVIOUS_REVISION=$(gcloud run revisions list \
-            --service ${{ vars.SERVICE_NAME }} \
-            --region ${{ vars.GCP_REGION }} \
-            --format 'value(name)' \
-            --limit 2 | tail -n 1)
-
-          if [[ -z "${PREVIOUS_REVISION}" ]]; then
-            echo "::error::No previous revision found for rollback"
-            exit 1
-          fi
-
-          echo "Rolling back to revision: ${PREVIOUS_REVISION}"
-
-          gcloud run services update-traffic ${{ vars.SERVICE_NAME }} \
-            --region ${{ vars.GCP_REGION }} \
-            --to-revisions "${PREVIOUS_REVISION}=100"
-
-          echo "Rollback complete: 100% traffic to ${PREVIOUS_REVISION}"
-
-      - name: Verify rollback health
-        run: |
-          SERVICE_URL=$(gcloud run services describe ${{ vars.SERVICE_NAME }} \
-            --region ${{ vars.GCP_REGION }} \
-            --format 'value(status.url)')
-
-          # Verify service is healthy after rollback
-          for i in {1..5}; do
-            if curl -f -s -o /dev/null "${SERVICE_URL}/health"; then
-              echo "Rollback health check passed"
-              exit 0
-            fi
-            echo "Rollback health check attempt $i failed, retrying..."
-            sleep 10
-          done
-
-          echo "::error::Rollback health check failed"
-          exit 1
-```
-
-**Permissions**: `id-token: write` for OIDC, `contents: read` for code access.
-
-**Environment Protection** (configure in Settings → Environments):
-
-- **Staging**: No protection rules (auto-deploy)
-- **Production**:
-  - Required reviewers: `security-team`, `platform-leads`
-  - Wait timer: 5 minutes
-  - Deployment branches: `main` only
-
 ## Alternative Deployment Patterns
 
 ### Kubernetes Deployment with Helm
@@ -352,4 +202,107 @@ jobs:
             --min-instances 0 \
             --max-instances 5 \
             --set-env-vars "ENVIRONMENT=dev"
+
+  # Job 3: Deploy to staging (requires dev success)
+  deploy-staging:
+    needs: [build, deploy-dev]
+    runs-on: ubuntu-latest
+    # SECURITY: Environment protection (optional reviewers, 2-minute wait timer)
+    environment:
+      name: staging
+      url: https://staging-${{ vars.SERVICE_NAME }}.example.com
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11  # v4.1.1
+        with:
+          persist-credentials: false
+
+      - uses: google-github-actions/auth@55bd3a7c6e2ae7cf1877fd1ccb9d54c0503c457c  # v2.1.2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT_STAGING }}
+
+      - uses: google-github-actions/setup-gcloud@98ddc00a17442e89a24bbf282954a3b65ce6d200  # v2.1.0
+
+      - name: Deploy to Cloud Run (Staging)
+        run: |
+          IMAGE_URL="${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.ARTIFACT_REGISTRY_REPO }}/${{ vars.SERVICE_NAME }}@${{ needs.build.outputs.image-digest }}"
+
+          gcloud run deploy ${{ vars.SERVICE_NAME }}-staging \
+            --image "${IMAGE_URL}" \
+            --region ${{ vars.GCP_REGION }} \
+            --platform managed \
+            --allow-unauthenticated \
+            --min-instances 0 \
+            --max-instances 10 \
+            --set-env-vars "ENVIRONMENT=staging"
+
+      - name: Run integration tests
+        run: |
+          SERVICE_URL=$(gcloud run services describe ${{ vars.SERVICE_NAME }}-staging \
+            --region ${{ vars.GCP_REGION }} \
+            --format 'value(status.url)')
+
+          # Run integration test suite
+          curl -f "${SERVICE_URL}/health"
+          # Add comprehensive integration tests here
+
+  # Job 4: Deploy to production (requires staging success + approval)
+  deploy-production:
+    needs: [build, deploy-staging]
+    runs-on: ubuntu-latest
+    # SECURITY: Environment protection (required reviewers, 5-minute wait timer)
+    environment:
+      name: production
+      url: https://${{ vars.SERVICE_NAME }}.example.com
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11  # v4.1.1
+        with:
+          persist-credentials: false
+
+      - uses: google-github-actions/auth@55bd3a7c6e2ae7cf1877fd1ccb9d54c0503c457c  # v2.1.2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT_PRODUCTION }}
+
+      - uses: google-github-actions/setup-gcloud@98ddc00a17442e89a24bbf282954a3b65ce6d200  # v2.1.0
+
+      - name: Deploy to Cloud Run (Production)
+        run: |
+          IMAGE_URL="${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.ARTIFACT_REGISTRY_REPO }}/${{ vars.SERVICE_NAME }}@${{ needs.build.outputs.image-digest }}"
+
+          gcloud run deploy ${{ vars.SERVICE_NAME }} \
+            --image "${IMAGE_URL}" \
+            --region ${{ vars.GCP_REGION }} \
+            --platform managed \
+            --allow-unauthenticated \
+            --min-instances 1 \
+            --max-instances 100 \
+            --set-env-vars "ENVIRONMENT=production" \
+            --no-traffic
+
+      - name: Verify and promote
+        run: |
+          # Health check
+          LATEST_REVISION=$(gcloud run revisions list \
+            --service ${{ vars.SERVICE_NAME }} \
+            --region ${{ vars.GCP_REGION }} \
+            --format 'value(name)' \
+            --limit 1)
+
+          # Route traffic
+          gcloud run services update-traffic ${{ vars.SERVICE_NAME }} \
+            --region ${{ vars.GCP_REGION }} \
+            --to-revisions "${LATEST_REVISION}=100"
 ```
+
+**Environment Protection Configuration**:
+
+- **Dev**: No protection (auto-deploy)
+- **Staging**: 2-minute wait timer, optional reviewers
+- **Production**: Required reviewers (2+), 5-minute wait timer, `main` branch only

@@ -12,27 +12,23 @@ provenance: human
 ## Kubernetes-Based Ephemeral Runners (ARC)
 
 ```yaml
+# arc-controller-install.yml
+# Install Actions Runner Controller using Helm
+
+apiVersion: v1
 kind: Namespace
 metadata:
   name: actions-runner-system
 ---
-
 # Install cert-manager (required for ARC)
-
-# helm repo add jetstack <https://charts.jetstack.io>
-
-# helm install cert-manager jetstack/cert-manager --namespace cert-manager --create-namespace --set installCRDs=true
+# helm repo add jetstack https://charts.jetstack.io
+# helm install cert-manager jetstack/cert-manager --namespace cert-manager --create-namespace --set crds.enabled=true
 
 # Install ARC controller
-
-# helm repo add actions-runner-controller <https://actions-runner-controller.github.io/actions-runner-controller>
-
+# helm repo add actions-runner-controller https://actions-runner-controller.github.io/actions-runner-controller
 # helm install actions-runner-controller actions-runner-controller/actions-runner-controller \
-
-# --namespace actions-runner-system \
-
-# --set authSecret.github_token=<GITHUB_PAT>
-
+#   --namespace actions-runner-system \
+#   --set authSecret.create=true,authSecret.github_token=<GITHUB_PAT>
 ```
 
 ## Ephemeral Runner Deployment

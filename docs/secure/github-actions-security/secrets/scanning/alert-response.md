@@ -12,26 +12,27 @@ provenance: human
 ## Remove Secret from Git History
 
 ```bash
-# 1. Clone mirror
+#!/bin/bash
+# remove-secret-from-history.sh
+# Remove leaked secret from all Git history
 
-git clone --mirror <https://github.com/org/repo.git> repo-mirror
+set -euo pipefail
+
+# 1. Clone mirror
+git clone --mirror https://github.com/org/repo.git repo-mirror
 cd repo-mirror
 
 # 2. Create file with secret to remove
-
 echo "a1b2c3d4e5f6leaked_secret_value" > ../secret-values.txt
 
 # 3. Run BFG to remove secret
-
 bfg --replace-text ../secret-values.txt .
 
 # 4. Clean up and force push
-
 git reflog expire --expire=now --all
 git gc --prune=now --aggressive
 
 # 5. Force push (requires admin access)
-
 git push --force
 
 echo "⚠ Secret removed from history. All developers must re-clone."

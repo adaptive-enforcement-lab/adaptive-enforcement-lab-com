@@ -5,6 +5,8 @@ description: >-
 provenance: human
 ---
 
+## Secret Rotation Checklist
+
 Before implementing rotation:
 
 - [ ] **Inventory secrets**: Document all secrets, owners, and rotation tiers

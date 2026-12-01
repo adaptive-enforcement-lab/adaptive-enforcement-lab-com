@@ -350,3 +350,10 @@ jobs:
 ```
 
 **Protection Flow**:
+
+1. Security scan completes
+2. Workflow waits 15 minutes (wait timer)
+3. Two reviewers must approve
+4. Branch policy verified (`main` only)
+5. Deployment executes
+6. Slack notification sent

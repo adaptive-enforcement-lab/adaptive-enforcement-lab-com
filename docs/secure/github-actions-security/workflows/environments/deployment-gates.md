@@ -13,11 +13,12 @@ provenance: human
 
 ### Pattern 1: Production Triple Gate
 
-1. Workflow waits 15 minutes (wait timer)
-2. Two reviewers must approve
-3. Branch policy verified (`main` only)
-4. Deployment executes
-5. Slack notification sent
+1. Security scan completes
+2. Workflow waits 15 minutes (wait timer)
+3. Two reviewers must approve
+4. Branch policy verified (`main` only)
+5. Deployment executes
+6. Slack notification sent
 
 ### Pattern 2: Fork PR Preview with Approval
 

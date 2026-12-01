@@ -9,12 +9,6 @@ provenance: human
 
     Cloud metadata endpoints expose temporary credentials to any process running on the runner. Block 169.254.169.254 with firewall rules and use IMDSv2 when metadata access is unavoidable.
 
-## Block Cloud Metadata Endpoints
-
-```bash
-          fi
-```
-
 ## Audit Logging
 
 Comprehensive logging to detect and investigate runner compromise.

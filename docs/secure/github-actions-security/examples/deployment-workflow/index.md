@@ -370,4 +370,5 @@ jobs:
           gcloud run services update-traffic ${{ vars.SERVICE_NAME }} \
             --region ${{ vars.GCP_REGION }} \
             --to-revisions "${LATEST_REVISION}=100"
+          echo "Deployment complete: 100% traffic to ${LATEST_REVISION}"
 ```

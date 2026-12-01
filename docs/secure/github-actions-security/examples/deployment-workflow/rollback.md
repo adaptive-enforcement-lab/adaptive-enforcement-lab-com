@@ -9,122 +9,107 @@ provenance: human
 
     Test manual rollback workflows in non-production environments first. Verify health checks detect failures and traffic migration completes successfully before enabling automatic rollback in production.
 
+Last steps of the [production deployment workflow](index.md):
+
 ```yaml
-          gcloud run deploy ${{ vars.SERVICE_NAME }}-dev \
-            --image "${IMAGE_URL}" \
-            --region ${{ vars.GCP_REGION }} \
-            --platform managed \
-            --allow-unauthenticated \
-            --min-instances 0 \
-            --max-instances 5 \
-            --set-env-vars "ENVIRONMENT=dev"
-
-# Job 3: Deploy to staging (requires dev success)
-
-  deploy-staging:
-    needs: [build, deploy-dev]
-    runs-on: ubuntu-latest
-    # SECURITY: Environment protection (optional reviewers, 2-minute wait timer)
-    environment:
-      name: staging
-      url: <https://staging-${{> vars.SERVICE_NAME }}.example.com
-    permissions:
-      contents: read
-      id-token: write
+jobs:
+  deploy-production:
+    # ... job settings and earlier steps
     steps:
-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11  # v4.1.1
-        with:
-          persist-credentials: false
-
-      - uses: google-github-actions/auth@55bd3a7c6e2ae7cf1877fd1ccb9d54c0503c457c  # v2.1.2
-        with:
-          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT_STAGING }}
-
-      - uses: google-github-actions/setup-gcloud@98ddc00a17442e89a24bbf282954a3b65ce6d200  # v2.1.0
-
-      - name: Deploy to Cloud Run (Staging)
+      # SECURITY: Post-deployment verification
+      - name: Post-deployment verification
         run: |
-          IMAGE_URL="${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.ARTIFACT_REGISTRY_REPO }}/${{ vars.SERVICE_NAME }}@${{ needs.build.outputs.image-digest }}"
-
-          gcloud run deploy ${{ vars.SERVICE_NAME }}-staging \
-            --image "${IMAGE_URL}" \
-            --region ${{ vars.GCP_REGION }} \
-            --platform managed \
-            --allow-unauthenticated \
-            --min-instances 0 \
-            --max-instances 10 \
-            --set-env-vars "ENVIRONMENT=staging"
-
-      - name: Run integration tests
-        run: |
-          SERVICE_URL=$(gcloud run services describe ${{ vars.SERVICE_NAME }}-staging \
+          SERVICE_URL=$(gcloud run services describe ${{ vars.SERVICE_NAME }} \
             --region ${{ vars.GCP_REGION }} \
             --format 'value(status.url)')
 
-          # Run integration test suite
-          curl -f "${SERVICE_URL}/health"
-          # Add comprehensive integration tests here
+          # Verify production health
+          curl -f -s "${SERVICE_URL}/health" || {
+            echo "::error::Post-deployment health check failed"
+            exit 1
+          }
 
-# Job 4: Deploy to production (requires staging success + approval)
+          # Verify version endpoint
+          DEPLOYED_COMMIT=$(curl -s "${SERVICE_URL}/version" | jq -r '.commit')
+          if [[ "${DEPLOYED_COMMIT}" != "${{ github.sha }}" ]]; then
+            echo "::error::Deployed commit mismatch"
+            exit 1
+          fi
 
-  deploy-production:
-    needs: [build, deploy-staging]
+          echo "Post-deployment verification passed"
+
+  # Job 4: Rollback on failure
+  rollback:
+    needs: [deploy-production]
     runs-on: ubuntu-latest
-    # SECURITY: Environment protection (required reviewers, 5-minute wait timer)
+    if: failure()
     environment:
       name: production
-      url: https://${{ vars.SERVICE_NAME }}.example.com
     permissions:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11  # v4.1.1
-        with:
-          persist-credentials: false
-
-      - uses: google-github-actions/auth@55bd3a7c6e2ae7cf1877fd1ccb9d54c0503c457c  # v2.1.2
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@55bd3a7c6e2ae7cf1877fd1ccb9d54c0503c457c  # v2.1.2
         with:
           workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ secrets.GCP_SERVICE_ACCOUNT_PRODUCTION }}
 
-      - uses: google-github-actions/setup-gcloud@98ddc00a17442e89a24bbf282954a3b65ce6d200  # v2.1.0
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@98ddc00a17442e89a24bbf282954a3b65ce6d200  # v2.1.0
 
-      - name: Deploy to Cloud Run (Production)
+      # SECURITY: Automatic rollback to previous stable revision
+      - name: Rollback to previous revision
         run: |
-          IMAGE_URL="${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.ARTIFACT_REGISTRY_REPO }}/${{ vars.SERVICE_NAME }}@${{ needs.build.outputs.image-digest }}"
-
-          gcloud run deploy ${{ vars.SERVICE_NAME }} \
-            --image "${IMAGE_URL}" \
-            --region ${{ vars.GCP_REGION }} \
-            --platform managed \
-            --allow-unauthenticated \
-            --min-instances 1 \
-            --max-instances 100 \
-            --set-env-vars "ENVIRONMENT=production" \
-            --no-traffic
-
-      - name: Verify and promote
-        run: |
-          # Health check
-          LATEST_REVISION=$(gcloud run revisions list \
+          # Get previous stable revision (second in list)
+          PREVIOUS_REVISION=$(gcloud run revisions list \
             --service ${{ vars.SERVICE_NAME }} \
             --region ${{ vars.GCP_REGION }} \
             --format 'value(name)' \
-            --limit 1)
+            --limit 2 | tail -n 1)
 
-          # Route traffic
+          if [[ -z "${PREVIOUS_REVISION}" ]]; then
+            echo "::error::No previous revision found for rollback"
+            exit 1
+          fi
+
+          echo "Rolling back to revision: ${PREVIOUS_REVISION}"
+
           gcloud run services update-traffic ${{ vars.SERVICE_NAME }} \
             --region ${{ vars.GCP_REGION }} \
-            --to-revisions "${LATEST_REVISION}=100"
+            --to-revisions "${PREVIOUS_REVISION}=100"
 
+          echo "Rollback complete: 100% traffic to ${PREVIOUS_REVISION}"
+
+      - name: Verify rollback health
+        run: |
+          SERVICE_URL=$(gcloud run services describe ${{ vars.SERVICE_NAME }} \
+            --region ${{ vars.GCP_REGION }} \
+            --format 'value(status.url)')
+
+          # Verify service is healthy after rollback
+          for i in {1..5}; do
+            if curl -f -s -o /dev/null "${SERVICE_URL}/health"; then
+              echo "Rollback health check passed"
+              exit 0
+            fi
+            echo "Rollback health check attempt $i failed, retrying..."
+            sleep 10
+          done
+
+          echo "::error::Rollback health check failed"
+          exit 1
 ```
 
-**Environment Protection Configuration**:
+**Permissions**: `id-token: write` for OIDC, `contents: read` for code access.
 
-- **Dev**: No protection (auto-deploy)
-- **Staging**: 2-minute wait timer, optional reviewers
-- **Production**: Required reviewers (2+), 5-minute wait timer, `main` branch only
+**Environment Protection** (configure in Settings → Environments):
+
+- **Staging**: No protection rules (auto-deploy)
+- **Production**:
+  - Required reviewers: `security-team`, `platform-leads`
+  - Wait timer: 5 minutes
+  - Deployment branches: `main` only
 
 ## Manual Rollback Workflow
 
