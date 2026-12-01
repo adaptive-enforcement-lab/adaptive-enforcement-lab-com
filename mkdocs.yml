@@ -20,15 +20,27 @@ extra:
       link: https://www.linkedin.com/in/markcheret/
     - icon: material/rss
       link: /feed_rss_created.xml
+  # Home page video; nothing loads from YouTube before the click
+  intro_video:
+    id: 4BizG7XrKdc
+    title: Adaptive Enforcement Lab Introduction
+    duration: PT4M47S
+    published: "2026-12-01"
+    poster: assets/ael-intro-poster.webp
+    alt: Policies without controls are wishes. With a photo of Mark Cheret.
 extra_css:
   - stylesheets/extra.css
+extra_javascript:
+  - javascripts/video.js
 theme:
   name: material
   custom_dir: overrides
-  icon:
-    repo: fontawesome/brands/github
-  logo: assets/ael-logo.png
-  favicon: assets/ael-logo.png
+  # Self-hosted in stylesheets/extra.css; no request to Google Fonts
+  font: false
+  # Logo in the header; social cards use cards_layout_options. The favicon holds
+  # the flask alone at 16 px and the full mark at 32, 48 and 64 px.
+  logo: assets/ael-logo-mark.svg
+  favicon: assets/favicon.ico
   features:
     - content.code.annotate
     - content.code.copy
@@ -71,7 +83,10 @@ plugins:
       separator: '[\s\-\.]+'
       lang:
         - en
-  - social
+  - social:
+      cards_layout: stage
+      cards_layout_options:
+        logo: docs/assets/ael-logo-mark.png
   - meta
   - tags
   - redirects:

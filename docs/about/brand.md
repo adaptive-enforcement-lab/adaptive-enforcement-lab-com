@@ -27,7 +27,7 @@ A **lab** is where experimentation happens. We develop, validate, and iterate on
 
 ## The Logo Elements
 
-![Adaptive Enforcement Lab Logo](../assets/ael-logo.png)
+![Adaptive Enforcement Lab Logo](../assets/ael-logo-stacked.svg){ width=360 }
 
 !!! tip "Visual Symbolism"
     Every element in our logo tells part of our story.
@@ -52,10 +52,13 @@ The flask integrated with the gear shows that **experimentation and automation a
 
 | Color | Hex | Usage |
 | ------- | ----- | ------- |
-| Shield Blue | `#2196F3` | Primary brand, protection elements |
-| Lab Teal | `#26A69A` | Experimentation, growth, success states |
+| Shield Blue | `#2196F3` | Primary brand, protection elements, the name |
+| Purple | `#9e6ffe` | Gear and flask, automation and engineering |
+| Lab Teal | `#26A69A` | Liquid and bubbles, experimentation |
 | Dark Background | `#121212` | Contrast, focus, professional tone |
 
 ## Usage
 
-The logo works on both light and dark backgrounds. The shield blue provides strong contrast while the teal accents draw attention to the experimental core of our identity.
+The logo is transparent and works on both light and dark backgrounds. The name sits below or beside the mark, all of it in shield blue. Keep the full mark at 32 px or more. At 16 px, use the flask alone.
+
+On white, use the colors for graphics and large text only, not for body text. Their contrast on white is 3.12 to 1 for shield blue, 3.41 to 1 for purple, and 3.00 to 1 for lab teal.
