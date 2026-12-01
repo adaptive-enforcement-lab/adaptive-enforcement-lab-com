@@ -313,4 +313,62 @@ on:
   workflow_call:
     inputs:
       environment:
+        required: true
+        type: string
+        description: 'Target deployment environment'
+      version:
+        required: true
+        type: string
+        description: 'Deployment version (semantic version format)'
+    secrets:
+      wif_provider:
+        required: true
+        description: 'GCP Workload Identity Federation provider'
+      wif_service_account:
+        required: true
+        description: 'GCP service account for deployment'
+      slack_webhook:
+        required: false
+        description: 'Slack webhook for deployment notifications'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate caller repository
+        run: |
+          ALLOWED_REPOS=(
+            "org/service-frontend"
+            "org/service-backend"
+            "org/service-api"
+          )
+
+          CALLER_REPO="${{ github.repository }}"
+
+          for repo in "${ALLOWED_REPOS[@]}"; do
+            if [[ "$CALLER_REPO" == "$repo" ]]; then
+              echo "Authorized caller: $CALLER_REPO"
+              exit 0
+            fi
+          done
+
+          echo "::error::Unauthorized caller: $CALLER_REPO"
+          echo "::error::Allowed repositories: ${ALLOWED_REPOS[*]}"
+          exit 1
+
+      - name: Validate version format
+        run: |
+          VERSION="${{ inputs.version }}"
+
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9\.]+)?$ ]]; then
+            echo "::error::Invalid version format: $VERSION"
+            echo "::error::Expected format: vX.Y.Z or vX.Y.Z-prerelease"
+            exit 1
+          fi
+
+          echo "Valid version: $VERSION"
 ```

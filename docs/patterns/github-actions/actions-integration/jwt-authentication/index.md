@@ -366,7 +366,7 @@ jobs:
         run: |
           SUSPENDED=$(gh api /app/installations --jq '
             [.[] | select(.suspended_at != null) | .account.login] |
-            join(", ")
+            join(", ")')
 
           if [ -n "$SUSPENDED" ]; then
             echo "::warning::Suspended installations: $SUSPENDED"

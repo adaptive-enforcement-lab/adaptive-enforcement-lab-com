@@ -292,6 +292,7 @@ on:
     - cron: '*/5 * * * *'
 
 permissions:
+  actions: read
   deployments: read
 
 jobs:
@@ -312,4 +313,15 @@ jobs:
           fi
 
       - name: Alert on pending approvals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PENDING=$(gh api \
+            -H "Accept: application/vnd.github+json" \
+            "/repos/${{ github.repository }}/actions/runs?status=waiting&per_page=10" \
+            --jq '[.workflow_runs[] | select(.updated_at < (now - 1800 | todate))] | length')
+
+          if [ "$PENDING" -gt 0 ]; then
+            echo "::warning::Deployments pending approval for >30 minutes"
+          fi
 ```

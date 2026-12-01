@@ -342,4 +342,14 @@ jobs:
 
       - name: Deploy to Cloud Run (Dev)
         run: |
+          IMAGE_URL="${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.ARTIFACT_REGISTRY_REPO }}/${{ vars.SERVICE_NAME }}@${{ needs.build.outputs.image-digest }}"
+
+          gcloud run deploy ${{ vars.SERVICE_NAME }}-dev \
+            --image "${IMAGE_URL}" \
+            --region ${{ vars.GCP_REGION }} \
+            --platform managed \
+            --allow-unauthenticated \
+            --min-instances 0 \
+            --max-instances 5 \
+            --set-env-vars "ENVIRONMENT=dev"
 ```

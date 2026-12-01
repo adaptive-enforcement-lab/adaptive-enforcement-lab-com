@@ -314,4 +314,14 @@ See docs/SECURITY.md for our complete security policy.
 
 ```markdown
 # COMPLIANCE.md
+
+## OpenSSF Best Practices
+
+While this repository is private, we follow OpenSSF Best Practices:
+
+- [x] Security policy documented
+- [x] Vulnerability reporting process
+- [x] HTTPS for all endpoints
+
+[... full checklist ...]
 ```

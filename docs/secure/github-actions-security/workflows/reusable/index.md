@@ -301,4 +301,8 @@ Reusable workflows can receive secrets explicitly or inherit all secrets. Always
 # Caller workflow
 jobs:
   deploy:
+    uses: ./.github/workflows/reusable-deploy.yml
+    with:
+      environment: production
+    secrets: inherit  # DANGEROUS: Passes all secrets
 ```

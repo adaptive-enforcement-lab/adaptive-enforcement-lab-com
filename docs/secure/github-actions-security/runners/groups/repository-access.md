@@ -259,4 +259,6 @@ Allowed workflows:
   - org/app/.github/workflows/deploy.yml@*
 
 # After (secure)
+Allowed workflows:
+  - org/app/.github/workflows/deploy.yml@refs/heads/main
 ```

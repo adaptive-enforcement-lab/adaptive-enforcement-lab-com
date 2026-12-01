@@ -357,4 +357,12 @@ If fixtures are small and regeneration is complex, document:
 
 ```markdown
 # tests/fixtures/README.md
+
+## Binary Test Fixtures
+
+These binaries are test fixtures only, not production code.
+Scorecard flags them, but removing them provides no security benefit.
+
+- sample.pdf: 2KB PDF for parser testing
+- test-image.png: 1KB image for upload testing
 ```
