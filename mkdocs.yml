@@ -20,7 +20,7 @@ extra:
       link: https://www.linkedin.com/in/markcheret/
     - icon: material/rss
       link: /feed_rss_created.xml
-  # Home page video; nothing loads from YouTube before the click
+  # Video on the home page and in its post; nothing loads from YouTube before the click
   intro_video:
     id: 4BizG7XrKdc
     title: Adaptive Enforcement Lab Introduction

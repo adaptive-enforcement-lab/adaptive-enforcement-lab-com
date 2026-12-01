@@ -9,12 +9,7 @@
   <div class="ael-hero">{{ intro }}</div>
   {% set video = config.extra.intro_video %}
   <h2 id="intro-video">{{ video.title }}</h2>
-  <div class="ael-player">
-    <a href="https://youtu.be/{{ video.id }}" data-ael-video="{{ video.id }}" data-title="{{ video.title | e }}" aria-describedby="intro-video">
-      <span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 5v15M8 28v15M8 5l15 8.4M28 16.2 43 24 28 32M8 43l15-8.4"/></svg>Play video</span>
-      <img src="{{ video.poster | url }}" alt="{{ video.alt | e }}" width="1280" height="720" loading="lazy">
-    </a>
-  </div>
+  {% include "partials/video.html" %}
   <ul class="ael-acts">
     {% for url in ["patterns/", "enforce/", "secure/", "build/"] %}
       {% for section in nav.items if section.children and section.children[0].url == url %}
