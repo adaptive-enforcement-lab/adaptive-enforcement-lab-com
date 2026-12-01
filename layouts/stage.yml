@@ -1,5 +1,5 @@
-# Social card for every page, 1200 x 630. The mark is theme.logo (see
-# mkdocs.yml). Text with a character the stencil lacks uses Roboto.
+# Social card for every page, 1200 x 630. The mark is the logo in
+# cards_layout_options (mkdocs.yml). Text with a character the stencil lacks uses Roboto.
 definitions:
   - &title >-
     {{ page.meta.get("title", page.title) }}
@@ -43,7 +43,7 @@ layers:
   - size: { width: 144, height: 144 }
     offset: { x: 992, y: 64 }
     background:
-      image: "{{ config.docs_dir }}/{{ config.theme.logo }}"
+      image: "{{ layout.logo }}"
   - size: { width: 832, height: 42 }
     offset: { x: 64, y: 64 }
     typography:

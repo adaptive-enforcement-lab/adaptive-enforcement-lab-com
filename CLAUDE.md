@@ -148,7 +148,7 @@ docs/
 ├── about.md                    # About page
 ├── roadmap.md                  # Roadmap
 ├── assets/
-│   └── ael-logo.png            # Site logo and favicon
+│   └── ael-logo-icon.svg       # Site logo and favicon
 ├── stylesheets/
 │   └── extra.css               # Mermaid dark mode fixes
 └── operator-manual/
@@ -172,7 +172,7 @@ docs/
 - **Default mode**: System preference (dark/light), defaults to dark
 - **Design**: A Stage. Palette, type and components live in `docs/stylesheets/extra.css`; templates in `overrides/`
 - **Font**: Allerta Stencil, self-hosted in `docs/assets/fonts/`; code blocks use the visitor's system monospace
-- **Logo**: `docs/assets/logo.svg` (header, favicon and social cards); `ael-logo.png` is the Brand page image
+- **Logo**: set in `mkdocs.yml`. `docs/assets/ael-logo-icon.svg` in the header and favicon, `ael-logo-mark.png` on social cards, `ael-logo-stacked.svg` on the Brand page
 - **Social cards**: `layouts/stage.yml`
 
 ## Current Documentation

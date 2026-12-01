@@ -29,8 +29,8 @@ theme:
     repo: fontawesome/brands/github
   # Self-hosted in stylesheets/extra.css; no request to Google Fonts
   font: false
-  # Site mark: header, favicon and social cards all read this one file
-  logo: &site_mark assets/logo.svg
+  # Site mark in the header and favicon; social cards use cards_layout_options
+  logo: &site_mark assets/ael-logo-icon.svg
   favicon: *site_mark
   features:
     - content.code.annotate
@@ -76,6 +76,8 @@ plugins:
         - en
   - social:
       cards_layout: stage
+      cards_layout_options:
+        logo: docs/assets/ael-logo-mark.png
   - meta
   - tags
   - redirects:

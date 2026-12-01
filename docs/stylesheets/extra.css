@@ -1,7 +1,8 @@
 /*
  * A Stage: site theme.
  * Order: font, palette, Material variables, type, chrome, content, home, post.
- * The site mark (header, favicon, social cards) is docs/assets/logo.svg.
+ * The site logo is set in mkdocs.yml: theme.logo, theme.favicon and, for
+ * social cards, cards_layout_options.logo.
  */
 
 /* Font: unmodified file, licence in assets/fonts/OFL.txt */
@@ -649,7 +650,7 @@ body:has(.ael-stripes) .md-content { position: relative; z-index: 1; }
   max-width: 34em;
 }
 
-@media screen and (min-width: 45em) {
+@media screen and (min-width: 60em) {
   .ael-stripes {
     height: 34rem;
     position: absolute;
