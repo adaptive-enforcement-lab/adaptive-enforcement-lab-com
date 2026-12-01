@@ -55,8 +55,8 @@ Severity: high
 Dependency of: my-package
 Path: my-package > some-tool > lodash
 CVE: CVE-2024-1234
+```
 
-```bash
 **Scorecard result**: Vulnerabilities 0/10
 
 ### After: Dependencies Updated
@@ -65,8 +65,8 @@ CVE: CVE-2024-1234
 $ npm update
 $ npm audit
 found 0 vulnerabilities
+```
 
-```bash
 **Scorecard result**: Vulnerabilities 10/10
 
 ### Automated Vulnerability Management
@@ -82,8 +82,8 @@ Settings → Security → Code security and analysis
   ✓ Dependency graph
   ✓ Dependabot alerts
   ✓ Dependabot security updates
+```
 
-```bash
 **Result**: Dependabot automatically:
 
 1. Detects vulnerable dependencies
@@ -102,8 +102,8 @@ updates:
     schedule:
       interval: "daily"
     open-pull-requests-limit: 10
+```
 
-```bash
 #### Renovate (More Powerful)
 
 Create `.github/renovate.json`:
@@ -127,8 +127,8 @@ Create `.github/renovate.json`:
     }
   ]
 }
+```
 
-```bash
 **Features**:
 
 - Automatically merges security patches
@@ -151,8 +151,8 @@ npm audit fix
 # See details
 
 npm audit --json
+```
 
-```bash
 **In CI**:
 
 ```yaml
@@ -160,8 +160,8 @@ npm audit --json
 - name: Audit dependencies
 
   run: npm audit --audit-level=moderate
+```
 
-```bash
 **Result**: CI fails if moderate+ vulnerabilities found.
 
 #### Go
@@ -174,8 +174,8 @@ go list -json -deps ./... | nancy sleuth
 # Or use govulncheck
 
 govulncheck ./...
+```
 
-```bash
 **In CI**:
 
 ```yaml
@@ -185,8 +185,8 @@ govulncheck ./...
   run: |
     go install golang.org/x/vuln/cmd/govulncheck@latest
     govulncheck ./...
+```
 
-```bash
 #### Python
 
 ```bash
@@ -197,8 +197,8 @@ pip-audit
 # Or use safety
 
 safety check
+```
 
-```bash
 **In CI**:
 
 ```yaml
@@ -208,8 +208,8 @@ safety check
   run: |
     pip install pip-audit
     pip-audit
+```
 
-```bash
 #### Rust
 
 ```bash
@@ -220,8 +220,8 @@ cargo audit
 # Fix vulnerable dependencies
 
 cargo update
+```
 
-```bash
 **In CI**:
 
 ```yaml
@@ -231,8 +231,8 @@ cargo update
   run: |
     cargo install cargo-audit
     cargo audit
+```
 
-```bash
 ---
 
 ## Advanced Topics

@@ -349,3 +349,4 @@ jobs:
       # SECURITY: Extract metadata for tags and labels
       - name: Extract container metadata
         id: meta
+```

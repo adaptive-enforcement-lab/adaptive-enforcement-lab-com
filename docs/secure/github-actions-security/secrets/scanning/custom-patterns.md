@@ -159,3 +159,4 @@ Leaked secrets remain in Git history even after revocation. Remove completely.
 ```bash
 #!/bin/bash
 # remove-secret-from-history.sh
+```

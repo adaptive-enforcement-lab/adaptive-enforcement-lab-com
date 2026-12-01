@@ -113,7 +113,6 @@ We implement equivalent practices without the badge:
 | 2026-01-02 | All | Initial documentation | Baseline exception tracking |
 | 2025-12-15 | Branch-Protection | Added remediation plan | Team expansion approved |
 
-```bash
 ---
 
 ## Cross-References

@@ -38,8 +38,8 @@ func FuzzParse(f *testing.F) {
         _, _ = Parse(data)
     })
 }
+```
 
-```bash
 **Bad fuzz target**:
 
 ```go
@@ -52,8 +52,8 @@ func FuzzParse(f *testing.F) {
         os.WriteFile("/tmp/fuzz", data, 0644)
     })
 }
+```
 
-```bash
 ### Corpus Management
 
 **Seed corpus**: Initial inputs that fuzzer mutates.
@@ -67,8 +67,8 @@ testdata/
       valid-input-1
       edge-case-2
       regression-3
+```
 
-```bash
 **Benefits**:
 
 - Fuzzer starts from known-good inputs
@@ -86,8 +86,8 @@ on:
   schedule:
 
     - cron: '0 2 * * *'  # 2 AM daily
+```
 
-```bash
 **Longer fuzz time for scheduled runs**:
 
 ```yaml
@@ -96,15 +96,15 @@ on:
 
   if: github.event_name == 'schedule'
   run: go test -fuzz=Fuzz -fuzztime=1h ./...
+```
 
-```bash
 **PR validation**:
 
 ```yaml
 on:
   pull_request:
+```
 
-```bash
 **Shorter fuzz time for PRs**:
 
 ```yaml
@@ -113,8 +113,8 @@ on:
 
   if: github.event_name == 'pull_request'
   run: go test -fuzz=Fuzz -fuzztime=30s ./...
+```
 
-```bash
 ### Troubleshooting
 
 #### Fuzzing not detected by Scorecard
@@ -137,8 +137,8 @@ fuzz-seconds: 30
 # Scheduled: 1 hour
 
 fuzz-seconds: 3600
+```
 
-```bash
 #### Fuzzing finds crashes in third-party dependencies
 
 **Upstream the finding**:

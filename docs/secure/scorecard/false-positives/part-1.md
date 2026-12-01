@@ -357,3 +357,4 @@ If fixtures are small and regeneration is complex, document:
 
 ```markdown
 # tests/fixtures/README.md
+```

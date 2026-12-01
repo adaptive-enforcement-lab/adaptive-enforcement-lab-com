@@ -349,3 +349,4 @@ permissions:
   contents: read  # Read-only access
 
 jobs:
+```

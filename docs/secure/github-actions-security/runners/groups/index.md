@@ -349,5 +349,3 @@ Allowed workflows:
 ### API-Based Workflow Restrictions
 
 Automate workflow restriction configuration using GitHub API.
-
-```bash

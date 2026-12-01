@@ -55,8 +55,8 @@ jobs:
 
         with:
           sarif_file: 'trivy-results.sarif'
+```
 
-```bash
 ### Process for Handling Vulnerabilities
 
 **1. Review alerts** (Weekly minimum):
@@ -87,8 +87,8 @@ npm audit fix
 # For Python
 
 pip-audit --fix
+```
 
-```bash
 **4. For unfixable CVEs**:
 
 - Document risk acceptance
@@ -228,8 +228,8 @@ jobs:
 
         with:
           sarif_file: results.sarif
+```
 
-```bash
 **Benefits**:
 
 - Automated weekly Scorecard runs
