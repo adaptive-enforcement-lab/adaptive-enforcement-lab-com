@@ -11,10 +11,6 @@ provenance: human
 
 ## Common Misconfigurations
 
-```text
-- org/app/.github/workflows/deploy.yml@refs/heads/main
-```
-
 ### Misconfiguration 4: Public Repository Access
 
 **Problem**: Self-hosted runners accessible to public repositories.

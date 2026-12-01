@@ -11,6 +11,8 @@ provenance: human
 
 ## Firewall Configuration
 
+Isolate runners from production systems and restrict network access to required destinations only.
+
 ### UFW (Uncomplicated Firewall)
 
 Configure deny-by-default firewall rules with explicit allow-lists.

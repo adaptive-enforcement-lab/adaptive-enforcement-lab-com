@@ -12,37 +12,24 @@ provenance: human
 ## Configure Workflow Restrictions
 
 ```bash
+#!/bin/bash
 # Configure workflow restrictions for runner group
 
 set -euo pipefail
 
 ORG="your-organization"
 RUNNER_GROUP_ID="123"
-ALLOWED_WORKFLOWS=(
-  "${ORG}/production-api/.github/workflows/deploy-production.yml@refs/heads/main"
-  "${ORG}/production-web/.github/workflows/deploy-production.yml@refs/heads/main"
-)
+GROUP_NAME="prod-runners"
 
-# Enable workflow restrictions
-
+# Enable workflow restrictions and set allowed workflows
 gh api \
   --method PATCH \
   -H "Accept: application/vnd.github+json" \
   "/orgs/${ORG}/actions/runner-groups/${RUNNER_GROUP_ID}" \
-  -f restricted_to_workflows=true
-
-# Add allowed workflows
-
-for workflow in "${ALLOWED_WORKFLOWS[@]}"; do
-  gh api \
-    --method PUT \
-    -H "Accept: application/vnd.github+json" \
-    "/orgs/${ORG}/actions/runner-groups/${RUNNER_GROUP_ID}/workflows" \
-    -f workflow="${workflow}"
-
-  echo "Allowed workflow: ${workflow}"
-done
-
+  -f name="${GROUP_NAME}" \
+  -F restricted_to_workflows=true \
+  -f "selected_workflows[]=${ORG}/production-api/.github/workflows/deploy-production.yml@refs/heads/main" \
+  -f "selected_workflows[]=${ORG}/production-web/.github/workflows/deploy-production.yml@refs/heads/main"
 ```
 
 ### Workflow Restriction Verification
@@ -60,7 +47,6 @@ ORG="your-organization"
 echo "==> Auditing runner group workflow restrictions for ${ORG}"
 
 gh api "/orgs/${ORG}/actions/runner-groups" --paginate --jq '.runner_groups[]' | while read -r group; do
-  GROUP_ID=$(echo "$group" | jq -r '.id')
   GROUP_NAME=$(echo "$group" | jq -r '.name')
   RESTRICTED=$(echo "$group" | jq -r '.restricted_to_workflows')
 
@@ -70,8 +56,7 @@ gh api "/orgs/${ORG}/actions/runner-groups" --paginate --jq '.runner_groups[]' |
 
   if [[ "$RESTRICTED" == "true" ]]; then
     # List allowed workflows
-    gh api "/orgs/${ORG}/actions/runner-groups/${GROUP_ID}/workflows" --paginate \
-      | jq -r '.workflows[].path' \
+    echo "$group" | jq -r '.selected_workflows[]' \
       | while read -r workflow; do
         echo "  - ${workflow}"
       done

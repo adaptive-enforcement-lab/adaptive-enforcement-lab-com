@@ -12,6 +12,20 @@ provenance: human
 ## Monitor Pending Deployments
 
 ```yaml
+name: Deployment Monitor
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+
+permissions:
+  actions: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Alert on pending approvals
+        env:
           GH_TOKEN: ${{ github.token }}
         run: |
           PENDING=$(gh api \
@@ -22,7 +36,6 @@ provenance: human
           if [ "$PENDING" -gt 0 ]; then
             echo "::warning::Deployments pending approval for >30 minutes"
           fi
-
 ```
 
 ## Security Best Practices

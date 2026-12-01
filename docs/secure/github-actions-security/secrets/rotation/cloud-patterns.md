@@ -11,10 +11,6 @@ provenance: human
 
 ## Secret Rotation Workflow
 
-```yaml
-            "${{ secrets.SLACK_WEBHOOK_URL }}"
-```
-
 ### Secret Inventory Template
 
 Maintain inventory file at `.github/secret-inventory.json`:
@@ -209,5 +205,3 @@ jobs:
               ]
             }'
 ```
-
-## Secret Rotation Checklist

@@ -11,64 +11,7 @@ provenance: human
 
 ## NPM Package Release
 
-```yaml
-          registry-url: 'https://npm.pkg.github.com'
-          scope: '@${{ github.repository_owner }}'
-
-      - run: npm ci
-      - run: npm run build
-
-      # SECURITY: Update package.json for GitHub Packages
-      - name: Configure package for GitHub Packages
-        run: |
-          jq '.name = "@${{ github.repository_owner }}/" + .name' package.json > package.json.tmp
-          mv package.json.tmp package.json
-
-      - name: Publish to GitHub Packages
-        run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-# Job 3: Create GitHub release
-
-  release:
-    needs: [publish-npm, publish-github]
-    runs-on: ubuntu-latest
-    environment: production
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11  # v4.1.1
-
-      - name: Create GitHub release
-        uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844  # v0.1.15
-        with:
-          generate_release_notes: true
-          body: |
-            ## NPM Package
-
-            Install via npm:
-            ```bash
-            npm install ${{ github.event.repository.name }}@${{ github.ref_name }}
-            ```
-
-            Install via GitHub Packages:
-            ```bash
-            npm install @${{ github.repository_owner }}/${{ github.event.repository.name }}@${{ github.ref_name }}
-            ```
-
-            ### Provenance Verification
-
-            Verify package provenance:
-
-            ```bash
-            npm audit signatures
-            ```
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-```
-
-**Provenance**: npm CLI automatically generates and publishes provenance statements when `--provenance` flag used.
+See [NPM Package Release](npm-release.md) for the complete workflow.
 
 ## Security Checklist
 

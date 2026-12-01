@@ -12,6 +12,9 @@ provenance: human
 ## Fork PR Security Scan
 
 ```yaml
+name: Fork Security Scan
+on:
+  pull_request:
     branches: [main]
 
 permissions:
@@ -23,6 +26,8 @@ jobs:
     if: github.event.pull_request.head.repo.fork == true
     steps:
       - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11  # v4.1.1
+        with:
+          fetch-depth: 0
 
       - name: Detect workflow changes
         run: |
@@ -78,7 +83,7 @@ Caller workflow:
 ```yaml
 jobs:
   deploy:
-    uses: ./.github/workflows/reusable-deploy.yml@b4ffde65f46336ab88eb53be808477a3936bae11
+    uses: org/workflows/.github/workflows/reusable-deploy.yml@a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
     with:
       environment: production
     secrets:

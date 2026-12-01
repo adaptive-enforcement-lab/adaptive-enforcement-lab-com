@@ -12,11 +12,14 @@ provenance: human
 ## Reusable Workflow Pattern
 
 ```yaml
-        type: choice
-        options:
-          - dev
-          - staging
-          - production
+# .github/workflows/reusable-deploy-secure.yml
+name: Secure Reusable Deploy
+on:
+  workflow_call:
+    inputs:
+      environment:
+        required: true
+        type: string
         description: 'Target deployment environment'
       version:
         required: true
@@ -62,6 +65,15 @@ jobs:
           echo "::error::Allowed repositories: ${ALLOWED_REPOS[*]}"
           exit 1
 
+      - name: Validate environment input
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+        run: |
+          case "$ENVIRONMENT" in
+            dev|staging|production) ;;
+            *) echo "::error::Invalid environment"; exit 1 ;;
+          esac
+
       - name: Validate version format
         run: |
           VERSION="${{ inputs.version }}"
@@ -78,6 +90,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: validate
     environment: ${{ inputs.environment }}
+    env:
+      SLACK_WEBHOOK: ${{ secrets.slack_webhook }}
     steps:
       - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11  # v4.1.1
 
@@ -95,9 +109,8 @@ jobs:
           ./scripts/deploy.sh "$ENVIRONMENT" "$VERSION"
 
       - name: Notify deployment
-        if: always() && secrets.slack_webhook != ''
+        if: always() && env.SLACK_WEBHOOK != ''
         env:
-          SLACK_WEBHOOK: ${{ secrets.slack_webhook }}
           ENVIRONMENT: ${{ inputs.environment }}
           VERSION: ${{ inputs.version }}
           STATUS: ${{ job.status }}
@@ -135,7 +148,7 @@ jobs:
 
 **Security Features**:
 
-1. Choice input for environment with fixed values
+1. String input with allowed values check for environment
 2. String input with regex validation for version
 3. Explicit secret passing (no `secrets: inherit`)
 4. Caller repository allowlist validation
@@ -147,7 +160,7 @@ jobs:
 ## Security Best Practices
 
 1. **Always pin to SHA**: Never use branch or tag references for reusable workflows in production
-2. **Validate all inputs**: Use `choice` type or runtime validation for string inputs
+2. **Validate all inputs**: Use runtime validation for string inputs
 3. **Explicit secrets only**: Avoid `secrets: inherit`, declare required secrets explicitly
 4. **Restrict callers**: Validate `github.repository` to allowlist authorized callers
 5. **Minimal permissions**: Declare minimal `permissions` block in reusable workflow
@@ -195,25 +208,28 @@ jobs:
       - run: ${{ inputs.command }}
 ```
 
-**Fix**: Validate input or use choice type
+**Fix**: Validate input
 
 ```yaml
 on:
   workflow_call:
     inputs:
       task:
-        type: choice
-        options: [build, test, deploy]
+        type: string
 jobs:
   run:
     steps:
       - name: Validate task
+        env:
+          TASK: ${{ inputs.task }}
         run: |
-          case "${{ inputs.task }}" in
+          case "$TASK" in
             build|test|deploy) ;;
             *) exit 1 ;;
           esac
-      - run: ./scripts/${{ inputs.task }}.sh
+      - run: ./scripts/"$TASK".sh
+        env:
+          TASK: ${{ inputs.task }}
 ```
 
 ### Mistake 3: Using `secrets: inherit`
@@ -224,7 +240,7 @@ jobs:
 # DANGEROUS
 jobs:
   deploy:
-    uses: ./.github/workflows/reusable-deploy.yml@main
+    uses: org/workflows/.github/workflows/reusable-deploy.yml@main
     secrets: inherit
 ```
 
@@ -233,7 +249,7 @@ jobs:
 ```yaml
 jobs:
   deploy:
-    uses: ./.github/workflows/reusable-deploy.yml@a1b2c3d4e5f6
+    uses: org/workflows/.github/workflows/reusable-deploy.yml@a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
     secrets:
       deploy_key: ${{ secrets.DEPLOY_KEY }}
 ```

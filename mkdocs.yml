@@ -545,6 +545,7 @@ nav:
                   - secure/github-actions-security/examples/release-workflow/index.md
                   - Container Release: secure/github-actions-security/examples/release-workflow/container-release.md
                   - Multi-Arch Builds: secure/github-actions-security/examples/release-workflow/multi-arch-builds.md
+                  - NPM Release: secure/github-actions-security/examples/release-workflow/npm-release.md
                   - Package & Checklist: secure/github-actions-security/examples/release-workflow/package-release-checklist.md
               - Deployment Workflow:
                   - secure/github-actions-security/examples/deployment-workflow/index.md
