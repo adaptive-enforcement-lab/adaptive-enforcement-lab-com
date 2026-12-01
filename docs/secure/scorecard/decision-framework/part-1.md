@@ -321,4 +321,27 @@ If you skip fuzzing, document alternative security measures:
 
 ```markdown
 # SECURITY.md
+
+## Fuzzing Assessment
+
+**Status**: Not implemented
+**Scorecard impact**: 0/10 for Fuzzing check
+
+**Rationale**:
+This project is a static documentation site built with MkDocs Material.
+There is no application code that processes untrusted input.
+
+**Alternative security measures**:
+
+- **Input validation**: N/A - no user input processing
+- **Static analysis**: markdownlint enforces content standards
+- **Dependency scanning**: Renovate + GitHub Dependabot
+- **SAST**: Not applicable (no application code)
+
+**Reassessment trigger**:
+If dynamic content generation or user-submitted content is added,
+fuzzing will be re-evaluated.
+
+**Decision date**: 2026-01-02
+**Next review**: 2026-07-01
 ```

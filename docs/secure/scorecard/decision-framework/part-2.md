@@ -367,6 +367,4 @@ SHA pinning causes authentication failures.
 - Internal decision: `docs/adr/0042-scorecard-action-version-tags.md` (example ADR path in your repository)
 
 **Review frequency**: Annually
-
----
 ```

@@ -219,4 +219,15 @@ fi
 
 # Check no filesystem artifacts remain
 if [[ -d "/tmp/runner-${RUNNER_ID}" ]]; then
+    echo "ERROR: Filesystem artifacts remain: /tmp/runner-${RUNNER_ID}"
+    exit 1
+fi
+
+# Check runner deregistered from GitHub
+if gh api repos/my-org/my-repo/actions/runners | jq -e ".runners[] | select(.name==\"${RUNNER_ID}\")"; then
+    echo "ERROR: Runner ${RUNNER_ID} still registered"
+    exit 1
+fi
+
+echo "==> Cleanup verified: ${RUNNER_ID} completely destroyed"
 ```
