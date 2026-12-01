@@ -14,8 +14,8 @@
 
 /*
  * Palette, defined once. Dark uses the brand colours as they are; light uses
- * darker versions (text 4.5:1, stripes 3:1). Red and orange mean danger and
- * warning. The syntax colours are Ghostty Hardcore and only used in code blocks.
+ * darker versions for text (4.5:1). The stripes are the logo's exact colours
+ * in both schemes. Red and orange mean danger and warning. The syntax colours are Ghostty Hardcore and only used in code blocks.
  */
 :root,
 [data-md-color-scheme="slate"] {
@@ -27,8 +27,6 @@
   --ael-blue: #2196f3;
   --ael-purple: #9e6ffe;
   --ael-teal: #26a69a;
-  --ael-stripe-blue: #2196f3;
-  --ael-stripe-teal: #26a69a;
   --ael-red: #ff5c94;
   --ael-orange: #fd971e;
   --ael-syntax-red: #ff5c94;
@@ -47,8 +45,6 @@
   --ael-blue: #1565c0;
   --ael-purple: #6a2fd4;
   --ael-teal: #0f6f66;
-  --ael-stripe-blue: #1e88e5;
-  --ael-stripe-teal: #1f8f85;
   --ael-red: #c20d4f;
   --ael-orange: #964f00;
   --ael-syntax-red: #c20d4f;
@@ -56,6 +52,12 @@
   --ael-syntax-orange: #964f00;
   --ael-syntax-cyan: #0a6677;
   --ael-syntax-purple: #6a2fd4;
+}
+
+:root {
+  --ael-stripe-blue: #2196f3;
+  --ael-stripe-purple: #9e6ffe;
+  --ael-stripe-teal: #26a69a;
 }
 
 /* Material variables. The scheme names stay: Giscus and Mermaid read them. */
@@ -217,9 +219,14 @@ html {
   box-shadow: none;
 }
 
+.md-header__button.md-logo {
+  margin: 0.1rem 0.2rem;
+  padding: 0;
+}
+
 .md-header__button.md-logo img,
 .md-nav__title .md-nav__button.md-logo img {
-  height: 1.9rem;
+  height: 2.4rem;
 }
 
 .md-header__title {
@@ -558,6 +565,7 @@ html .md-footer-meta.md-typeset .md-copyright__highlight a {
 
 /* Home */
 .ael-blue { fill: var(--ael-stripe-blue); }
+.ael-purple { fill: var(--ael-stripe-purple); }
 .ael-teal { fill: var(--ael-stripe-teal); }
 .ael-gap { fill: var(--ael-bg); }
 
@@ -586,6 +594,51 @@ body:has(.ael-stripes) .md-content { position: relative; z-index: 1; }
   line-height: 1.4;
   max-width: 22em;
 }
+
+/* Video: the poster is replaced by the player on click */
+.ael-player {
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  position: relative;
+}
+
+.ael-player :is(a, iframe, img) {
+  border: 0;
+  height: 100%;
+  inset: 0;
+  max-width: none;
+  position: absolute;
+  width: 100%;
+}
+
+.md-typeset .ael-player a:is(:link, :visited, :hover, :focus) {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Between the poster's claim and its last line, clear of words and face */
+.ael-player span {
+  align-items: center;
+  display: flex;
+  font-size: max(0.8rem, 2.6cqw);
+  gap: 0.6em;
+  left: 5%;
+  line-height: 1;
+  position: absolute;
+  top: 75.8%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.ael-player span svg {
+  fill: none;
+  height: 1.75em;
+  stroke: #2196f3;
+  stroke-width: 3;
+  width: 1.75em;
+}
+
+.ael-player a:is(:hover, :focus-visible) span { text-decoration: underline 0.1rem; }
 
 [dir="ltr"] .md-typeset .ael-acts {
   list-style: none;

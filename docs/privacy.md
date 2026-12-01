@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 description: >-
-  What this website and its publishing app do with data: hosting, comments,
+  What this website and its publishing app do with data: hosting, fonts, comments,
   browser storage, and access to the owner's own YouTube channel.
 comments: false
 provenance: machine
@@ -32,6 +32,7 @@ Some parts of a page come from other servers. Your browser asks for them directl
 | GitHub | The author's profile picture | Blog pages that show the author |
 | giscus | Comments | Pages with a comment section |
 | unpkg | The Mermaid diagram library | Pages with a diagram |
+| YouTube | The video player | Home page, only after you click play |
 | bestpractices.dev | A badge image | One blog post |
 | img.shields.io | A badge image | One Scorecard page |
 

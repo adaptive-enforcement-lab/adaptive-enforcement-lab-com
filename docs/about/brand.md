@@ -59,6 +59,6 @@ The flask integrated with the gear shows that **experimentation and automation a
 
 ## Usage
 
-The logo is transparent and works on both light and dark backgrounds. The name sits below or beside the mark, all of it in shield blue. Under about 48 px, use the flask alone.
+The logo is transparent and works on both light and dark backgrounds. The name sits below or beside the mark, all of it in shield blue. Keep the full mark at 32 px or more. At 16 px, use the flask alone.
 
 On white, use the colors for graphics and large text only, not for body text. Their contrast on white is 3.12 to 1 for shield blue, 3.41 to 1 for purple, and 3.00 to 1 for lab teal.

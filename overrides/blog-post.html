@@ -16,7 +16,8 @@
         {% include "partials/actions.html" %}
         {{ title }}{{ close }}
         <div class="ael-byline">
-          <ul class="md-meta__list" aria-label="{{ lang.t('blog.meta') }}">
+          <p id="byline-label">{{ lang.t("blog.meta") }}</p>
+          <ul class="md-meta__list" aria-labelledby="byline-label">
             <li class="md-meta__item">
               <time datetime="{{ page.config.date.created }}">{{ page.config.date.created | date }}</time>
             </li>

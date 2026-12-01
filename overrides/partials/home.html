@@ -1,17 +1,26 @@
 {#-
   Home page. Every word comes from docs/index.md, the nav titles, and the
-  descriptions of the section pages and posts. The sections and latest posts
+  descriptions of the section pages and posts, plus the video's title and
+  "Play video". The video, the sections and latest posts
   are placed after the first horizontal rule of docs/index.md.
 -#}
 {% set intro, rule, rest = page.content.partition("<hr />") %}
 <div class="ael-home">
   <div class="ael-hero">{{ intro }}</div>
+  {% set video = config.extra.intro_video %}
+  <h2 id="intro-video">{{ video.title }}</h2>
+  <div class="ael-player">
+    <a href="https://youtu.be/{{ video.id }}" data-ael-video="{{ video.id }}" data-title="{{ video.title | e }}" aria-describedby="intro-video">
+      <span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 5v15M8 28v15M8 5l15 8.4M28 16.2 43 24 28 32M8 43l15-8.4"/></svg>Play video</span>
+      <img src="{{ video.poster | url }}" alt="{{ video.alt | e }}" width="1280" height="720" loading="lazy">
+    </a>
+  </div>
   <ul class="ael-acts">
     {% for url in ["patterns/", "enforce/", "secure/", "build/"] %}
       {% for section in nav.items if section.children and section.children[0].url == url %}
         <li>
           <a href="{{ url | url }}">
-            <b><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ael-blue" d="M14 2h10L12 38H2z"/><path class="ael-teal" d="M28 2h10L26 38H16z"/></svg>{{ section.title }}</b>
+            <b><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ael-blue" d="M14 2h5.33l-12 36H2z"/><path class="ael-purple" d="M23.33 2h5.34l-12 36h-5.34z"/><path class="ael-teal" d="M32.67 2H38L26 38h-5.33z"/></svg>{{ section.title }}</b>
             <span>{{ section.children[0].meta.description }}</span>
           </a>
         </li>
