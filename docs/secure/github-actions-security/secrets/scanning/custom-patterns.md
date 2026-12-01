@@ -161,6 +161,8 @@ Leaked secrets remain in Git history even after revocation. Remove completely.
 # remove-secret-from-history.sh
 # Remove leaked secret from all Git history
 
+set -euo pipefail
+
 # 1. Clone mirror
 git clone --mirror https://github.com/org/repo.git repo-mirror
 cd repo-mirror
