@@ -157,16 +157,19 @@ jobs:
   emergency-rotate:
     runs-on: ubuntu-latest
     environment: production
+    env:
+      SECRET_NAME: ${{ inputs.secret_name }}
+      REASON: ${{ inputs.reason }}
     steps:
       - name: Create incident ticket
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh issue create \
-            --title "🚨 Emergency Rotation: ${{ inputs.secret_name }}" \
+            --title "🚨 Emergency Rotation: ${SECRET_NAME}" \
             --label "security,incident,secrets" \
-            --body "**Secret**: ${{ inputs.secret_name }}
-          **Reason**: ${{ inputs.reason }}
+            --body "**Secret**: ${SECRET_NAME}
+          **Reason**: ${REASON}
           **Triggered by**: @${{ github.actor }}
           **Timestamp**: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
@@ -180,28 +183,28 @@ jobs:
       - name: Revoke old credential immediately
         run: |
           # Cloud-specific revocation logic here
-          echo "Revoking ${{ inputs.secret_name }} immediately"
+          echo "Revoking ${SECRET_NAME} immediately"
 
       - name: Generate and deploy new credential
         run: |
           # Generate replacement credential
-          echo "Generating new credential for ${{ inputs.secret_name }}"
+          echo "Generating new credential for ${SECRET_NAME}"
 
       - name: Send alert to security team
         run: |
           # Send high-priority notification
-          curl -X POST "${{ secrets.SLACK_WEBHOOK_URL }}" \
-            -H 'Content-Type: application/json' \
-            -d '{
-              "text": "🚨 EMERGENCY SECRET ROTATION",
-              "blocks": [
-                {
-                  "type": "section",
-                  "text": {
-                    "type": "mrkdwn",
-                    "text": "*Secret*: `${{ inputs.secret_name }}`\n*Reason*: ${{ inputs.reason }}\n*Triggered by*: @${{ github.actor }}"
-                  }
+          jq -n '{
+            text: "🚨 EMERGENCY SECRET ROTATION",
+            blocks: [
+              {
+                type: "section",
+                text: {
+                  type: "mrkdwn",
+                  text: "*Secret*: `\(env.SECRET_NAME)`\n*Reason*: \(env.REASON)\n*Triggered by*: @\(env.GITHUB_ACTOR)"
                 }
-              ]
-            }'
+              }
+            ]
+          }' | curl -X POST "${{ secrets.SLACK_WEBHOOK_URL }}" \
+            -H 'Content-Type: application/json' \
+            -d @-
 ```

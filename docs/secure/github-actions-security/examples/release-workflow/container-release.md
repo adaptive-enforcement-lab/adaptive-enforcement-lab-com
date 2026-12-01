@@ -144,11 +144,23 @@ jobs:
         env:
           COSIGN_EXPERIMENTAL: 1  # Enable keyless signing
 
+      # SECURITY: Generate the SBOM from the pushed image digest
+      - name: Generate SBOM
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56  # v0.24.4
+        with:
+          image: ghcr.io/${{ github.repository }}@${{ needs.build-container.outputs.digest }}
+          registry-username: ${{ github.actor }}
+          registry-password: ${{ secrets.GITHUB_TOKEN }}
+          format: spdx-json
+          output-file: sbom.spdx.json
+          upload-release-assets: false
+
       # SECURITY: Attest SBOM with Cosign
       - name: Attest SBOM
         run: |
           cosign attest --yes \
-            --predicate <(cosign download sbom ghcr.io/${{ github.repository }}@${{ needs.build-container.outputs.digest }}) \
+            --type spdxjson \
+            --predicate sbom.spdx.json \
             ghcr.io/${{ github.repository }}@${{ needs.build-container.outputs.digest }}
         env:
           COSIGN_EXPERIMENTAL: 1
@@ -164,7 +176,8 @@ jobs:
 2. Push to GHCR with digest-based reference
 3. Scan with Trivy for vulnerabilities
 4. Sign with Cosign keyless signing (OIDC)
-5. Attest with GitHub attestations API
+5. Generate an SPDX SBOM and attest it with Cosign
+6. Attest provenance with GitHub attestations API
 
 **Security Controls**:
 

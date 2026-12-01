@@ -84,9 +84,11 @@ jobs:
     steps:
       - name: Parse bypass request
         id: parse
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
-          REPO=$(echo "${{ github.event.issue.body }}" | grep "Repository:" | cut -d: -f2 | xargs)
-          DURATION=$(echo "${{ github.event.issue.body }}" | grep "Duration:" | cut -d: -f2 | xargs)
+          REPO=$(printf '%s\n' "$ISSUE_BODY" | grep "Repository:" | cut -d: -f2 | xargs)
+          DURATION=$(printf '%s\n' "$ISSUE_BODY" | grep "Duration:" | cut -d: -f2 | xargs)
           echo "repo=${REPO}" >> $GITHUB_OUTPUT
           echo "duration=${DURATION}" >> $GITHUB_OUTPUT
 
@@ -101,34 +103,32 @@ jobs:
       - name: Backup and disable protection
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPO: ${{ steps.parse.outputs.repo }}
         run: |
-          REPO="${{ steps.parse.outputs.repo }}"
           DEFAULT_BRANCH=$(gh api "repos/${REPO}" --jq '.default_branch')
-
           # Backup current configuration
           gh api "repos/${REPO}/branches/${DEFAULT_BRANCH}/protection" > backup.json
-
           # Disable protection
           gh api --method DELETE "repos/${REPO}/branches/${DEFAULT_BRANCH}/protection"
 
       - name: Log and schedule restoration
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPO: ${{ steps.parse.outputs.repo }}
+          DURATION: ${{ steps.parse.outputs.duration }}
+          REQUESTOR: ${{ github.event.issue.user.login }}
+          APPROVER: ${{ github.event.sender.login }}
         run: |
           # Log bypass action
-          echo "{\"timestamp\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\",\"repo\":\"${{ steps.parse.outputs.repo }}\",\"requestor\":\"${{ github.event.issue.user.login }}\",\"approver\":\"${{ github.event.sender.login }}\",\"duration\":\"${{ steps.parse.outputs.duration }}\"}" >> bypass-audit.log
-
+          echo "{\"timestamp\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\",\"repo\":\"${REPO}\",\"requestor\":\"${REQUESTOR}\",\"approver\":\"${APPROVER}\",\"duration\":\"${DURATION}\"}" >> bypass-audit.log
           # Calculate delay and schedule restoration
-          DURATION="${{ steps.parse.outputs.duration }}"
           SECONDS=$(echo "${DURATION}" | sed 's/h/*3600/; s/m/*60/' | bc)
-
           gh workflow run restore-protection.yml \
-            -f repository="${{ steps.parse.outputs.repo }}" \
+            -f repository="${REPO}" \
             -f backup_file="backup.json" \
             -f delay="${SECONDS}"
-
           gh issue comment ${{ github.event.issue.number }} --body \
-            "✅ Bypass approved. Protection will auto-restore in ${{ steps.parse.outputs.duration }}."
+            "✅ Bypass approved. Protection will auto-restore in ${DURATION}."
 ```
 
 **Issue template**:
@@ -187,7 +187,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Wait for bypass duration
-        run: sleep ${{ github.event.inputs.delay }}
+        env:
+          DELAY: ${{ github.event.inputs.delay }}
+        run: sleep "$DELAY"
 
       - name: Generate GitHub App token
         id: app-token
@@ -200,14 +202,13 @@ jobs:
       - name: Restore and verify protection
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPO: ${{ github.event.inputs.repository }}
+          BACKUP_FILE: ${{ github.event.inputs.backup_file }}
         run: |
-          REPO="${{ github.event.inputs.repository }}"
           DEFAULT_BRANCH=$(gh api "repos/${REPO}" --jq '.default_branch')
-
           # Restore from backup
           gh api --method PUT "repos/${REPO}/branches/${DEFAULT_BRANCH}/protection" \
-            --input ${{ github.event.inputs.backup_file }}
-
+            --input "$BACKUP_FILE"
           # Verify restoration
           if gh api "repos/${REPO}/branches/${DEFAULT_BRANCH}/protection" &>/dev/null; then
             echo "✅ Protection successfully restored"
@@ -215,7 +216,6 @@ jobs:
             echo "❌ Protection restoration failed"
             exit 1
           fi
-
           # Log restoration
           echo "{\"timestamp\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\",\"repo\":\"${REPO}\",\"action\":\"restore\"}" >> bypass-audit.log
 ```

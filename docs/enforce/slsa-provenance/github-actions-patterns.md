@@ -103,9 +103,12 @@ jobs:
 
       - name: Generate artifact hashes
         id: hash
+        env:
+          ARTIFACT_PATH: ${{ inputs.artifact-path }}
         run: |
           cd artifacts
-          sha256sum ${{ inputs.artifact-path }} | base64 -w0 > ../hashes.txt
+          # Unquoted on purpose: the input is a glob pattern
+          sha256sum -- $ARTIFACT_PATH | base64 -w0 > ../hashes.txt
           echo "hashes=$(cat ../hashes.txt)" >> "$GITHUB_OUTPUT"
 
       - uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
@@ -194,10 +197,12 @@ jobs:
 
       - name: Generate image hash
         id: hash
+        env:
+          IMAGE: ${{ inputs.image }}
         run: |
-          IMAGE_DIGEST=$(skopeo inspect container-image:${{ inputs.image }} \
+          IMAGE_DIGEST=$(skopeo inspect "container-image:${IMAGE}" \
             --format '{{.Digest}}')
-          echo "${{ inputs.image }}@${IMAGE_DIGEST}" | base64 -w0 > hash.txt
+          echo "${IMAGE}@${IMAGE_DIGEST}" | base64 -w0 > hash.txt
           echo "hashes=$(cat hash.txt)" >> "$GITHUB_OUTPUT"
 
       - uses: slsa-framework/slsa-github-generator/.github/workflows/generator_container_slsa3.yml@v2.1.0
@@ -275,11 +280,16 @@ runs:
 
     - name: Verify provenance
       shell: bash
+      env:
+        ARTIFACT_PATH: ${{ inputs.artifact-path }}
+        PROVENANCE_PATH: ${{ inputs.provenance-path }}
+        SOURCE_URI: ${{ inputs.source-uri }}
       run: |
-        for artifact in ${{ inputs.artifact-path }}; do
+        # Unquoted on purpose: the input can be a glob pattern
+        for artifact in $ARTIFACT_PATH; do
           slsa-verifier verify-artifact "$artifact" \
-            --provenance-path "${{ inputs.provenance-path }}" \
-            --source-uri "${{ inputs.source-uri }}"
+            --provenance-path "$PROVENANCE_PATH" \
+            --source-uri "$SOURCE_URI"
         done
 ```
 

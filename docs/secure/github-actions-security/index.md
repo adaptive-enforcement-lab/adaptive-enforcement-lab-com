@@ -240,8 +240,10 @@ jobs:
 
       # (5) Validate inputs before use
       - name: Run tests
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          if [[ "${{ github.event.pull_request.title }}" =~ ^[a-zA-Z0-9\ \-]+$ ]]; then
+          if [[ "$PR_TITLE" =~ ^[a-zA-Z0-9\ \-]+$ ]]; then
             npm test
           else
             echo "Invalid PR title format"

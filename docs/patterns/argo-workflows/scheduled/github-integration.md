@@ -77,9 +77,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Log trigger info
+        env:
+          TRIGGER: ${{ github.event.client_payload.trigger }}
+          ARTIFACT: ${{ github.event.client_payload.artifact }}
         run: |
-          echo "Triggered by: ${{ github.event.client_payload.trigger }}"
-          echo "Artifact: ${{ github.event.client_payload.artifact }}"
+          echo "Triggered by: $TRIGGER"
+          echo "Artifact: $ARTIFACT"
 
       - name: Run build
         run: |

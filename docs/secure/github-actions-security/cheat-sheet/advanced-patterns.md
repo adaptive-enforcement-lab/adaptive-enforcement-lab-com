@@ -172,8 +172,10 @@ jobs:
             exit 1
           fi
 
-      - run: ./deploy.sh "${{ inputs.environment }}" "${{ inputs.version }}"
+      - run: ./deploy.sh "$ENV_INPUT" "$VERSION_INPUT"
         env:
+          ENV_INPUT: ${{ inputs.environment }}
+          VERSION_INPUT: ${{ inputs.version }}
           DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
 ```
 

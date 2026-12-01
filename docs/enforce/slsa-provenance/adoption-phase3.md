@@ -127,8 +127,9 @@ jobs:
       - name: Download artifacts
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
         run: |
-          gh release download ${{ github.event.release.tag_name }} \
+          gh release download "$TAG" \
             --repo ${{ github.repository }}
 
       - name: Install slsa-verifier

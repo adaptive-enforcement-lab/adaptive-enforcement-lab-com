@@ -75,9 +75,9 @@ jobs:
           esac
 
       - name: Validate version format
+        env:
+          VERSION: ${{ inputs.version }}
         run: |
-          VERSION="${{ inputs.version }}"
-
           if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9\.]+)?$ ]]; then
             echo "::error::Invalid version format: $VERSION"
             echo "::error::Expected format: vX.Y.Z or vX.Y.Z-prerelease"
@@ -287,8 +287,8 @@ jobs:
 
 | Input Data | Type | Validation |
 | ---------- | ---- | ---------- |
-| Fixed set of values | `choice` | Automatic |
-| Environment name | `environment` | GitHub validates |
+| Fixed set of values | `string` | Runtime allowlist required |
+| Environment name | `string` | Runtime allowlist required |
 | Free text | `string` | Runtime validation required |
 | Version number | `string` | Regex validation |
 | Feature flag | `boolean` | Type validated |

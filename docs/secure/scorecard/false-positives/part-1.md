@@ -260,7 +260,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check label (safe - no PR code execution)
-        run: echo "Label: ${{ github.event.pull_request.labels }}"
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ', ') }}
+        run: |
+          echo "Labels: $LABELS"
 ```
 
 **Expected score**: Scorecard will still flag this. Accept 8/10 or 9/10.

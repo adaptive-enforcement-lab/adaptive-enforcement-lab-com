@@ -115,57 +115,51 @@ File should have been in `.gitignore`.
 
 ### Automated Alert Notifications
 
-Integrate secret scanning alerts with incident response tools.
+GitHub sends alert activity as a `secret_scanning_alert` webhook. That webhook is not a workflow trigger. A repository, organization, or GitHub App webhook delivers it to your own receiver for immediate response.
+
+A scheduled workflow can report open alerts without a receiver. It repeats the report until the alerts are resolved. `GITHUB_TOKEN` cannot read secret scanning alerts, so the workflow uses a GitHub App token. The App needs read access to the "Secret scanning alerts" repository permission.
 
 **Slack Notification**:
 
 ```yaml
 # .github/workflows/secret-alert-notification.yml
-# Send Slack alert when secret detected
+# Report open secret scanning alerts to Slack
 
-name: Secret Scanning Alert
+name: Secret Scanning Alerts
 on:
-  secret_scanning_alert:
-    types: [created, reopened]
+  schedule:
+    - cron: '17 * * * *'
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
-      - name: Send Slack alert
-        uses: slackapi/slack-github-action@70cd7be8e40a46e8b0eced40b0de447bdb42f68e  # v1.26.0
+      - name: Generate token
+        id: app-token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349  # v2
         with:
-          webhook-url: ${{ secrets.SLACK_SECURITY_WEBHOOK }}
-          webhook-type: incoming-webhook
-          payload: |
-            {
-              "text": "🔴 Secret Detected in Repository",
-              "blocks": [
-                {
-                  "type": "section",
-                  "text": {
-                    "type": "mrkdwn",
-                    "text": "*Secret Detected: ${{ github.event.alert.secret_type }}*\n\nRepository: ${{ github.repository }}\nLocation: ${{ github.event.alert.locations[0].path }}\nAlert: ${{ github.event.alert.html_url }}"
-                  }
-                },
-                {
-                  "type": "actions",
-                  "elements": [
-                    {
-                      "type": "button",
-                      "text": {
-                        "type": "plain_text",
-                        "text": "View Alert"
-                      },
-                      "url": "${{ github.event.alert.html_url }}"
-                    }
-                  ]
-                }
-              ]
-            }
+          app-id: ${{ secrets.SECURITY_APP_ID }}
+          private-key: ${{ secrets.SECURITY_APP_PRIVATE_KEY }}
+          permission-secret-scanning-alerts: read
+
+      - name: Report open alerts
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          SLACK_WEBHOOK: ${{ secrets.SLACK_SECURITY_WEBHOOK }}
+        run: |
+          gh api --paginate \
+            "repos/${GITHUB_REPOSITORY}/secret-scanning/alerts?state=open&per_page=100" \
+            --jq '.[] | "\(.secret_type_display_name): \(.html_url)"' > alerts.txt
+
+          if [ ! -s alerts.txt ]; then
+            echo "No open alerts"
+            exit 0
+          fi
+
+          jq -Rs '{text: "Open secret scanning alerts in \(env.GITHUB_REPOSITORY)\n\(.)"}' alerts.txt |
+            curl --fail -X POST "$SLACK_WEBHOOK" -H 'Content-Type: application/json' -d @-
 ```
 
 ## Pre-Commit Secret Scanning

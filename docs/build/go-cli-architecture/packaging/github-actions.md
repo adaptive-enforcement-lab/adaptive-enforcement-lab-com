@@ -101,9 +101,9 @@ runs:
   steps:
     - name: Download binary
       shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
       run: |
-        VERSION="${{ inputs.version }}"
-
         if [ "$VERSION" = "latest" ]; then
           VERSION=$(curl -sL "https://api.github.com/repos/OWNER/REPO/releases/latest" \
            | jq -r '.tag_name')
@@ -119,10 +119,13 @@ runs:
     - name: Run analysis
       id: analyze
       shell: bash
+      env:
+        CHECK: ${{ inputs.check }}
+        TARGET_PATH: ${{ inputs.path }}
       run: |
         ARGS=""
-        [ "${{ inputs.check }}" = "true" ] && ARGS="--check"
-        /tmp/my-action $ARGS "${{ inputs.path }}"
+        [ "$CHECK" = "true" ] && ARGS="--check"
+        /tmp/my-action $ARGS "$TARGET_PATH"
 ```
 
 ---

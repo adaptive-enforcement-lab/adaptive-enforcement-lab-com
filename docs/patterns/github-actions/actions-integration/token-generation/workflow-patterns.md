@@ -143,11 +143,13 @@ jobs:
           path: target
 
       - name: Update workflow file
+        env:
+          WORKFLOW_FILE: ${{ github.event.inputs.workflow_file }}
         run: |
           # Copy template to target
           mkdir -p target/.github/workflows
-          cp template/${{ github.event.inputs.workflow_file }} \
-             target/${{ github.event.inputs.workflow_file }}
+          cp "template/${WORKFLOW_FILE}" \
+             "target/${WORKFLOW_FILE}"
 
           cd target
 
@@ -161,7 +163,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add ${{ github.event.inputs.workflow_file }}
+          git add -- "$WORKFLOW_FILE"
           git commit -m "chore: update security scan workflow
 
           Synchronized from central template repository."

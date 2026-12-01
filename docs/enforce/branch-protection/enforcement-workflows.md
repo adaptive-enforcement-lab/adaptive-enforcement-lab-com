@@ -97,9 +97,9 @@ jobs:
         id: config
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPO: ${{ github.event.client_payload.repository || github.event.inputs.repository }}
         run: |
-          REPO="${{ github.event.client_payload.repository || github.event.inputs.repository }}"
-          TIER=$(jq -r ".repositories[\"${REPO}\"].tier // \"standard\"" config/branch-protection.json)
+          TIER=$(jq -r '.repositories[env.REPO].tier // "standard"' config/branch-protection.json)
           echo "tier=${TIER}" >> $GITHUB_OUTPUT
           echo "repo=${REPO}" >> $GITHUB_OUTPUT
 
@@ -107,17 +107,19 @@ jobs:
         id: current
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPO: ${{ steps.config.outputs.repo }}
         run: |
-          REPO="${{ steps.config.outputs.repo }}"
           gh api "repos/${REPO}/branches/main/protection" \
             > current-protection.json 2>/dev/null || echo '{}' > current-protection.json
 
       - name: Detect drift
         id: drift
+        env:
+          TIER: ${{ steps.config.outputs.tier }}
         run: |
           python3 scripts/detect-drift.py \
             --current current-protection.json \
-            --tier "${{ steps.config.outputs.tier }}" \
+            --tier "$TIER" \
             --output drift-report.json
 
           test -s drift-report.json && echo "detected=true" >> $GITHUB_OUTPUT || echo "detected=false" >> $GITHUB_OUTPUT
@@ -126,11 +128,10 @@ jobs:
         if: steps.drift.outputs.detected == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPO: ${{ steps.config.outputs.repo }}
+          TIER: ${{ steps.config.outputs.tier }}
         run: |
-          REPO="${{ steps.config.outputs.repo }}"
-          TIER="${{ steps.config.outputs.tier }}"
-
-          jq ".tier_configs[\"${TIER}\"]" config/branch-protection.json | \
+          jq '.tier_configs[env.TIER]' config/branch-protection.json | \
             gh api --method PUT "repos/${REPO}/branches/main/protection" --input -
 
           echo "✅ Protection restored for ${REPO}" >> $GITHUB_STEP_SUMMARY
@@ -139,9 +140,10 @@ jobs:
         if: steps.drift.outputs.detected == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPO: ${{ steps.config.outputs.repo }}
         run: |
           gh issue create \
-            --repo "${{ steps.config.outputs.repo }}" \
+            --repo "$REPO" \
             --title "Branch protection drift auto-remediated" \
             --body "$(cat drift-report.json | jq -r '.summary')" \
             --label "security,auto-remediated"

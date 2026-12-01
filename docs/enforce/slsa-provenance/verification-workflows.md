@@ -212,11 +212,13 @@ jobs:
       verified: ${{ steps.verify.outputs.verified }}
     steps:
       - uses: slsa-framework/slsa-verifier/actions/installer@v2.6.0
-      - run: |
-          gh release download "${{ inputs.image_tag }}" \
+      - env:
+          IMAGE_TAG: ${{ inputs.image_tag }}
+        run: |
+          gh release download "$IMAGE_TAG" \
             --pattern '*.intoto.jsonl' --repo "${{ github.repository }}"
           slsa-verifier verify-image \
-            "ghcr.io/${{ github.repository }}:${{ inputs.image_tag }}" \
+            "ghcr.io/${{ github.repository }}:${IMAGE_TAG}" \
             --provenance-path *.intoto.jsonl \
             --source-uri "github.com/${{ github.repository }}"
       - id: verify
@@ -227,9 +229,11 @@ jobs:
     if: needs.verify.outputs.verified == 'true'
     runs-on: ubuntu-latest
     steps:
-      - run: |
+      - env:
+          IMAGE_TAG: ${{ inputs.image_tag }}
+        run: |
           kubectl set image deployment/app \
-            app="ghcr.io/${{ github.repository }}:${{ inputs.image_tag }}"
+            app="ghcr.io/${{ github.repository }}:${IMAGE_TAG}"
 ```
 
 **Enforcement**: Deployment blocked unless `verify` job succeeds.

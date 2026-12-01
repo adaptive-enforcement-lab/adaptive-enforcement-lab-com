@@ -155,20 +155,23 @@ jobs:
 
       # SECURITY: List available revisions for visibility
       - name: List available revisions
+        env:
+          SERVICE_NAME: ${{ vars.SERVICE_NAME }}-${{ github.event.inputs.environment }}
         run: |
-          echo "Available revisions for ${{ vars.SERVICE_NAME }}-${{ github.event.inputs.environment }}:"
+          echo "Available revisions for ${SERVICE_NAME}:"
           gcloud run revisions list \
-            --service ${{ vars.SERVICE_NAME }}-${{ github.event.inputs.environment }} \
+            --service "${SERVICE_NAME}" \
             --region ${{ vars.GCP_REGION }} \
             --limit 10
 
       - name: Determine rollback target
         id: target
+        env:
+          SERVICE_NAME: ${{ vars.SERVICE_NAME }}-${{ github.event.inputs.environment }}
+          REVISION: ${{ github.event.inputs.revision }}
         run: |
-          SERVICE_NAME="${{ vars.SERVICE_NAME }}-${{ github.event.inputs.environment }}"
-
-          if [[ -n "${{ github.event.inputs.revision }}" ]]; then
-            TARGET_REVISION="${{ github.event.inputs.revision }}"
+          if [[ -n "${REVISION}" ]]; then
+            TARGET_REVISION="${REVISION}"
           else
             # Get previous revision (second in list)
             TARGET_REVISION=$(gcloud run revisions list \
@@ -183,10 +186,10 @@ jobs:
 
       # SECURITY: Perform rollback
       - name: Execute rollback
+        env:
+          SERVICE_NAME: ${{ vars.SERVICE_NAME }}-${{ github.event.inputs.environment }}
+          TARGET_REVISION: ${{ steps.target.outputs.target-revision }}
         run: |
-          SERVICE_NAME="${{ vars.SERVICE_NAME }}-${{ github.event.inputs.environment }}"
-          TARGET_REVISION="${{ steps.target.outputs.target-revision }}"
-
           gcloud run services update-traffic "${SERVICE_NAME}" \
             --region ${{ vars.GCP_REGION }} \
             --to-revisions "${TARGET_REVISION}=100"
@@ -194,9 +197,9 @@ jobs:
           echo "Rollback complete: 100% traffic to ${TARGET_REVISION}"
 
       - name: Verify rollback
+        env:
+          SERVICE_NAME: ${{ vars.SERVICE_NAME }}-${{ github.event.inputs.environment }}
         run: |
-          SERVICE_NAME="${{ vars.SERVICE_NAME }}-${{ github.event.inputs.environment }}"
-
           SERVICE_URL=$(gcloud run services describe "${SERVICE_NAME}" \
             --region ${{ vars.GCP_REGION }} \
             --format 'value(status.url)')
