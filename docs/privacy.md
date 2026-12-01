@@ -64,7 +64,7 @@ The sign-in token is stored on the owner's computer.
 
 The app keeps the channel's statistics in the owner's own CRM, to follow how videos do over time. At least every 30 days it checks that access still stands and the videos still exist.
 
-Stored statistics are deleted within 7 days of a request through the contact below. Deleting them does not affect data on YouTube. The app does not sell or share this data.
+If deletion is requested through the contact below, or access is withdrawn, the stored statistics are deleted within 7 days. Deleting them does not affect data on YouTube. The app does not sell or share this data.
 
 The use of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
 
