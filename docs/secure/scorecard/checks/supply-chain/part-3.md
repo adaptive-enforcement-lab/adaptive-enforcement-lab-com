@@ -109,7 +109,7 @@ Instead of committing binaries:
 # Upload to GitHub Releases
 
 - name: Upload Release Asset
-  run: gh release upload ${{ github.ref_name }} binary_file
+  run: gh release upload "$GITHUB_REF_NAME" binary_file
 ```
 
 **For dependencies**:

@@ -153,12 +153,12 @@ sign-source-archives:
     - name: Sign source archives
 
       run: |
-        gh release download ${{ github.ref_name }} \
+        gh release download "$GITHUB_REF_NAME" \
           --pattern "*.zip" --pattern "*.tar.gz" --dir source/
         for file in source/*; do
           cosign sign-blob "$file" --output-signature="${file}.sig" --yes
         done
-        gh release upload ${{ github.ref_name }} source/*.sig
+        gh release upload "$GITHUB_REF_NAME" source/*.sig
       env:
         GH_TOKEN: ${{ github.token }}
 ```

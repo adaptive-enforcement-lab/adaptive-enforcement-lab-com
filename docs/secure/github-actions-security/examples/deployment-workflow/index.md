@@ -106,7 +106,7 @@ jobs:
             --tag ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.ARTIFACT_REGISTRY_REPO }}/${{ vars.SERVICE_NAME }}:${{ github.sha }} \
             --tag ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.ARTIFACT_REGISTRY_REPO }}/${{ vars.SERVICE_NAME }}:latest \
             --label "git-commit=${{ github.sha }}" \
-            --label "git-ref=${{ github.ref }}" \
+            --label "git-ref=${GITHUB_REF}" \
             --label "build-date=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" \
             .
 

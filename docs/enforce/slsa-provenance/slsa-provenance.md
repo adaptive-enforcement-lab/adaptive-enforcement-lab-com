@@ -22,6 +22,9 @@ Practical implementation patterns for `slsa-github-generator` in GitHub Actions 
 !!! warning "Version Tag Requirement"
     `slsa-github-generator` **must** use version tags (`@v2.1.0`), not SHA pins. `slsa-verifier` validates against known version tags. SHA references fail verification. Document this exception in Renovate config.
 
+!!! warning "Generator No Longer Actively Maintained"
+    The [`slsa-github-generator` project](https://github.com/slsa-framework/slsa-github-generator#readme) states that it is no longer actively maintained. It suggests [GitHub artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations) instead.
+
 ---
 
 ## What This Guide Covers

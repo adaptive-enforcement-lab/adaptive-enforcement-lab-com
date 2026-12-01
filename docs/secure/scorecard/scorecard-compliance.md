@@ -180,7 +180,7 @@ gh release upload "$TAG" "source_${TAG}.tar.gz.sig"
 ```yaml
 - name: Sign Source Archives
   run: |
-    TAG="${{ github.ref_name }}"
+    TAG="${GITHUB_REF_NAME}"
     curl -sL "https://github.com/${{ github.repository }}/archive/refs/tags/${TAG}.tar.gz" \
       -o "source_${TAG}.tar.gz"
     curl -sL "https://github.com/${{ github.repository }}/archive/refs/tags/${TAG}.zip" \

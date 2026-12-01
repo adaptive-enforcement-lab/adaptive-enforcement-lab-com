@@ -115,7 +115,7 @@ jobs:
           {
             "source_repo": "${{ github.repository }}",
             "source_commit": "${{ github.sha }}",
-            "build_ref": "${{ github.ref }}",
+            "build_ref": "${GITHUB_REF}",
             "builder": "github-actions",
             "build_time": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           }
@@ -262,7 +262,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create ${{ github.ref_name }} dist/*
+          gh release create "$GITHUB_REF_NAME" dist/*
 ```
 
 ### Validation Checkpoint: Level 2

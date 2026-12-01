@@ -107,9 +107,9 @@ GitHub retains workflow logs for 90 days by default. For longer retention:
 
 - name: Archive SBOM
   run: |
-    VERSION="${{ github.ref_name }}"
+    VERSION="${GITHUB_REF_NAME}"
     aws s3 cp sbom.cdx.json \
-      s3://audit-evidence/sboms/${VERSION}/sbom-${VERSION}.cdx.json
+      "s3://audit-evidence/sboms/${VERSION}/sbom-${VERSION}.cdx.json"
 ```
 
 **Versioning Strategy**: One SBOM per release, timestamped, immutable.

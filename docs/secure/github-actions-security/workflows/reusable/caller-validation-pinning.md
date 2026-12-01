@@ -204,6 +204,7 @@ on:
         type: string
 jobs:
   run:
+    runs-on: ubuntu-latest
     steps:
       - run: ${{ inputs.command }}
 ```
@@ -218,6 +219,7 @@ on:
         type: string
 jobs:
   run:
+    runs-on: ubuntu-latest
     steps:
       - name: Validate task
         env:
@@ -263,6 +265,7 @@ jobs:
 ```yaml
 jobs:
   validate:
+    runs-on: ubuntu-latest
     steps:
       - run: |
           if [[ "${{ github.repository }}" != "org/allowed-repo" ]]; then

@@ -74,7 +74,7 @@ jobs:
       # SECURITY: Verify tag signature if commit signing enforced
       - name: Verify tag signature
         run: |
-          git verify-tag ${{ github.ref_name }} || {
+          git verify-tag "$GITHUB_REF_NAME" || {
             echo "::error::Tag signature verification failed"
             exit 1
           }
@@ -171,7 +171,7 @@ jobs:
     steps:
       - name: Download release artifacts
         run: |
-          gh release download ${{ github.ref_name }} \
+          gh release download "$GITHUB_REF_NAME" \
             --repo ${{ github.repository }} \
             --dir verification/
         env:

@@ -177,12 +177,12 @@ jobs:
       - name: Build container with buildah
         id: build
         run: |
-          IMAGE="ghcr.io/org/image:${{ github.ref_name }}"
+          IMAGE="ghcr.io/org/image:${GITHUB_REF_NAME}"
 
           # Build with OCI-compliant tooling
           buildah build \
             --tag "${IMAGE}" \
-            --label org.opencontainers.image.version="${{ github.ref_name }}" \
+            --label org.opencontainers.image.version="${GITHUB_REF_NAME}" \
             .
 
           # Push to registry
