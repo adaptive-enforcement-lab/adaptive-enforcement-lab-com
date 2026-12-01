@@ -60,7 +60,13 @@ The app uses YouTube API Services. It uploads the owner's videos to the owner's 
 | `youtube.readonly` | Read the channel's video list and statistics |
 | `yt-analytics.readonly` | Read the channel's analytics |
 
-The sign-in token is stored on the owner's computer. The app shows the channel's statistics when asked and does not store them. It does not sell or share this data.
+The sign-in token is stored on the owner's computer.
+
+The app keeps the channel's statistics in the owner's own CRM, to follow how videos do over time. At least every 30 days it checks that access still stands and the videos still exist.
+
+If deletion is requested through the contact below, or access is withdrawn, the stored statistics are deleted from the CRM within 7 days. Encrypted backups keep older copies until they expire, up to about a year.
+
+Deleting the statistics does not affect data on YouTube. The app does not sell or share this data.
 
 The use of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
 
