@@ -280,6 +280,7 @@ jobs:
     env:
       DURATION_HOURS: ${{ github.event.inputs.duration_hours }}
       JUSTIFICATION: ${{ github.event.inputs.justification }}
+      BINDING_NAME: breakglass-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Validate Request
         run: |
@@ -305,24 +306,22 @@ jobs:
           apiVersion: rbac.authorization.k8s.io/v1
           kind: ClusterRoleBinding
           metadata:
-            name: breakglass-${GITHUB_ACTOR}-$(date +%s)
+            name: ${BINDING_NAME}
+            labels: {breakglass: "true"}
             annotations:
               expires-at: "$(date -u -d "+${DURATION_HOURS} hours" +%Y-%m-%dT%H:%M:%SZ)"
               justification: $(jq -n 'env.JUSTIFICATION')
-          roleRef:
-            apiGroup: rbac.authorization.k8s.io
-            kind: ClusterRole
-            name: cluster-admin
+          roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: cluster-admin}
           subjects:
-            - kind: User
-              name: ${GITHUB_ACTOR}
-              apiGroup: rbac.authorization.k8s.io
+            - {apiGroup: rbac.authorization.k8s.io, kind: User, name: "${GITHUB_ACTOR}"}
           EOF
 
-      - name: Schedule Cleanup
-        run: |
-          sleep "${DURATION_HOURS}h"
-          kubectl delete clusterrolebinding -l creator=${GITHUB_ACTOR}
+      - name: Hold Access
+        run: sleep "${DURATION_HOURS}h"
+
+      - name: Revoke Access
+        if: always()
+        run: kubectl delete clusterrolebinding "$BINDING_NAME" --ignore-not-found
 ```
 
 ### CronJob for Expired Binding Cleanup
@@ -347,15 +346,21 @@ spec:
                 - /bin/bash
                 - -c
                 - |
-                  NOW=$(date -u +%s)
-                  kubectl get clusterrolebindings -o json | jq -r '
+                  set -o pipefail
+                  kubectl get clusterrolebindings -l breakglass=true -o json | jq -r '
                     .items[] |
-                    select(.metadata.annotations."expires-at" != null) |
-                    select((.metadata.annotations."expires-at" | fromdateiso8601) < '$NOW') |
+                    # A missing or unreadable expiry counts as expired
+                    select((.metadata.annotations."expires-at" | fromdateiso8601? // 0) < now) |
                     .metadata.name
-                  ' | xargs -r kubectl delete clusterrolebinding
+                  ' | xargs -r kubectl delete clusterrolebinding --ignore-not-found
           restartPolicy: OnFailure
 ```
+
+The `breakglass-cleanup` service account needs `list` and `delete` on `clusterrolebindings`. The two paths cover each other:
+
+- **Grant fails or the run is cancelled**: `Revoke Access` still runs and deletes the binding by its name.
+- **Runner lost, or the cluster credential expires during the hold**: the CronJob deletes the binding after `expires-at`.
+- **CronJob fails**: the Job shows the failure. List what is left with `kubectl get clusterrolebindings -l breakglass=true`.
 
 ---
 

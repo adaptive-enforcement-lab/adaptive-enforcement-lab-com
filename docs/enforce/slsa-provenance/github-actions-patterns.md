@@ -89,12 +89,12 @@ on:
 permissions: {}
 
 jobs:
-  provenance:
+  hash:
     permissions:
       actions: read        # Download artifact
-      id-token: write      # OIDC token for signing
-      contents: write      # Upload to release (if enabled)
     runs-on: ubuntu-latest
+    outputs:
+      hashes: ${{ steps.hash.outputs.hashes }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -111,10 +111,16 @@ jobs:
           sha256sum -- $ARTIFACT_PATH | base64 -w0 > ../hashes.txt
           echo "hashes=$(cat ../hashes.txt)" >> "$GITHUB_OUTPUT"
 
-      - uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
-        with:
-          base64-subjects: "${{ steps.hash.outputs.hashes }}"
-          upload-assets: ${{ inputs.upload-to-release }}
+  provenance:
+    needs: [hash]
+    permissions:
+      actions: read        # Detect the GitHub Actions environment
+      id-token: write      # OIDC token for signing
+      contents: write      # Upload to release (if enabled)
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
+    with:
+      base64-subjects: "${{ needs.hash.outputs.hashes }}"
+      upload-assets: ${{ inputs.upload-to-release }}
 ```
 
 ### Using the Reusable Workflow
@@ -170,7 +176,11 @@ on:
   workflow_call:
     inputs:
       image:
-        description: 'Container image reference (registry/repo:tag)'
+        description: 'Container image name, without tag or digest'
+        required: true
+        type: string
+      digest:
+        description: 'Container image digest (sha256:...)'
         required: true
         type: string
     secrets:
@@ -184,32 +194,16 @@ permissions: {}
 jobs:
   provenance:
     permissions:
-      packages: write
-      id-token: write
-    runs-on: ubuntu-latest
-    steps:
-      - name: Login to registry
-        run: |
-          echo "${{ secrets.registry-password }}" | \
-            podman login ghcr.io \
-              --username "${{ secrets.registry-username }}" \
-              --password-stdin
-
-      - name: Generate image hash
-        id: hash
-        env:
-          IMAGE: ${{ inputs.image }}
-        run: |
-          IMAGE_DIGEST=$(skopeo inspect "container-image:${IMAGE}" \
-            --format '{{.Digest}}')
-          echo "${IMAGE}@${IMAGE_DIGEST}" | base64 -w0 > hash.txt
-          echo "hashes=$(cat hash.txt)" >> "$GITHUB_OUTPUT"
-
-      - uses: slsa-framework/slsa-github-generator/.github/workflows/generator_container_slsa3.yml@v2.1.0
-        with:
-          image: ${{ inputs.image }}
-          registry-username: ${{ secrets.registry-username }}
-          registry-password: ${{ secrets.registry-password }}
+      actions: read        # Detect the GitHub Actions environment
+      id-token: write      # OIDC token for signing
+      packages: write      # Upload attestations
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_container_slsa3.yml@v2.1.0
+    with:
+      image: ${{ inputs.image }}
+      digest: ${{ inputs.digest }}
+    secrets:
+      registry-username: ${{ secrets.registry-username }}
+      registry-password: ${{ secrets.registry-password }}
 ```
 
 ### Using Container Provenance
@@ -223,24 +217,28 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       image: ${{ steps.build.outputs.image }}
+      digest: ${{ steps.build.outputs.digest }}
     steps:
       - uses: actions/checkout@v4
       - name: Build and push with buildah
         id: build
         run: |
-          IMAGE="ghcr.io/${{ github.repository }}:${{ github.ref_name }}"
-          buildah build -t "$IMAGE" .
-          buildah push "$IMAGE"
+          IMAGE="ghcr.io/${{ github.repository }}"
+          buildah build -t "${IMAGE}:${GITHUB_REF_NAME}" .
+          buildah push --digestfile digest.txt "${IMAGE}:${GITHUB_REF_NAME}"
           echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
+          echo "digest=$(cat digest.txt)" >> "$GITHUB_OUTPUT"
 
   provenance:
     needs: [build]
     uses: ./.github/workflows/slsa-container-provenance.yml
     permissions:
+      actions: read
       packages: write
       id-token: write
     with:
       image: ${{ needs.build.outputs.image }}
+      digest: ${{ needs.build.outputs.digest }}
     secrets:
       registry-username: ${{ github.actor }}
       registry-password: ${{ secrets.GITHUB_TOKEN }}

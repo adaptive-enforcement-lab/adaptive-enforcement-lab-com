@@ -86,9 +86,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Generate summary
+        env:
+          REPOSITORIES: ${{ needs.discover.outputs.repositories }}
         run: |
           echo "## Compliance Check Complete" >> $GITHUB_STEP_SUMMARY
-          echo "- **Repositories Scanned**: ${{ fromJson(needs.discover.outputs.repositories) | length }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Repositories Scanned**: $(jq length <<< "$REPOSITORIES")" >> $GITHUB_STEP_SUMMARY
           echo "- **Status**: ${{ needs.distribute.result }}" >> $GITHUB_STEP_SUMMARY
 ```
 

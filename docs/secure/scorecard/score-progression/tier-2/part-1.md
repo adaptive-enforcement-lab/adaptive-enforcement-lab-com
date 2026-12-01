@@ -209,7 +209,7 @@ gh release upload "$TAG" \
 - name: Sign Source Archives
 
   run: |
-    TAG="${{ github.ref_name }}"
+    TAG="${GITHUB_REF_NAME}"
 
     # Download auto-generated archives
     curl -sL "https://github.com/${{ github.repository }}/archive/refs/tags/${TAG}.tar.gz" \

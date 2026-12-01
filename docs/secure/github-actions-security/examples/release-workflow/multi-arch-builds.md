@@ -81,7 +81,7 @@ jobs:
           # Build multi-arch image
           buildah build \
             --platform "${PLATFORM}" \
-            --label org.opencontainers.image.version="${{ github.ref_name }}" \
+            --label org.opencontainers.image.version="${GITHUB_REF_NAME}" \
             --tag "${IMAGE_NAME}:${PLATFORM//\//-}" \
             .
 
@@ -162,7 +162,7 @@ jobs:
         working-directory: /tmp/digests
         run: |
           IMAGE_NAME="ghcr.io/${{ github.repository }}"
-          VERSION="${{ github.ref_name }}"
+          VERSION="${GITHUB_REF_NAME}"
 
           # Create manifest list
           buildah manifest create "${IMAGE_NAME}:${VERSION}"

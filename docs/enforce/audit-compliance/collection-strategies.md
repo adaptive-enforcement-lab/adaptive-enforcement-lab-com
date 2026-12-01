@@ -127,21 +127,21 @@ jobs:
 ```yaml
 - name: Create Release Evidence Bundle
   run: |
-    VERSION="${{ github.ref_name }}"
+    VERSION="${GITHUB_REF_NAME}"
     mkdir -p evidence-bundle
 
     # Collect all evidence for this release
-    aws s3 cp s3://audit-evidence/sboms/${VERSION}/ evidence-bundle/sbom/ --recursive
-    aws s3 cp s3://audit-evidence/scans/${VERSION}/ evidence-bundle/scans/ --recursive
+    aws s3 cp "s3://audit-evidence/sboms/${VERSION}/" evidence-bundle/sbom/ --recursive
+    aws s3 cp "s3://audit-evidence/scans/${VERSION}/" evidence-bundle/scans/ --recursive
     cp multiple.intoto.jsonl evidence-bundle/slsa-provenance.jsonl
 
     # Create signed archive
-    tar -czf evidence-${VERSION}.tar.gz evidence-bundle/
-    cosign sign-blob --bundle evidence-${VERSION}.tar.gz.sig evidence-${VERSION}.tar.gz
+    tar -czf "evidence-${VERSION}.tar.gz" evidence-bundle/
+    cosign sign-blob --bundle "evidence-${VERSION}.tar.gz.sig" "evidence-${VERSION}.tar.gz"
 
     # Upload bundle
-    aws s3 cp evidence-${VERSION}.tar.gz s3://audit-evidence/bundles/
-    aws s3 cp evidence-${VERSION}.tar.gz.sig s3://audit-evidence/bundles/
+    aws s3 cp "evidence-${VERSION}.tar.gz" s3://audit-evidence/bundles/
+    aws s3 cp "evidence-${VERSION}.tar.gz.sig" s3://audit-evidence/bundles/
 ```
 
 ---

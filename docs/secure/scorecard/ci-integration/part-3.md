@@ -72,7 +72,7 @@ Allow documented exemptions:
             EXEMPT=$(jq -r '
               .exemptions[] |
               select(.repository == "${{ github.repository }}") |
-              select(.branch == "${{ github.ref_name }}") |
+              select(.branch == env.GITHUB_REF_NAME) |
               .exempt
             ' .scorecard/exemptions.json)
 

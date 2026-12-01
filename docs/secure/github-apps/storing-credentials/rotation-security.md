@@ -283,7 +283,7 @@ Track which workflows access secrets:
     echo "Workflow: ${{ github.workflow }}"
     echo "Repository: ${{ github.repository }}"
     echo "Actor: ${{ github.actor }}"
-    echo "Ref: ${{ github.ref }}"
+    echo "Ref: ${GITHUB_REF}"
     echo "Timestamp: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   # Send to logging system for compliance
 ```

@@ -64,7 +64,7 @@ jobs:
         id: build
         run: |
           IMAGE_NAME="ghcr.io/${{ github.repository }}"
-          VERSION="${{ github.ref_name }}"
+          VERSION="${GITHUB_REF_NAME}"
 
           buildah build \
             --tag "${IMAGE_NAME}:${VERSION}" \

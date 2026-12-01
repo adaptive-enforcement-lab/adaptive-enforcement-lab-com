@@ -113,7 +113,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # DANGER: User-controlled comment body injected into shell
-      - run: echo "Comment: ${{ github.event.comment.body }}"
+      - run: |
+          echo "Comment: ${{ github.event.comment.body }}"
 
       # DANGER: Attacker can inject commands via issue title
       - run: ./process.sh "${{ github.event.issue.title }}"

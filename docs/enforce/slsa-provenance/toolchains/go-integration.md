@@ -99,7 +99,7 @@ jobs:
         run: |
           CGO_ENABLED=0 go build \
             -trimpath \
-            -ldflags="-s -w -X main.version=${{ github.ref_name }}" \
+            -ldflags="-s -w -X main.version=${GITHUB_REF_NAME}" \
             -o dist/myapp \
             ./cmd/myapp
 
@@ -168,7 +168,7 @@ jobs:
         run: |
           CGO_ENABLED=0 go build \
             -trimpath \
-            -ldflags="-s -w -X main.version=${{ github.ref_name }}" \
+            -ldflags="-s -w -X main.version=${GITHUB_REF_NAME}" \
             -o dist/myapp_${{ matrix.goos }}_${{ matrix.goarch }} \
             ./cmd/myapp
 
