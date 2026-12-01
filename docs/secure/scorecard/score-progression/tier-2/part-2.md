@@ -43,8 +43,8 @@ jobs:
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: gosec.sarif
+```
 
-```bash
 ### For Multiple Languages: CodeQL
 
 ```yaml
@@ -71,8 +71,8 @@ jobs:
       - uses: github/codeql-action/autobuild@v3
 
       - uses: github/codeql-action/analyze@v3
+```
 
-```bash
 **CodeQL supports**: JavaScript, TypeScript, Python, Ruby, Java, Kotlin, Go, C, C++
 
 ### Results in GitHub Security Tab
@@ -95,7 +95,7 @@ SARIF upload creates alerts in:
 
 ### Settings Path
 
-**Settings → Branches → Branch protection rules → main**
+#### Settings → Branches → Branch protection rules → main
 
 ### Additional Settings for Tier 2
 
@@ -160,8 +160,8 @@ After implementing all Priority 1-5 fixes:
 # Correct format
 
 sha256sum files* | base64 -w0
+```
 
-```bash
 **Check**: Is workflow using version tag `@v2.1.0`?
 
 ### "Signed-Releases still at 8/10 after SLSA"

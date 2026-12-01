@@ -48,8 +48,8 @@ jobs:
     steps:
 
       - run: go test ./...  # Doesn't need write!
+```
 
-```bash
 **Result**: Token-Permissions alerts
 
 ### After: Job-Level Permissions
@@ -68,8 +68,8 @@ jobs:
 
       - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
       - run: go test ./...
+```
 
-```bash
 **Result**: Token-Permissions 10/10
 
 ### Common Permission Patterns
@@ -115,9 +115,9 @@ grep -r "^permissions:" .github/workflows/
 # Should see only "permissions: {}" at workflow level
 
 # Job-level permissions are indented under jobs
+```
 
-```bash
-**Blog post**: [16 Alerts Cleared Overnight](../../../../blog/posts/2025-12-20-sixteen-alerts-overnight.md) - Real-world Token-Permissions mass fix
+**Blog post**: [16 Alerts Cleared Overnight](../../../../blog/posts/2025-12-20-sixteen-alerts-overnight.md): Real-world Token-Permissions mass fix
 
 ---
 
