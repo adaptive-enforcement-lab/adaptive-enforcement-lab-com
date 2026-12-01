@@ -17,7 +17,7 @@ Last updated: 1 December 2026.
 
 ## The website
 
-The site is a set of static pages. It has no accounts, forms or analytics of its own, and sets no cookies itself.
+The site is a set of static pages. It has no accounts and no analytics of its own, and sets no cookies itself.
 
 ### Hosting
 
@@ -45,7 +45,7 @@ Comments use giscus, which stores them in GitHub Discussions, where they are pub
 
 ### Search and browser storage
 
-Search runs in your browser. The site does not send your search terms to a search service.
+Search runs in your browser. When you open a result, the matched term becomes part of the page address, so GitHub receives it.
 
 The site stores your colour scheme and your content tab choices in local storage. It stores the repository details in session storage. You can clear both in your browser.
 
