@@ -70,13 +70,17 @@ jobs:
       - uses: slsa-framework/slsa-verifier/actions/installer@v2.6.0
 
       - name: Verify image provenance
+        env:
+          TAG: ${{ inputs.tag }}
         run: |
           slsa-verifier verify-image \
-            ghcr.io/${{ github.repository }}:${{ inputs.tag }} \
+            "ghcr.io/${{ github.repository }}:${TAG}" \
             --source-uri "github.com/${{ github.repository }}"
 
       - name: Deploy to Kubernetes
-        run: kubectl set image deployment/app app=ghcr.io/${{ github.repository }}:${{ inputs.tag }}
+        env:
+          TAG: ${{ inputs.tag }}
+        run: kubectl set image deployment/app "app=ghcr.io/${{ github.repository }}:${TAG}"
 ```
 
 ---
@@ -159,7 +163,9 @@ jobs:
           name: package
 
       - name: Download provenance
-        run: gh release download ${{ inputs.tag }} --pattern '*.intoto.jsonl'
+        env:
+          TAG: ${{ inputs.tag }}
+        run: gh release download "$TAG" --pattern '*.intoto.jsonl'
 
       - uses: slsa-framework/slsa-verifier/actions/installer@v2.6.0
 

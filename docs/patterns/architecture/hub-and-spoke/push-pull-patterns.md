@@ -87,15 +87,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Execute task
-        run: ./process-task.sh "${{ github.event.inputs.task }}"
+        env:
+          TASK: ${{ github.event.inputs.task }}
+        run: ./process-task.sh "$TASK"
 
       - name: Report to hub
         if: always()
+        env:
+          HUB_RUN_ID: ${{ github.event.inputs.hub_run_id }}
         run: |
           STATUS=${{ job.status }}
           gh api repos/myorg/hub-repo/dispatches \
             --field event_type="spoke_complete" \
-            --field client_payload[hub_run_id]="${{ github.event.inputs.hub_run_id }}" \
+            --field client_payload[hub_run_id]="$HUB_RUN_ID" \
             --field client_payload[spoke_repo]="${{ github.repository }}" \
             --field client_payload[status]="$STATUS"
 ```

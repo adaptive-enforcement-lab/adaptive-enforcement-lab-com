@@ -140,11 +140,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: slsa-framework/slsa-verifier/actions/installer@v2.6.0
-      - run: |
+      - env:
+          TAG: ${{ inputs.tag }}
+        run: |
           slsa-verifier verify-image \
-            ghcr.io/${{ github.repository }}:${{ inputs.tag }} \
+            "ghcr.io/${{ github.repository }}:${TAG}" \
             --source-uri "github.com/${{ github.repository }}"
-      - run: kubectl set image deployment/app app=ghcr.io/${{ github.repository }}:${{ inputs.tag }}
+      - env:
+          TAG: ${{ inputs.tag }}
+        run: kubectl set image deployment/app "app=ghcr.io/${{ github.repository }}:${TAG}"
 ```
 
 ---

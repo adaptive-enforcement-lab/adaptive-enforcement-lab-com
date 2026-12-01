@@ -85,6 +85,10 @@ jobs:
   emergency-access:
     runs-on: ubuntu-latest
     environment: production-emergency
+    env:
+      TARGET_BRANCH: ${{ github.event.inputs.target_branch }}
+      INCIDENT_TICKET: ${{ github.event.inputs.incident_ticket }}
+      JUSTIFICATION: ${{ github.event.inputs.justification }}
     steps:
       - name: Validate incident ticket
         env:
@@ -114,9 +118,7 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           REPO="${{ github.repository }}"
-          BRANCH="${{ github.event.inputs.target_branch }}"
-
-          gh api "repos/${REPO}/branches/${BRANCH}/protection" > protection-backup.json
+          gh api "repos/${REPO}/branches/${TARGET_BRANCH}/protection" > protection-backup.json
           echo "BACKUP_SHA=$(sha256sum protection-backup.json | cut -d' ' -f1)" >> $GITHUB_ENV
 
       - name: Temporarily allow force-push
@@ -124,24 +126,22 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           gh api --method PATCH \
-            "repos/${{ github.repository }}/branches/${{ github.event.inputs.target_branch }}/protection" \
+            "repos/${{ github.repository }}/branches/${TARGET_BRANCH}/protection" \
             -f allow_force_pushes=true
 
       - name: Log emergency access
         run: |
-          cat > emergency-access.json <<EOF
-          {
-            "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
-            "actor": "${{ github.actor }}",
-            "repository": "${{ github.repository }}",
-            "branch": "${{ github.event.inputs.target_branch }}",
-            "incident_ticket": "${{ github.event.inputs.incident_ticket }}",
-            "justification": "${{ github.event.inputs.justification }}",
-            "protection_backup_sha": "${BACKUP_SHA}",
-            "compliance_frameworks": ["SOC2-CC6.1", "ISO27001-A.16.1.5"],
-            "auto_restore_scheduled": true
-          }
-          EOF
+          jq -n '{
+            timestamp: (now | todate),
+            actor: env.GITHUB_ACTOR,
+            repository: env.GITHUB_REPOSITORY,
+            branch: env.TARGET_BRANCH,
+            incident_ticket: env.INCIDENT_TICKET,
+            justification: env.JUSTIFICATION,
+            protection_backup_sha: env.BACKUP_SHA,
+            compliance_frameworks: ["SOC2-CC6.1", "ISO27001-A.16.1.5"],
+            auto_restore_scheduled: true
+          }' > emergency-access.json
 
       - name: Upload audit evidence
         uses: actions/upload-artifact@v4
@@ -156,19 +156,19 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           gh issue create \
-            --title "Emergency Access Review: ${{ github.event.inputs.incident_ticket }}" \
+            --title "Emergency Access Review: ${INCIDENT_TICKET}" \
             --label "emergency-access,post-incident-review" \
             --body "$(cat <<EOF
           ## Emergency Access Event
 
-          **Incident:** ${{ github.event.inputs.incident_ticket }}
+          **Incident:** ${INCIDENT_TICKET}
           **Actor:** ${{ github.actor }}
-          **Branch:** ${{ github.event.inputs.target_branch }}
+          **Branch:** ${TARGET_BRANCH}
           **Timestamp:** $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
           ## Justification
 
-          ${{ github.event.inputs.justification }}
+          ${JUSTIFICATION}
 
           ## Post-Incident Actions Required
 
@@ -185,18 +185,16 @@ jobs:
 
       - name: Notify security team
         run: |
-          curl -X POST "${{ secrets.SLACK_WEBHOOK_SECURITY }}" \
-            -H "Content-Type: application/json" \
-            -d '{
-              "text": "🚨 Emergency Access Granted",
-              "blocks": [{
-                "type": "section",
-                "text": {
-                  "type": "mrkdwn",
-                  "text": "*Emergency Access Granted*\n*Actor:* ${{ github.actor }}\n*Repository:* ${{ github.repository }}\n*Branch:* ${{ github.event.inputs.target_branch }}\n*Incident:* ${{ github.event.inputs.incident_ticket }}"
-                }
-              }]
-            }'
+          jq -n '{
+            text: "🚨 Emergency Access Granted",
+            blocks: [{
+              type: "section",
+              text: {
+                type: "mrkdwn",
+                text: "*Emergency Access Granted*\n*Actor:* \(env.GITHUB_ACTOR)\n*Repository:* \(env.GITHUB_REPOSITORY)\n*Branch:* \(env.TARGET_BRANCH)\n*Incident:* \(env.INCIDENT_TICKET)"
+              }
+            }]
+          }' | curl -X POST "${{ secrets.SLACK_WEBHOOK_SECURITY }}" -H "Content-Type: application/json" -d @-
 
       - name: Schedule auto-restore
         env:
@@ -205,7 +203,7 @@ jobs:
           # Restore protection after 1 hour (safety net if manual restore missed)
           gh workflow run restore-protection.yml \
             -f repository="${{ github.repository }}" \
-            -f branch="${{ github.event.inputs.target_branch }}" \
+            -f branch="${TARGET_BRANCH}" \
             -f backup_file="protection-backup.json" \
             -f delay="3600"
 ```
@@ -258,12 +256,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Grant and schedule revocation
+        env:
+          ADMIN_USERNAME: ${{ github.event.inputs.admin_username }}
         run: |
           gh api --method PUT \
-            "orgs/${{ github.repository_owner }}/teams/emergency-admins/memberships/${{ github.event.inputs.admin_username }}"
-
+            "orgs/${{ github.repository_owner }}/teams/emergency-admins/memberships/${ADMIN_USERNAME}"
           gh workflow run revoke-admin-bypass.yml \
-            -f username="${{ github.event.inputs.admin_username }}" -f delay="3600"
+            -f username="${ADMIN_USERNAME}" -f delay="3600"
 ```
 
 ---

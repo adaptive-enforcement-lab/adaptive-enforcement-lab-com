@@ -45,10 +45,12 @@ jobs:
         repo: ${{ fromJson(needs.discover.outputs.repositories) }}
     steps:
       - name: Trigger spoke workflow
+        env:
+          FILE_PATH: ${{ github.event.inputs.file_path }}
         run: |
           gh workflow run spoke-update.yml \
             --repo myorg/${{ matrix.repo }} \
-            --field file="${{ github.event.inputs.file_path }}"
+            --raw-field file="$FILE_PATH"
 
   summarize:
     needs: distribute

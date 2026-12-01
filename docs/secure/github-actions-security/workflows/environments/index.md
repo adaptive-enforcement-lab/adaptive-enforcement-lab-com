@@ -275,7 +275,9 @@ jobs:
           workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
           service_account: ${{ secrets.WIF_SERVICE_ACCOUNT }}
 
-      - run: ./scripts/deploy.sh ${{ github.event.inputs.environment }}
+      - env:
+          ENVIRONMENT: ${{ github.event.inputs.environment }}
+        run: ./scripts/deploy.sh "$ENVIRONMENT"
 ```
 
 Environment secrets `WIF_PROVIDER` and `WIF_SERVICE_ACCOUNT` are scoped to `staging` and `production` environments with different values.

@@ -305,10 +305,12 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Run deployment orchestrator
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
         run: |
           # CLI tool handles orchestration
           ./deploy-tool workflow run \
-            --config config/${{ inputs.environment }}.yaml \
+            --config "config/${ENVIRONMENT}.yaml" \
             --verbose
 ```
 

@@ -85,21 +85,27 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Confirm the version cleared the staging gate
+        env:
+          VERSION: ${{ inputs.version }}
         run: |
-          gh api "repos/${{ github.repository }}/deployments?environment=staging&ref=v${{ inputs.version }}" \
+          gh api "repos/${{ github.repository }}/deployments?environment=staging&ref=v${VERSION}" \
             --jq '.[0].id' | xargs -I{} gh api "repos/${{ github.repository }}/deployments/{}/statuses" \
             --jq '.[0].state' | grep -q success
 
       - name: Bump the production image tag
+        env:
+          VERSION: ${{ inputs.version }}
         run: |
-          yq -i '.image.tag = "${{ inputs.version }}"' environments/production/values.yaml
+          yq -i '.image.tag = strenv(VERSION)' environments/production/values.yaml
 
       - name: Open the promotion PR
+        env:
+          VERSION: ${{ inputs.version }}
         run: |
-          git checkout -b promote/${{ inputs.version }}
-          git commit -am "chore(promote): component-x ${{ inputs.version }} -> production"
+          git checkout -b "promote/${VERSION}"
+          git commit -am "chore(promote): component-x ${VERSION} -> production"
           gh pr create \
-            --title "Promote component-x ${{ inputs.version }} to production" \
+            --title "Promote component-x ${VERSION} to production" \
             --body "Staging gates passed. Promoting the same immutable artifact, no rebuild."
 ```
 

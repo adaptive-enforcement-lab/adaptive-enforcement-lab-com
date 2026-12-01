@@ -214,33 +214,13 @@ permissions:
   contents: read
 
 jobs:
-  # Job 1: Build with SLSA provenance generator
-  # SECURITY: Uses official SLSA generator (isolated build with provenance)
+  # Job 1: Build release artifact and hash it
   build:
-    permissions:
-      id-token: write   # Generate OIDC tokens
-      contents: write   # Upload assets to release
-      actions: read     # Read workflow metadata
-    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.0.0
-    with:
-      # SECURITY: Build command runs in isolated environment
-      compile-generator: true
-      # Artifact paths to attest
-      base64-subjects: |
-        {
-          "name": "binary-linux-amd64",
-          "digest": {
-            "sha256": "${{ needs.build-binary.outputs.hash-linux-amd64 }}"
-          }
-        }
-
-  # Job 2: Build actual release artifacts
-  build-binary:
     runs-on: ubuntu-latest
     permissions:
       contents: read
     outputs:
-      hash-linux-amd64: ${{ steps.hash.outputs.hash-linux-amd64 }}
+      hashes: ${{ steps.hash.outputs.hashes }}
     steps:
       - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11  # v4.1.1
         with:
@@ -255,7 +235,7 @@ jobs:
       - name: Build binary
         run: |
           go build -trimpath -ldflags="-s -w \
-            -X main.version=${{ github.ref_name }} \
+            -X main.version=${GITHUB_REF_NAME} \
             -X main.commit=${{ github.sha }} \
             -X main.date=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             -o binary-linux-amd64 .
@@ -264,7 +244,7 @@ jobs:
       - name: Generate hash
         id: hash
         run: |
-          echo "hash-linux-amd64=$(sha256sum binary-linux-amd64 | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "hashes=$(sha256sum binary-linux-amd64 | base64 -w0)" >> "$GITHUB_OUTPUT"
 
       - name: Upload binary
         uses: actions/upload-artifact@c7d193f32edcb7bfad88892161225aeda64e9392  # v4.0.0
@@ -273,9 +253,23 @@ jobs:
           path: binary-linux-amd64
           retention-days: 90
 
+  # Job 2: Generate SLSA provenance
+  # SECURITY: The generator runs in its own job, isolated from the build
+  provenance:
+    needs: [build]
+    permissions:
+      actions: read     # Detect the GitHub Actions environment
+      id-token: write   # Sign the provenance
+      contents: write   # Upload assets to release
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.0.0
+    with:
+      # Base64-encoded sha256sum output of the artifacts to attest
+      base64-subjects: ${{ needs.build.outputs.hashes }}
+      provenance-name: binary-linux-amd64.intoto.jsonl
+
   # Job 3: Create release with SLSA provenance
   release:
-    needs: [build, build-binary]
+    needs: [build, provenance]
     runs-on: ubuntu-latest
     environment: production
     permissions:

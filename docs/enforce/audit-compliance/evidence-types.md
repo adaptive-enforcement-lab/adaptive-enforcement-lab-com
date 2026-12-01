@@ -191,21 +191,24 @@ gh pr view 123 --json reviews,reviewDecision,latestReviews \
 
 ```yaml
 - name: Generate Deployment Attestation
+  env:
+    ENVIRONMENT: ${{ inputs.environment }}
+    IMAGE: ${{ inputs.image }}
   run: |
     cat <<EOF > deployment-attestation.json
     {
       "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
-      "environment": "${{ inputs.environment }}",
-      "version": "${{ github.ref_name }}",
+      "environment": "${ENVIRONMENT}",
+      "version": "${GITHUB_REF_NAME}",
       "commit": "${{ github.sha }}",
-      "artifact": "${{ inputs.image }}",
+      "artifact": "${IMAGE}",
       "slsa_provenance": "multiple.intoto.jsonl",
       "deployed_by": "${{ github.actor }}"
     }
     EOF
 
     aws s3 cp deployment-attestation.json \
-      s3://audit-evidence/deployments/${{ inputs.environment }}/${{ github.ref_name }}/
+      "s3://audit-evidence/deployments/${ENVIRONMENT}/${GITHUB_REF_NAME}/"
 ```
 
 **Retention**: Permanent (tied to production deployments).

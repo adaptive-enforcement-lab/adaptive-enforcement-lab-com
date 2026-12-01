@@ -72,7 +72,9 @@ CI workflow file:
 | :--- | :--- | :--- |
 | Workflow Expression | `type: boolean` | `inputs.my_flag == true` |
 | Workflow Expression | `type: string` | `inputs.my_flag == 'true'` |
-| `run:` (Shell Script) | `type: string` | `[ "${{ inputs.my_flag }}" == "true" ]` |
+| `run:` (Shell Script) | `type: string` | `[ "$MY_FLAG" == "true" ]` |
+
+In the shell row, the step maps the input to `MY_FLAG` under `env:`.
 
 This explicit-comparison principle is the first line of defense against type
 coercion bugs.
@@ -84,11 +86,13 @@ shell scripts or other interpreted languages, the problem gets worse. Many
 languages have a concept of "truthiness," where non-empty values are
 automatically coerced to `true` in a boolean context.
 
-Consider a shell script inside a `run:` block:
+Consider a shell script inside a `run:` block. The step sets
+`IS_RELEASE_CANDIDATE: ${{ inputs.is_release_candidate }}` under `env:`. A string
+input written straight into the script would be run as code:
 
 ```bash
 # WARNING: This is a common bug
-if [ "${{ inputs.is_release_candidate }}" ]; then
+if [ "$IS_RELEASE_CANDIDATE" ]; then
   echo "Release candidate detected, running release steps..."
   # This will run for BOTH "true" and "false"
 fi
@@ -117,7 +121,7 @@ To build robust CI logic, always perform explicit, type-aware comparisons.
 
   ```bash
   # Correct way to check in shell
-  if [ "${{ inputs.is_release_candidate }}" == "true" ]; then
+  if [ "$IS_RELEASE_CANDIDATE" == "true" ]; then
     echo "Release candidate detected, running release steps..."
   fi
   ```
@@ -132,7 +136,7 @@ To build robust CI logic, always perform explicit, type-aware comparisons.
 
   ```bash
   IS_RELEASE=false
-  if [ "${{ inputs.is_release_candidate }}" == "true" ]; then
+  if [ "$IS_RELEASE_CANDIDATE" == "true" ]; then
     IS_RELEASE=true
   fi
 

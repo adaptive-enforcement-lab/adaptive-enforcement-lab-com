@@ -277,11 +277,14 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       issues: write
+    env:
+      DURATION_HOURS: ${{ github.event.inputs.duration_hours }}
+      JUSTIFICATION: ${{ github.event.inputs.justification }}
     steps:
       - name: Validate Request
         run: |
-          if [ "${{ github.event.inputs.duration_hours }}" -gt 4 ]; then
-            echo "Error: Max duration is 4 hours"
+          if [[ ! "$DURATION_HOURS" =~ ^[1-4]$ ]]; then
+            echo "Error: Duration must be 1 to 4 whole hours"
             exit 1
           fi
 
@@ -293,7 +296,7 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               title: `Break-Glass Access: ${context.actor}`,
-              body: `**Requested by:** ${context.actor}\n**Justification:** ${{ github.event.inputs.justification }}\n**Duration:** ${{ github.event.inputs.duration_hours }}h\n**Timestamp:** ${new Date().toISOString()}`
+              body: `**Requested by:** ${context.actor}\n**Justification:** ${process.env.JUSTIFICATION}\n**Duration:** ${process.env.DURATION_HOURS}h\n**Timestamp:** ${new Date().toISOString()}`
             });
 
       - name: Grant Temporary Access
@@ -304,8 +307,8 @@ jobs:
           metadata:
             name: breakglass-${GITHUB_ACTOR}-$(date +%s)
             annotations:
-              expires-at: "$(date -u -d '+${{ github.event.inputs.duration_hours }} hours' +%Y-%m-%dT%H:%M:%SZ)"
-              justification: "${{ github.event.inputs.justification }}"
+              expires-at: "$(date -u -d "+${DURATION_HOURS} hours" +%Y-%m-%dT%H:%M:%SZ)"
+              justification: $(jq -n 'env.JUSTIFICATION')
           roleRef:
             apiGroup: rbac.authorization.k8s.io
             kind: ClusterRole
@@ -318,7 +321,7 @@ jobs:
 
       - name: Schedule Cleanup
         run: |
-          sleep $(( ${{ github.event.inputs.duration_hours }} * 3600 ))
+          sleep "${DURATION_HOURS}h"
           kubectl delete clusterrolebinding -l creator=${GITHUB_ACTOR}
 ```
 

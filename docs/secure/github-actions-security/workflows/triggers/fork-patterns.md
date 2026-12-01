@@ -66,15 +66,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Validate inputs
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
         run: |
-          case "${{ inputs.environment }}" in
+          case "$ENVIRONMENT" in
             dev|staging|production) ;;
             *) echo "::error::Invalid environment"; exit 1 ;;
           esac
 
       - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11  # v4.1.1
-      - run: ./scripts/deploy.sh "${{ inputs.environment }}"
+      - run: ./scripts/deploy.sh "$ENVIRONMENT"
         env:
+          ENVIRONMENT: ${{ inputs.environment }}
           DEPLOY_KEY: ${{ secrets.deploy_key }}
 ```
 

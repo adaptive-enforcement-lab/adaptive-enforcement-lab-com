@@ -53,13 +53,16 @@ jobs:
           token: ${{ steps.app_token.outputs.token }}
 
       - name: Update package
+        env:
+          PACKAGE: ${{ github.event.inputs.package }}
+          VERSION: ${{ github.event.inputs.version }}
         run: |
           if [ ! -f "package.json" ]; then
             echo "No package.json found, skipping"
             exit 0
           fi
 
-          npm install ${{ github.event.inputs.package }}@${{ github.event.inputs.version }}
+          npm install "${PACKAGE}@${VERSION}"
 
           if git diff --quiet package.json package-lock.json; then
             echo "No changes needed"
@@ -67,39 +70,41 @@ jobs:
           fi
 
           # Create branch and PR
-          BRANCH="deps/update-${{ github.event.inputs.package }}-${{ github.event.inputs.version }}"
-          git checkout -b $BRANCH
+          BRANCH="deps/update-${PACKAGE}-${VERSION}"
+          git checkout -b "$BRANCH"
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           git add package.json package-lock.json
-          git commit -m "deps: update ${{ github.event.inputs.package }} to ${{ github.event.inputs.version }}"
-          git push origin $BRANCH
+          git commit -m "deps: update ${PACKAGE} to ${VERSION}"
+          git push origin "$BRANCH"
 
       - name: Create pull request
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          PACKAGE: ${{ github.event.inputs.package }}
+          VERSION: ${{ github.event.inputs.version }}
         run: |
           gh pr create \
             --repo adaptive-enforcement-lab/${{ matrix.repository }} \
-            --title "deps: update ${{ github.event.inputs.package }} to ${{ github.event.inputs.version }}" \
-            --body "$(cat <<'EOF'
-## Dependency Update
+            --title "deps: update ${PACKAGE} to ${VERSION}" \
+            --body "$(cat <<EOF
+          ## Dependency Update
 
-Automated update of ${{ github.event.inputs.package }} to version ${{ github.event.inputs.version }}.
+          Automated update of ${PACKAGE} to version ${VERSION}.
 
-### Changes
-- Updated ${{ github.event.inputs.package }} from previous version to ${{ github.event.inputs.version }}
+          ### Changes
+          - Updated ${PACKAGE} from previous version to ${VERSION}
 
-### Testing
-- [ ] Verify build passes
-- [ ] Run test suite
-- [ ] Check for breaking changes
-EOF
-)" \
+          ### Testing
+          - [ ] Verify build passes
+          - [ ] Run test suite
+          - [ ] Check for breaking changes
+          EOF
+          )" \
             --base main \
-            --head deps/update-${{ github.event.inputs.package }}-${{ github.event.inputs.version }}
+            --head "deps/update-${PACKAGE}-${VERSION}"
 ```
 
 ## Use Case 2: Repository Health Monitoring
@@ -299,18 +304,19 @@ jobs:
       - name: Create release
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          VERSION: ${{ github.event.inputs.version }}
         run: |
           # Generate release notes
           NOTES=$(gh api repos/adaptive-enforcement-lab/${{ matrix.service }}/releases/generate-notes \
             --method POST \
-            --field tag_name="v${{ github.event.inputs.version }}" \
+            --field tag_name="v${VERSION}" \
             --jq .body)
 
           # Create release
           gh release create \
-            "v${{ github.event.inputs.version }}" \
+            "v${VERSION}" \
             --repo adaptive-enforcement-lab/${{ matrix.service }} \
-            --title "Release v${{ github.event.inputs.version }}" \
+            --title "Release v${VERSION}" \
             --notes "$NOTES"
 
           echo "Created release for ${{ matrix.service }}"
@@ -318,8 +324,9 @@ jobs:
       - name: Trigger deployment
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          VERSION: ${{ github.event.inputs.version }}
         run: |
           gh workflow run deploy.yml \
             --repo adaptive-enforcement-lab/${{ matrix.service }} \
-            --ref "v${{ github.event.inputs.version }}"
+            --ref "v${VERSION}"
 ```
