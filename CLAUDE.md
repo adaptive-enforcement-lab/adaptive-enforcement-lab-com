@@ -173,6 +173,7 @@ docs/
 - **Design**: A Stage. Palette, type and components live in `docs/stylesheets/extra.css`; templates in `overrides/`
 - **Font**: Allerta Stencil, self-hosted in `docs/assets/fonts/`; code blocks use the visitor's system monospace
 - **Logo**: set in `mkdocs.yml`. `docs/assets/ael-logo-mark.svg` in the header, `favicon.ico` (flask at 16 px, full mark above), `ael-logo-mark.png` on social cards, `ael-logo-stacked.svg` on the Brand page
+- **Mail logo**: sent e-mails load `docs/assets/ael-logo.png` (full mark, 352 px) in their signature. Do not move, rename or delete it
 - **Social cards**: `layouts/stage.yml`
 - **Home video**: `extra.intro_video` in `mkdocs.yml`; loads on click only (`docs/javascripts/video.js`)
 

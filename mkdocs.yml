@@ -39,6 +39,7 @@ theme:
   font: false
   # Logo in the header; social cards use cards_layout_options. The favicon holds
   # the flask alone at 16 px and the full mark at 32, 48 and 64 px.
+  # Sent e-mails load assets/ael-logo.png: keep that path.
   logo: assets/ael-logo-mark.svg
   favicon: assets/favicon.ico
   features:
