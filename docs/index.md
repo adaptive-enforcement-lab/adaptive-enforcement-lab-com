@@ -1,7 +1,7 @@
 ---
 title: Adaptive Enforcement Lab
 description: >-
-  DevSecOps automation patterns for enterprise-grade GitHub workflows.
+  Build systems that withstand.
   Security by design, policy as code, and enforcement at scale.
 comments: false
 provenance: human
