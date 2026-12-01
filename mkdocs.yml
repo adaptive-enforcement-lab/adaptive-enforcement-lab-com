@@ -27,8 +27,11 @@ theme:
   custom_dir: overrides
   icon:
     repo: fontawesome/brands/github
-  logo: assets/ael-logo.png
-  favicon: assets/ael-logo.png
+  # Self-hosted in stylesheets/extra.css; no request to Google Fonts
+  font: false
+  # Site mark: header, favicon and social cards all read this one file
+  logo: &site_mark assets/logo.svg
+  favicon: *site_mark
   features:
     - content.code.annotate
     - content.code.copy
@@ -71,7 +74,8 @@ plugins:
       separator: '[\s\-\.]+'
       lang:
         - en
-  - social
+  - social:
+      cards_layout: stage
   - meta
   - tags
   - redirects:

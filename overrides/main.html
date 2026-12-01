@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  <link rel="preload" href="{{ 'assets/fonts/AllertaStencil-Regular.ttf' | url }}" as="font" type="font/ttf" crossorigin>
+{% endblock %}
+{% block hero %}
+  {% if page and page.is_homepage %}
+    <svg class="ael-stripes" viewBox="0 0 700 760" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path class="ael-blue" d="M372-5h130L252 765H122z"/><path class="ael-green" d="M562-5h130L442 765H312z"/><path class="ael-gap" d="M0 248h700v16H0zM0 506h700v16H0z"/></svg>
+  {% endif %}
+{% endblock %}
+{% block content %}
+  {% if page and page.is_homepage %}
+    {% include "partials/home.html" %}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

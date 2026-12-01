@@ -170,8 +170,10 @@ docs/
 ## Theme Configuration
 
 - **Default mode**: System preference (dark/light), defaults to dark
-- **Colors**: Blue primary, teal accent (matches logo)
-- **Logo**: `docs/assets/ael-logo.png`
+- **Design**: A Stage. Palette, type and components live in `docs/stylesheets/extra.css`; templates in `overrides/`
+- **Font**: Allerta Stencil, self-hosted in `docs/assets/fonts/`; code blocks use the visitor's system monospace
+- **Logo**: `docs/assets/logo.svg` (header, favicon and social cards); `ael-logo.png` is the Brand page image
+- **Social cards**: `layouts/stage.yml`
 
 ## Current Documentation
 

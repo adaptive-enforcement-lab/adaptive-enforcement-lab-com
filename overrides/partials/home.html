@@ -1,0 +1,36 @@
+{#-
+  Home page. Every word comes from docs/index.md, the nav titles, and the
+  descriptions of the section pages and posts. The sections and latest posts
+  are placed after the first horizontal rule of docs/index.md.
+-#}
+{% set intro, rule, rest = page.content.partition("<hr />") %}
+<div class="ael-home">
+  <div class="ael-hero">{{ intro }}</div>
+  <ul class="ael-acts">
+    {% for url in ["patterns/", "enforce/", "secure/", "build/"] %}
+      {% for section in nav.items if section.children and section.children[0].url == url %}
+        <li>
+          <a href="{{ url | url }}">
+            <b><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ael-blue" d="M14 2h10L12 38H2z"/><path class="ael-green" d="M28 2h10L26 38H16z"/></svg>{{ section.title }}</b>
+            <span>{{ section.children[0].meta.description }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    {% endfor %}
+  </ul>
+  {% for blog in nav.pages if blog.posts %}
+    <h2><a href="{{ blog.url | url }}">{{ blog.title }}</a></h2>
+    <div class="ael-posts">
+      {% for post in blog.posts[:3] %}
+        <article>
+          <a href="{{ post.url | url }}">
+            <time datetime="{{ post.config.date.created }}">{{ post.config.date.created | date }}</time>
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.meta.description }}</p>
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  {{ rest }}
+</div>

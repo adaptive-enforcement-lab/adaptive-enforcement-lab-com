@@ -1,0 +1,77 @@
+{% extends "main.html" %}
+{% import "partials/nav-item.html" as item with context %}
+{#-
+  Blog post: the same elements as Material's blog-post.html, with the byline
+  under the title instead of in a left sidebar. Recheck on Material upgrades.
+-#}
+{% block container %}
+  <div class="md-content md-content--post" data-md-component="content">
+    <article class="md-content__inner md-typeset">
+      {% block content %}
+        {% set title, close, body = page.content.partition("</h1>") %}
+        {% if not close %}
+          {% set title, close, body = "<h1>" ~ page.title, "</h1>", page.content %}
+        {% endif %}
+        {% include "partials/tags.html" %}
+        {% include "partials/actions.html" %}
+        {{ title }}{{ close }}
+        <div class="ael-byline">
+          <ul class="md-meta__list" aria-label="{{ lang.t('blog.meta') }}">
+            <li class="md-meta__item">
+              <time datetime="{{ page.config.date.created }}">{{ page.config.date.created | date }}</time>
+            </li>
+            {% if page.config.date.updated %}
+              <li class="md-meta__item">
+                <time datetime="{{ page.config.date.updated }}">{{ page.config.date.updated | date }}</time>
+              </li>
+            {% endif %}
+            {% if page.categories %}
+              <li class="md-meta__item">
+                {{ lang.t("blog.categories.in") }}
+                {% for category in page.categories %}
+                  <a href="{{ category.url | url }}">{{ category.title }}</a>
+                  {%- if loop.revindex > 1 %}, {% endif -%}
+                {% endfor %}
+              </li>
+            {% endif %}
+            {% if page.config.readtime %}
+              <li class="md-meta__item">
+                {% if page.config.readtime == 1 %}
+                  {{ lang.t("readtime.one") }}
+                {% else %}
+                  {{ lang.t("readtime.other") | replace("#", page.config.readtime) }}
+                {% endif %}
+              </li>
+            {% endif %}
+          </ul>
+          {% for author in page.authors or [] %}
+            <div class="md-profile">
+              <span class="md-author"><img src="{{ author.avatar | url }}" alt="{{ author.name }}"></span>
+              <span class="md-profile__description">
+                {% if author.url %}<a href="{{ author.url | url }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}<br>
+                {{ author.description }}
+              </span>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="ael-prose">
+          {{ body }}
+          {% if page.config.links %}
+            <nav class="ael-links md-post">
+              <p>{{ lang.t("blog.references") }}</p>
+              <ul class="md-nav__list">
+                {% for nav_item in page.config.links %}
+                  {{ item.render(nav_item, "__ref_" ~ loop.index, 1) }}
+                {% endfor %}
+              </ul>
+            </nav>
+          {% endif %}
+          <p><a href="{{ page.parent.url | url }}">{{ lang.t("blog.index") }}</a></p>
+        </div>
+        {% include "partials/source-file.html" %}
+        {% include "partials/feedback.html" %}
+        {% include "partials/comments.html" %}
+      {% endblock %}
+    </article>
+  </div>
+{% endblock %}
