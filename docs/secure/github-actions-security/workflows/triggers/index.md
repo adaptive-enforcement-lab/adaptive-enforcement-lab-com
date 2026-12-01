@@ -301,3 +301,4 @@ Configure the `pr-previews` environment in Settings → Environments with requir
 ```yaml
 name: Fork Security Scan
 on:
+```

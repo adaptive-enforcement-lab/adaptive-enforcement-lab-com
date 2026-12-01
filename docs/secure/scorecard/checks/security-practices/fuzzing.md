@@ -148,8 +148,8 @@ jobs:
           fuzz-seconds: 300  # 5 minutes per run
           mode: 'code-change'  # or 'batch' for scheduled runs
           sanitizer: ${{ matrix.sanitizer }}
+```
 
-```bash
 **Result**: Fuzzing runs on every PR and daily schedule.
 
 ### Language-Specific Fuzzing
@@ -181,16 +181,16 @@ func FuzzParseInput(f *testing.F) {
         }
     })
 }
+```
 
-```bash
 **Run locally**:
 
 ```bash
 # Run fuzzing for 30 seconds
 
 go test -fuzz=FuzzParseInput -fuzztime=30s
+```
 
-```bash
 **In CI**:
 
 ```yaml
@@ -198,8 +198,8 @@ go test -fuzz=FuzzParseInput -fuzztime=30s
 - name: Fuzz test
 
   run: go test -fuzz=Fuzz -fuzztime=60s ./...
+```
 
-```bash
 **Result**: Scorecard detects Go native fuzzing.
 
 #### Rust Fuzzing (cargo-fuzz)
@@ -208,14 +208,14 @@ go test -fuzz=FuzzParseInput -fuzztime=30s
 
 ```bash
 cargo install cargo-fuzz
+```
 
-```bash
 **Initialize**:
 
 ```bash
 cargo fuzz init
+```
 
-```bash
 **Write fuzz target** in `fuzz/fuzz_targets/fuzz_target_1.rs`:
 
 ```rust
@@ -227,14 +227,14 @@ fuzz_target!(|data: &[u8]| {
     // Fuzz target - should not panic
     let _ = parse_input(data);
 });
+```
 
-```bash
 **Run**:
 
 ```bash
 cargo fuzz run fuzz_target_1
+```
 
-```bash
 **In CI**:
 
 ```yaml
@@ -244,16 +244,16 @@ cargo fuzz run fuzz_target_1
   run: |
     cargo install cargo-fuzz
     cargo fuzz run fuzz_target_1 -- -max_total_time=60
+```
 
-```bash
 #### Python Fuzzing (Atheris)
 
 **Install**:
 
 ```bash
 pip install atheris
+```
 
-```bash
 **Write fuzz target** in `fuzz_parse.py`:
 
 ```python
@@ -270,22 +270,22 @@ def TestOneInput(data):
 
 atheris.Setup(sys.argv, TestOneInput)
 atheris.Fuzz()
+```
 
-```bash
 **Run**:
 
 ```bash
 python fuzz_parse.py
+```
 
-```bash
 #### JavaScript Fuzzing (Jazzer.js)
 
 **Install**:
 
 ```bash
 npm install --save-dev @jazzer.js/core
+```
 
-```bash
 **Write fuzz target** in `fuzz/parse.fuzz.js`:
 
 ```javascript
@@ -302,8 +302,8 @@ module.exports.fuzz = function(data) {
     // Expected errors are fine
   }
 };
+```
 
-```bash
 **In CI**:
 
 ```yaml
@@ -311,8 +311,8 @@ module.exports.fuzz = function(data) {
 - name: Fuzz test
 
   run: npx jazzer fuzz/parse.fuzz.js --timeout=60
+```
 
-```bash
 ---
 
 ## Advanced Topics

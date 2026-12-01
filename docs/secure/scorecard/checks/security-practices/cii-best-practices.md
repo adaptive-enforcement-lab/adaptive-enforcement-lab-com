@@ -143,8 +143,8 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - Initial release
+```
 
-```bash
 #### Reporting Section (20 minutes)
 
 - Security vulnerability reporting: ✓ (point to SECURITY.md)
@@ -173,8 +173,8 @@ pytest
 # JavaScript example
 
 npm test
+```
 
-```bash
 Even minimal tests satisfy requirement.
 
 #### Security Section (60 minutes)
@@ -205,8 +205,8 @@ Add badge to README.md:
 [![OpenSSF Best Practices](https://www.bestpractices.coreinfrastructure.org/projects/12345/badge)](https://www.bestpractices.coreinfrastructure.org/projects/12345)
 
 Project description here.
+```
 
-```bash
 **Replace** `12345` with your project's badge ID.
 
 **Result**: CII-Best-Practices 5/10 (passing badge)
@@ -222,8 +222,8 @@ Project description here.
 
 ```text
 Organization Settings → Authentication security → Require two-factor authentication
+```
 
-```bash
 #### "We don't have signed releases"
 
 **Passing badge**: Not required

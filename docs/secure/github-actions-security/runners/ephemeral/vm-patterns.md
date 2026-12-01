@@ -219,3 +219,4 @@ fi
 
 # Check no filesystem artifacts remain
 if [[ -d "/tmp/runner-${RUNNER_ID}" ]]; then
+```

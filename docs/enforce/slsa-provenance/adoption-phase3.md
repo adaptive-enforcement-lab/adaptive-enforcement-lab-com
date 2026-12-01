@@ -193,7 +193,7 @@ jobs:
 
 Create or update `docs/RELEASING.md` with Level 3 procedures:
 
-```markdown
+````markdown
 # Release Process
 
 ## SLSA Level 3 Provenance
@@ -230,6 +230,7 @@ Expected output: `Verified signature against tlog entry...`
 **Missing provenance**: Ensure upload-assets true in workflow
 
 **Source mismatch**: Verify source-uri exactly matches repository
+````
 
 ---
 

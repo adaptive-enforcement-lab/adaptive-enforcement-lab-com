@@ -255,3 +255,4 @@ jobs:
           # Verify masking works
           if echo "$TEST_SECRET" | grep -q "secret-value"; then
             echo "::error::Secret masking failed!"
+```

@@ -151,8 +151,8 @@ jobs:
 
         with:
           fuzz-seconds: 600
+```
 
-```bash
 ### Manual Fuzzing with Go
 
 ```go
@@ -171,8 +171,8 @@ func FuzzParse(f *testing.F) {
         _, _ = Parse(data)
     })
 }
+```
 
-```bash
 Run with: `go test -fuzz=FuzzParse -fuzztime=30s`
 
 ### Continuous Fuzzing with OSS-Fuzz (Full Integration)
@@ -287,8 +287,8 @@ All commits are reviewed through PR process.
 
 **Admin bypass**: Enabled for emergency hotfixes. Admin access is limited
 to 2 team leads. All admin pushes are logged and reviewed.
+```
 
-```bash
 **Impact**: Maximum security for high-risk projects. Overkill for small teams or low-risk contexts.
 
 ---
