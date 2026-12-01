@@ -39,7 +39,7 @@ tags:
 size: { width: 1200, height: 630 }
 layers:
   - background:
-      color: "#15181d"
+      color: "#121212"
   - size: { width: 144, height: 144 }
     offset: { x: 992, y: 64 }
     background:
@@ -48,7 +48,7 @@ layers:
     offset: { x: 64, y: 64 }
     typography:
       content: "{{ config.site_name }}"
-      color: "#8cc643"
+      color: "#2196f3"
       font: { family: Allerta Stencil, style: Regular }
   - size: { width: 832, height: 310 }
     offset: { x: 62, y: 160 }

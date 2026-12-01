@@ -25,8 +25,6 @@ extra_css:
 theme:
   name: material
   custom_dir: overrides
-  icon:
-    repo: fontawesome/brands/github
   # Self-hosted in stylesheets/extra.css; no request to Google Fonts
   font: false
   # Site mark in the header and favicon; social cards use cards_layout_options

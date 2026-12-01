@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 description: >-
-  What this website and its publishing app do with data: hosting, fonts, comments,
+  What this website and its publishing app do with data: hosting, comments,
   browser storage, and access to the owner's own YouTube channel.
 comments: false
 provenance: machine
@@ -29,8 +29,6 @@ Some parts of a page come from other servers. Your browser asks for them directl
 
 | Service | What loads | Where |
 | ------- | ---------- | ----- |
-| Google Fonts | Typefaces | Every page except redirects |
-| GitHub API | Public repository details: latest release, stars and forks | Any page, if your browser tab has not stored them yet |
 | GitHub | The author's profile picture | Blog pages that show the author |
 | giscus | Comments | Pages with a comment section |
 | unpkg | The Mermaid diagram library | Pages with a diagram |
@@ -47,7 +45,7 @@ Comments use giscus, which stores them in GitHub Discussions, where they are pub
 
 Search runs in your browser. When you open a result, the matched term becomes part of the page address, so GitHub receives it.
 
-The site stores your colour scheme and your content tab choices in local storage. It stores the repository details in session storage. You can clear both in your browser.
+The site stores your colour scheme and your content tab choices in local storage. You can clear it in your browser.
 
 ## The publishing app
 

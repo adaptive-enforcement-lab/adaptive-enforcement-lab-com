@@ -7,7 +7,7 @@ comments: false
 provenance: human
 ---
 
-# Govern, Enforce, Secure
+# Govern. Enforce. Secure.
 
 Security isn't a checkbox. It's a lifecycle.
 

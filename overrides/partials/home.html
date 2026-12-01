@@ -11,7 +11,7 @@
       {% for section in nav.items if section.children and section.children[0].url == url %}
         <li>
           <a href="{{ url | url }}">
-            <b><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ael-blue" d="M14 2h10L12 38H2z"/><path class="ael-green" d="M28 2h10L26 38H16z"/></svg>{{ section.title }}</b>
+            <b><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ael-blue" d="M14 2h10L12 38H2z"/><path class="ael-teal" d="M28 2h10L26 38H16z"/></svg>{{ section.title }}</b>
             <span>{{ section.children[0].meta.description }}</span>
           </a>
         </li>

@@ -12,21 +12,30 @@
   font-display: block;
 }
 
-/* Palette. Dark is the stage; light uses darker accents for contrast. */
+/*
+ * Palette, defined once. Dark uses the brand colours as they are; light uses
+ * darker versions (text 4.5:1, stripes 3:1). Red and orange mean danger and
+ * warning. The syntax colours are Ghostty Hardcore and only used in code blocks.
+ */
 :root,
 [data-md-color-scheme="slate"] {
-  --ael-bg: #15181d;
+  --ael-bg: #121212;
   --ael-text: #fff;
   --ael-soft: #b9c2c6;
   --ael-grey: #8fa1a6;
   --ael-line: #5e7175;
-  --ael-link: #5687cc;
-  --ael-green: #8cc643;
-  --ael-red: #ff5c94;
-  --ael-ok: #a7e22e;
-  --ael-orange: #fd971e;
-  --ael-cyan: #65d9ef;
+  --ael-blue: #2196f3;
   --ael-purple: #9e6ffe;
+  --ael-teal: #26a69a;
+  --ael-stripe-blue: #2196f3;
+  --ael-stripe-teal: #26a69a;
+  --ael-red: #ff5c94;
+  --ael-orange: #fd971e;
+  --ael-syntax-red: #ff5c94;
+  --ael-syntax-green: #a7e22e;
+  --ael-syntax-orange: #fd971e;
+  --ael-syntax-cyan: #65d9ef;
+  --ael-syntax-purple: #9e6ffe;
 }
 
 [data-md-color-scheme="default"] {
@@ -34,14 +43,19 @@
   --ael-text: #15181d;
   --ael-soft: #4f6168;
   --ael-grey: #4f6168;
-  --ael-line: #8b999e;
-  --ael-link: #285aa3;
-  --ael-green: #3f6d17;
-  --ael-red: #c20d4f;
-  --ael-ok: #42700f;
-  --ael-orange: #964f00;
-  --ael-cyan: #0a6677;
+  --ael-line: #7f8d92;
+  --ael-blue: #1565c0;
   --ael-purple: #6a2fd4;
+  --ael-teal: #0f6f66;
+  --ael-stripe-blue: #1e88e5;
+  --ael-stripe-teal: #1f8f85;
+  --ael-red: #c20d4f;
+  --ael-orange: #964f00;
+  --ael-syntax-red: #c20d4f;
+  --ael-syntax-green: #42700f;
+  --ael-syntax-orange: #964f00;
+  --ael-syntax-cyan: #0a6677;
+  --ael-syntax-purple: #6a2fd4;
 }
 
 /* Material variables. The scheme names stay: Giscus and Mermaid read them. */
@@ -85,19 +99,19 @@
   --md-code-bg-color: var(--ael-bg);
   --md-code-bg-color--light: var(--ael-bg);
   --md-code-bg-color--lighter: var(--ael-bg);
-  --md-code-hl-color: var(--ael-orange);
+  --md-code-hl-color: var(--ael-syntax-orange);
   --md-code-hl-color--light: transparent;
-  --md-code-hl-number-color: var(--ael-purple);
-  --md-code-hl-special-color: var(--ael-red);
-  --md-code-hl-function-color: var(--ael-cyan);
-  --md-code-hl-constant-color: var(--ael-purple);
-  --md-code-hl-keyword-color: var(--ael-red);
-  --md-code-hl-string-color: var(--ael-ok);
+  --md-code-hl-number-color: var(--ael-syntax-purple);
+  --md-code-hl-special-color: var(--ael-syntax-red);
+  --md-code-hl-function-color: var(--ael-syntax-cyan);
+  --md-code-hl-constant-color: var(--ael-syntax-purple);
+  --md-code-hl-keyword-color: var(--ael-syntax-red);
+  --md-code-hl-string-color: var(--ael-syntax-green);
   --md-code-hl-operator-color: var(--ael-soft);
   --md-code-hl-punctuation-color: var(--ael-soft);
   --md-code-hl-comment-color: var(--ael-grey);
   --md-code-hl-generic-color: var(--ael-soft);
-  --md-code-hl-variable-color: var(--ael-orange);
+  --md-code-hl-variable-color: var(--ael-syntax-orange);
 
   /* Diagram nodes carry bright fills, so their labels stay dark.
      See https://github.com/squidfunk/mkdocs-material/issues/4517 */
@@ -106,7 +120,7 @@
   --md-mermaid-node-bg-color: #5687cc;
   --md-mermaid-edge-color: var(--ael-soft);
   --md-mermaid-sequence-actor-fg-color: var(--ael-text);
-  --md-mermaid-sequence-actor-border-color: var(--ael-link);
+  --md-mermaid-sequence-actor-border-color: var(--ael-blue);
   --md-mermaid-sequence-box-bg-color: transparent;
   --md-mermaid-sequence-loop-bg-color: transparent;
 }
@@ -158,13 +172,13 @@ html {
 
 .md-typeset em,
 .md-typeset strong {
-  color: var(--ael-orange);
+  color: var(--ael-teal);
   font-style: normal;
   font-weight: 400;
 }
 
 .md-typeset a:not(.headerlink, .md-tag, .md-button, .md-author) {
-  text-decoration: underline var(--ael-link) 0.1rem;
+  text-decoration: underline var(--ael-blue) 0.1rem;
   text-underline-offset: 0.22em;
 }
 
@@ -178,13 +192,13 @@ html {
 }
 
 .md-typeset mark {
-  color: var(--ael-orange);
+  color: var(--ael-teal);
 }
 
 :focus-visible,
 .md-option.focus-visible + label,
 .md-typeset .tabbed-set > input.focus-visible ~ .tabbed-labels {
-  outline: 0.15rem solid var(--ael-orange) !important;
+  outline: 0.15rem solid var(--ael-blue) !important;
   outline-offset: 0.2rem;
 }
 
@@ -192,7 +206,13 @@ html {
   outline-offset: -0.15rem;
 }
 
-/* Header and tabs: no bar, no shadow */
+/* Header and tabs: no bar, no shadow, and no repository link
+   (partials/source.html is empty; repo_url stays for the feeds) */
+.md-header__source,
+.md-nav__source {
+  display: none !important;
+}
+
 .md-header {
   box-shadow: none;
 }
@@ -222,7 +242,6 @@ html {
   text-underline-offset: 0.22em;
 }
 
-.md-source__facts,
 .md-footer__direction,
 .md-typeset small {
   opacity: 1;
@@ -306,7 +325,7 @@ html {
 }
 
 .md-search-result mark {
-  color: var(--ael-orange);
+  color: var(--ael-teal);
 }
 
 .md-search-result__terms,
@@ -317,7 +336,7 @@ html {
 /* Code: blocks in the system monospace, inline code in the stencil */
 .md-typeset code {
   background-color: transparent;
-  color: var(--ael-orange);
+  color: var(--ael-blue);
 }
 
 .md-typeset :not(pre) > code {
@@ -363,7 +382,7 @@ html {
 
 /* Admonitions: a slash and a coloured title, nothing behind the text */
 .md-typeset :is(.admonition, details) {
-  --ael-mark: var(--ael-cyan);
+  --ael-mark: var(--ael-blue);
 
   background: none;
   border: 0;
@@ -388,7 +407,7 @@ html {
   width: 0.35rem;
 }
 
-.md-typeset :is(.tip, .success, .check, .question) { --ael-mark: var(--ael-ok); }
+.md-typeset :is(.tip, .success, .check, .question) { --ael-mark: var(--ael-teal); }
 .md-typeset .warning { --ael-mark: var(--ael-orange); }
 .md-typeset :is(.danger, .failure, .bug) { --ael-mark: var(--ael-red); }
 .md-typeset .example { --ael-mark: var(--ael-purple); }
@@ -451,13 +470,13 @@ html {
 
 .md-copyright__highlight,
 html .md-footer-meta.md-typeset .md-copyright__highlight a {
-  color: var(--ael-green);
+  color: var(--ael-teal);
 }
 
 /* Blog index and post */
 .md-post--excerpt time,
 .ael-byline time {
-  color: var(--ael-green);
+  color: var(--ael-teal);
 }
 
 .md-typeset .md-post__content h2 { color: var(--ael-text); }
@@ -465,15 +484,19 @@ html .md-footer-meta.md-typeset .md-copyright__highlight a {
 .ael-byline {
   color: var(--ael-soft);
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem 2rem;
-  align-items: center;
+  flex-direction: column;
+  gap: 0.8rem;
   margin-bottom: 2.4rem;
 }
 
 [dir="ltr"] .md-typeset .ael-byline :is(ul, li) {
   list-style: none;
   margin: 0;
+}
+
+.md-typeset .ael-byline ul:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
 }
 
 .ael-byline .md-profile {
@@ -534,8 +557,8 @@ html .md-footer-meta.md-typeset .md-copyright__highlight a {
 }
 
 /* Home */
-.ael-blue { fill: #5687cc; }
-.ael-green { fill: #8cc643; }
+.ael-blue { fill: var(--ael-stripe-blue); }
+.ael-teal { fill: var(--ael-stripe-teal); }
 .ael-gap { fill: var(--ael-bg); }
 
 .ael-stripes {
@@ -554,6 +577,8 @@ body:has(.ael-stripes) .md-content { position: relative; z-index: 1; }
   margin: 0 0 0.3em;
   width: min-content;
 }
+
+.md-typeset .ael-hero .headerlink { position: absolute; }
 
 .ael-hero p {
   color: var(--ael-soft);
@@ -616,7 +641,7 @@ body:has(.ael-stripes) .md-content { position: relative; z-index: 1; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.ael-posts time { color: var(--ael-green); }
+.ael-posts time { color: var(--ael-teal); }
 
 .md-typeset .ael-posts h3 {
   font-size: 1.32rem;
