@@ -399,7 +399,12 @@ html {
   position: relative;
 }
 
-.md-typeset :is(.admonition, details):focus-within {
+/* Material colours border and focus ring per type, one class higher; match it */
+.md-typeset :is(.admonition, details)[class] {
+  border-color: var(--ael-mark);
+}
+
+.md-typeset :is(.admonition, details)[class]:focus-within {
   box-shadow: none;
 }
 
@@ -414,11 +419,16 @@ html {
   width: 0.35rem;
 }
 
-.md-typeset :is(.tip, .success, .check, .question) { --ael-mark: var(--ael-teal); }
-.md-typeset .warning { --ael-mark: var(--ael-orange); }
-.md-typeset :is(.danger, .failure, .bug) { --ael-mark: var(--ael-red); }
-.md-typeset .example { --ael-mark: var(--ael-purple); }
-.md-typeset .quote { --ael-mark: var(--ael-grey); }
+/*
+ * Every type takes a brand colour. Blue informs (note, abstract, info,
+ * question; the default). Teal guides (tip, success, check). Purple
+ * illustrates (example, quote). Orange warns (warning, failure, bug). Red is
+ * danger only.
+ */
+.md-typeset :is(.tip, .success, .check) { --ael-mark: var(--ael-teal); }
+.md-typeset :is(.example, .quote) { --ael-mark: var(--ael-purple); }
+.md-typeset :is(.warning, .failure, .bug) { --ael-mark: var(--ael-orange); }
+.md-typeset .danger { --ael-mark: var(--ael-red); }
 
 .md-typeset :is(.admonition, details) > :is(.admonition-title, summary) {
   background: none;
@@ -432,6 +442,10 @@ html {
 .md-typeset :is(.admonition, details) > :is(.admonition-title, summary)::before {
   background-color: var(--ael-mark);
   left: 0;
+}
+
+.md-typeset :is(.admonition, details) > summary::after {
+  color: var(--ael-mark);
 }
 
 .md-typeset :is(.admonition, details) > :is(.admonition-title, summary) :is(code, em, strong) {
