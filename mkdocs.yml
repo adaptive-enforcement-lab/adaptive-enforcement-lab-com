@@ -1149,5 +1149,6 @@ nav:
           - Composite Application Keys: patterns/using-composite-keys-for-reliable-application-identification/index.md
       - Authoritative Architectural Documentation and Data Contracts: patterns/authoritative-architectural-documentation-and-data-contracts/index.md
       - "Stage-Enum Runners": patterns/deduplicating-multi-stage-evaluation-pipelines-in-kubernetes/index.md
+      - Parity Matrix Port: patterns/porting-an-api-gateway-plugin-in-process-with-a-parity-matrix/index.md
   - Roadmap: roadmap.md
   - Tags: tags.md
