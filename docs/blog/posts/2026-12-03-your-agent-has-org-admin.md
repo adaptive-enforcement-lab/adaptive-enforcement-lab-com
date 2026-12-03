@@ -23,6 +23,8 @@ If you hold org admin, your AI agent holds it too: it runs with your permissions
 
 I gave this talk at Puzzle ITC in Zurich, at a community meeting of SecurityNative Europe. It wasn't recorded there, so I recorded it for you.
 
+Slides: [Your Agent Has Org Admin (PDF, 1.3 MB)](../../assets/your-agent-has-org-admin-slides.pdf)
+
 ## Chapters
 
 - [0:00](https://youtu.be/B0sMZkrLlIk?t=0) Welcome
