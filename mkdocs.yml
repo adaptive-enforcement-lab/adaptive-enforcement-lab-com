@@ -706,6 +706,7 @@ nav:
               - Decision Trees: secure/risk-management/engineer-framework/decision-trees.md
               - Real-World Scenarios: secure/risk-management/engineer-framework/real-world-scenarios.md
               - Remediation Cost: secure/risk-management/engineer-framework/remediation-cost.md
+      - Resolver Chain Auditing: secure/auditing-sign-in-resolver-chains-and-enabling-early-authorization/index.md
   - Enforce:
       - enforce/index.md
       - Branch Protection:
