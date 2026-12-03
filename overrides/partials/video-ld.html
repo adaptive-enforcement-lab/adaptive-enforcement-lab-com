@@ -1,0 +1,18 @@
+{#-
+  VideoObject structured data for the player on this page. Expects `video`
+  (extra.intro_video or a post's `video`) and `description` (the front-matter
+  description of the post that publishes the video).
+-#}
+<script type="application/ld+json">
+  {{- {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": video.title,
+    "description": description,
+    "thumbnailUrl": config.site_url ~ video.poster,
+    "uploadDate": video.published,
+    "duration": video.duration,
+    "url": "https://youtu.be/" ~ video.id,
+    "embedUrl": "https://www.youtube-nocookie.com/embed/" ~ video.id
+  } | tojson -}}
+</script>

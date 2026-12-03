@@ -24,8 +24,8 @@ extra:
   intro_video:
     id: 4BizG7XrKdc
     title: Adaptive Enforcement Lab Introduction
-    duration: PT4M47S
-    published: "2026-12-01"
+    duration: PT4M48S
+    published: "2026-12-01T00:11:36+00:00"
     poster: assets/ael-intro-poster.webp
     alt: Policies without controls are wishes. With a photo of Mark Cheret.
 extra_css:

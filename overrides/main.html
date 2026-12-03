@@ -2,19 +2,19 @@
 {% block extrahead %}
   <link rel="preload" href="{{ 'assets/fonts/AllertaStencil-Regular.ttf' | url }}" as="font" type="font/ttf" crossorigin>
   {% if page and page.is_homepage %}
+    {#- The intro video's description is its post's front-matter description. -#}
     {% set video = config.extra.intro_video %}
-    <script type="application/ld+json">
-      {{- {
-        "@context": "https://schema.org",
-        "@type": "VideoObject",
-        "name": video.title,
-        "thumbnailUrl": config.site_url ~ video.poster,
-        "uploadDate": video.published,
-        "duration": video.duration,
-        "url": "https://youtu.be/" ~ video.id,
-        "embedUrl": "https://www.youtube-nocookie.com/embed/" ~ video.id
-      } | tojson -}}
-    </script>
+    {% for blog in nav.pages if blog.posts %}
+      {% for post in blog.posts if post.meta.intro_video %}
+        {% with description = post.meta.description %}
+          {% include "partials/video-ld.html" %}
+        {% endwith %}
+      {% endfor %}
+    {% endfor %}
+  {% elif page and (page.meta.intro_video or page.meta.video) %}
+    {% with video = page.meta.video or config.extra.intro_video, description = page.meta.description %}
+      {% include "partials/video-ld.html" %}
+    {% endwith %}
   {% endif %}
 {% endblock %}
 {% block hero %}
