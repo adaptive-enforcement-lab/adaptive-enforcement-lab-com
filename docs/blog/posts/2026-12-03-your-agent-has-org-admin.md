@@ -13,6 +13,8 @@ provenance: human
 video:
   id: B0sMZkrLlIk
   title: Your Agent Has Org Admin
+  duration: PT15M22S
+  published: "2026-12-03T05:43:43+00:00"
   poster: assets/ael-org-admin-poster.webp
   alt: Your agent has org admin. With a photo of Mark Cheret.
 ---
