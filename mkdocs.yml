@@ -1131,6 +1131,7 @@ nav:
                   - Blast Radius: patterns/reliability/chaos-engineering/experiment-design/blast-radius.md
                   - SLI Monitoring: patterns/reliability/chaos-engineering/experiment-design/sli-monitoring.md
                   - Validation: patterns/reliability/chaos-engineering/experiment-design/validation.md
+          - Memory Autoscaling: patterns/disabling-memory-based-autoscaling-for-replicated-in-memory/index.md
       - Security:
           - Secure-by-Design:
               - patterns/security/secure-by-design/index.md
