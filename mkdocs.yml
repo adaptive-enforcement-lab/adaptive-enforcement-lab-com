@@ -1002,6 +1002,7 @@ nav:
               - Examples: patterns/error-handling/prerequisite-checks/examples.md
               - Anti-Patterns: patterns/error-handling/prerequisite-checks/anti-patterns.md
           - Graceful Degradation: patterns/error-handling/graceful-degradation/index.md
+          - Nested Hook Timeouts: patterns/nested-timeouts-for-autonomous-agent-verification-hooks/index.md
       - GitHub Actions:
           - Actions Integration:
               - patterns/github-actions/actions-integration/index.md
