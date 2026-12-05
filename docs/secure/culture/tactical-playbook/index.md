@@ -22,9 +22,9 @@ Building security-conscious engineering teams isn't about lectures, policies, or
 
 <!-- more -->
 
-## The Foundation: Four Pillars
+## The Foundation: Four Practices
 
-A sustainable security culture rests on four pillars:
+A sustainable security culture rests on four practices:
 
 1. **Shift Left Without Friction** - Catch issues before code reaches review
 2. **Make Security Visible** - Surface metrics that matter to your team
@@ -40,7 +40,7 @@ These are not sequential. They work together. You implement them in parallel, me
 
 ## The Tactical Sections
 
-Each pillar has specific tactics, tools, and metrics:
+Each practice has specific tactics, tools, and metrics:
 
 ### Shift Left Without Friction
 
@@ -138,7 +138,7 @@ Security culture doesn't change overnight. Here's a phased approach:
 
 ## Metrics Dashboard Template
 
-Track these across all four pillars:
+Track these across all four practices:
 
 ```yaml
 # Dashboard: Security Culture Health
