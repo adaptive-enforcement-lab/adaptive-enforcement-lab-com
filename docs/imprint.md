@@ -1,8 +1,8 @@
 ---
 title: Imprint
 description: >-
-  Who runs adaptive-enforcement-lab.com, the operator's postal address, register details, and a
-  private e-mail contact for questions and requests.
+  Who runs adaptive-enforcement-lab.com: the operator's name, postal address in Zürich,
+  Switzerland, and a private e-mail contact for questions and requests.
 comments: false
 provenance: machine
 ---
@@ -15,21 +15,13 @@ provenance: machine
 
 ## Operator
 
-[OWNER TO CONFIRM: full legal name of the operator, and the legal form if it is a registered entity]
+Mark Cheret, private individual
 
-[OWNER TO CONFIRM: postal address]
+Sankt Jakobstrasse 54, 8004 Zürich, Switzerland
 
 ## Contact
 
-E-mail: [OWNER TO CONFIRM: private contact e-mail address]
-
-## Register and tax details
-
-[OWNER TO CONFIRM: commercial register entry, register number and VAT number, or remove this section if none apply]
-
-## Responsible for content
-
-[OWNER TO CONFIRM: name and address of the person responsible for content, if a different person from the operator]
+E-mail: [mark@adaptive-enforcement-lab.com](mailto:mark@adaptive-enforcement-lab.com)
 
 ## More
 

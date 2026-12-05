@@ -9,7 +9,7 @@ provenance: machine
 
 # Terms of Use
 
-Last updated: [OWNER TO CONFIRM: date of publication].
+Last updated: 5 December 2026.
 
 !!! abstract "In short"
 
@@ -17,7 +17,7 @@ Last updated: [OWNER TO CONFIRM: date of publication].
 
 ## Who runs this site
 
-[OWNER TO CONFIRM: full legal name of the operator] runs this site. The [Imprint](imprint.md) gives the postal address and a private contact.
+Mark Cheret, a private individual in Zürich, Switzerland, runs this site. The [Imprint](imprint.md) gives the postal address and a private contact.
 
 ## Content
 
@@ -45,10 +45,10 @@ The [Privacy Policy](privacy.md) describes the data the app uses.
 
 ## Governing law
 
-These terms are governed by [OWNER TO CONFIRM: governing law, e.g. the law of a named country]. The courts at [OWNER TO CONFIRM: place of jurisdiction] have jurisdiction.
+These terms are governed by Swiss law. The courts at the operator's domicile in Zürich, Switzerland, have jurisdiction.
 
 Mandatory consumer protection rules of the country where you live still apply.
 
 ## Contact
 
-Send questions by e-mail to [OWNER TO CONFIRM: private contact e-mail address]. You can also open a [GitHub issue](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues) or write on [LinkedIn](https://www.linkedin.com/in/markcheret/). Issues are public.
+Send questions by e-mail to [mark@adaptive-enforcement-lab.com](mailto:mark@adaptive-enforcement-lab.com). You can also open a [GitHub issue](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues) or write on [LinkedIn](https://www.linkedin.com/in/markcheret/). Issues are public.

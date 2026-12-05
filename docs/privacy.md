@@ -9,7 +9,7 @@ provenance: machine
 
 # Privacy Policy
 
-Last updated: [OWNER TO CONFIRM: date of publication].
+Last updated: 5 December 2026.
 
 !!! abstract "Two parts"
 
@@ -17,19 +17,15 @@ Last updated: [OWNER TO CONFIRM: date of publication].
 
 ## Who is responsible
 
-The controller for this website and the app is:
+The controller for this website and the app is Mark Cheret, a private individual.
 
-[OWNER TO CONFIRM: full legal name of the controller, and whether it is a natural person or a registered entity]
+Sankt Jakobstrasse 54, 8004 Zürich, Switzerland
 
-[OWNER TO CONFIRM: postal address]
-
-E-mail: [OWNER TO CONFIRM: private contact e-mail address]
-
-The site names Mark Cheret as the founder of Adaptive Enforcement Lab and as the author of its posts.
+E-mail: [mark@adaptive-enforcement-lab.com](mailto:mark@adaptive-enforcement-lab.com)
 
 ## Contact
 
-Send privacy questions and requests by e-mail to [OWNER TO CONFIRM: private contact e-mail address]. That channel is private.
+Send privacy questions and requests by e-mail to [mark@adaptive-enforcement-lab.com](mailto:mark@adaptive-enforcement-lab.com). That channel is private.
 
 You can also open a [GitHub issue](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues) or write on [LinkedIn](https://www.linkedin.com/in/markcheret/). Issues are public. Do not put personal data in them.
 
@@ -89,11 +85,11 @@ The app uses YouTube API Services. It uploads the owner's videos to the owner's 
 
 The sign-in token is stored on the owner's computer.
 
-The app keeps the channel's statistics in the owner's own CRM, to follow how videos do over time. [OWNER TO CONFIRM: how often, and by what job, the app checks that access still stands and the videos still exist. The previous text said "at least every 30 days".]
+The app keeps the channel's statistics in the owner's own CRM, to follow how videos do over time.
 
-If deletion is requested through the contact above, or access is withdrawn, the stored statistics are deleted from the CRM within 7 days.
+If deletion is requested through the contact above, or access is withdrawn, the stored statistics are deleted from the CRM without undue delay.
 
-The CRM is backed up every night. The backups are encrypted and are deleted once they are 14 days old. Deletion runs after the next successful backup, so a failed run can keep a copy for a few days longer. [OWNER TO CONFIRM: whether storage snapshots or off-site copies keep backups longer than 14 days.]
+The CRM is backed up every night. The backups are encrypted and are deleted once they are 14 days old. Deletion runs after the next successful backup, so a failed run can keep a copy for a few days longer.
 
 Deleting the statistics does not affect data on YouTube. The app does not sell or share this data.
 
