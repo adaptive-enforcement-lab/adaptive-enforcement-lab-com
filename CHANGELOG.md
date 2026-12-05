@@ -1,5 +1,44 @@
 # Changelog
 
+## [1.15.0](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.14.1...1.15.0) (2026-12-05)
+
+
+### New Content
+
+* **blog:** add the introduction video post ([#421](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/421)) ([6bdfc00](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/6bdfc00f6303b6a4c7b2fbe3fda1b2001aee5df5))
+* **blog:** add the slides PDF to the Your Agent Has Org Admin post ([#431](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/431)) ([6c55d63](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/6c55d6380dfced3d1be004709a4713726a6e385f))
+* **blog:** add the Your Agent Has Org Admin talk video post ([#429](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/429)) ([6d69e5f](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/6d69e5fe2409a37968a6e502a587a84fc88f6d04))
+* **theme:** apply the A Stage design ([#418](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/418)) ([dd5cdc3](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/dd5cdc372d7032861bf6d137c0a8e0e37eb91675))
+
+
+### Documentation Updates
+
+* add post on getting a domain back ([#406](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/406)) ([2cece31](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/2cece312b788f19aec6eff9728de095ff2ae4065))
+* add post on the apology ([#404](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/404)) ([c635eda](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/c635edae5e6e4795fdc907307144cc5bb9220a9c))
+* add post on the open book ([#407](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/407)) ([6f1c85b](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/6f1c85b24aca4f7d14890a94649ccbb24e7aafde))
+* add privacy policy and terms of use ([#416](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/416)) ([2fcd93f](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/2fcd93f2caaae887b194c0ed9d89d9e246aa3df8))
+* add three original posts ([#409](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/409)) ([7d42af6](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/7d42af63f820b768ca20bc3126e72e1896446068))
+* close gaps in the privacy policy and terms of use ([#435](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/435)) ([9829911](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/982991194cc89837bd223c2c0e6961967c4f3ebe))
+* remove three rewritten posts ([#408](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/408)) ([97917fd](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/97917fd8d009d3b31735a46c3fbcfbd07e0112ae))
+* state how the publishing app keeps statistics ([#417](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/417)) ([f0bc32c](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/f0bc32ca8ce420595be6d47b93487eee00fbe8bd))
+* use the tagline in the site description ([#419](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/419)) ([c14f0c8](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/c14f0c8af6acab0a4fe3958e70020fb3b0b868a6))
+
+
+### Content Fixes
+
+* **assets:** restore the logo path used by e-mail signatures ([#425](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/425)) ([d9e8996](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/d9e8996f6209c6e1595d33fe96059c042633b39f))
+* **deps:** keep properdocs out of the build ([#410](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/410)) ([da18606](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/da18606af44b9a8bbe85373c0e13c98c69b95b84))
+* **docs:** close the code blocks on 31 pages ([#414](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/414)) ([d9bb53e](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/d9bb53e04f533cb57a75df5d67f6191cc1f9fc60))
+* **docs:** close the code blocks on the fuzzing assessment page ([#413](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/413)) ([b7f05d1](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/b7f05d171f0456948ceadbf1d1606c1341bc8327))
+* **docs:** close the code blocks on the last three pages ([#415](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/415)) ([6977674](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/69776748606d2541a1eecacc62156d127ffc53e9))
+* **docs:** complete the examples that start part-way ([#422](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/422)) ([84db683](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/84db683491d0819cc975c76c4f2f2cba22096a2f))
+* **docs:** complete the examples that stop part-way ([#420](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/420)) ([49e222e](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/49e222eb09ff30cd31dbdd50072a37ccc77900d9))
+* **docs:** pass untrusted input to scripts through env ([#423](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/423)) ([28bd15b](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/28bd15ba0a54cab753c3538def15f65363465cad))
+* **docs:** remove emergency bindings and quote ref names ([#424](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/424)) ([5b25fbf](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/5b25fbf8185c88679ebba01bfd3162efb1437aef))
+* **docs:** render content tabs and task lists ([#411](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/411)) ([e5b9e31](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/e5b9e315d21e4ebe7f2a317488c080825712e374))
+* **seo:** give each video player valid VideoObject structured data ([#432](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/432)) ([f8b64bf](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/f8b64bf741413f01e6732ac94e28db0ca2ecc104))
+* **theme:** colour every admonition type from the brand palette ([#428](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/428)) ([23f4674](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/23f46749f6140f22db94bca5fafbdab4c07c891e))
+
 ## [1.14.1](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.14.0...1.14.1) (2026-11-30)
 
 
