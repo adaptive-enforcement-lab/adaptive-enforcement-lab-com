@@ -1,0 +1,755 @@
+# Controlled vocabulary for adaptive-enforcement-lab.com, in SKOS shape.
+#
+# One source for the glossary page, the inline tooltips and first-use links,
+# the schema.org DefinedTermSet, the SKOS export (Turtle) and the video and
+# caption term list. hooks/vocabulary.py reads this file at build time; nothing
+# is generated into docs/. Edit terms here, never on the built glossary page.
+#
+# Concept fields (SKOS property in brackets):
+#   id          stable identifier; the glossary anchor (#id) and the concept URI
+#   scheme      website (default) or video                       [skos:inScheme]
+#   collection  glossary section, website terms only              [skos:Collection]
+#   pref        preferred label                                   [skos:prefLabel]
+#   expansion   written-out form of an abbreviation               [skos:altLabel]
+#   alt         other labels for the same concept                 [skos:altLabel]
+#   hidden      search and caption-correction forms, never shown  [skos:hiddenLabel]
+#   definition  what the term means                               [skos:definition]
+#   tooltip     short form for the hover text; default: first sentence of definition
+#   see         site pages about the term                         [rdfs:seeAlso]
+#   broader     a broader concept in the same scheme              [skos:broader]
+#   related     an associated concept in the same scheme          [skos:related]
+#   match       links to the other scheme, where the words differ:
+#               exact, close, broad, narrow or related            [skos:*Match]
+#   source      where a video term comes from: source id, time in seconds, slides
+#
+# Website labels become tooltips and first-use links on every page. Labels match
+# exactly, case included. Video terms appear on the glossary page and in the
+# video term list only.
+
+schemes:
+  - id: website
+    title: Website terms
+    description: Terms used across the articles, patterns and guides on this site.
+  - id: video
+    title: Video terms
+    description: >-
+      Terms as they are spoken in the lab's talks and videos. Where a talk uses
+      different words from the site, the entry links to the website term.
+
+collections:
+  - id: supply-chain-security
+    title: Supply Chain Security
+  - id: policy-and-compliance
+    title: Policy & Compliance
+  - id: architecture-patterns
+    title: Architecture Patterns
+  - id: efficiency-patterns
+    title: Efficiency Patterns
+  - id: ci-cd-and-automation
+    title: CI/CD & Automation
+  - id: security-and-hardening
+    title: Security & Hardening
+  - id: abbreviations
+    title: Abbreviations
+
+sources:
+  - id: org-admin-talk
+    title: Your Agent Has Org Admin
+    video: https://youtu.be/B0sMZkrLlIk
+    post: blog/posts/2026-12-03-your-agent-has-org-admin.md
+    slides: assets/your-agent-has-org-admin-slides.pdf
+
+concepts:
+  # Supply Chain Security
+  - id: slsa
+    collection: supply-chain-security
+    pref: "SLSA"
+    expansion: "Supply chain Levels for Software Artifacts"
+    tooltip: "A security framework with four levels for supply chain integrity using cryptographic attestation"
+    definition: |-
+      SLSA is a security framework. It has four levels for ensuring supply chain integrity. It proves build integrity using cryptographic attestations. This helps prevent tampering.
+    see:
+      - title: "SLSA Provenance"
+        page: enforce/slsa-provenance/slsa-provenance.md
+      - title: "SLSA Levels"
+        page: enforce/slsa-provenance/slsa-levels.md
+      - title: "SLSA vs SBOM"
+        page: enforce/slsa-provenance/slsa-vs-sbom.md
+  - id: provenance
+    collection: supply-chain-security
+    pref: "Provenance"
+    tooltip: "Cryptographic proof of how an artifact was built, recording source commit and build details with digital signatures"
+    definition: |-
+      Provenance is cryptographic proof. It shows how a software artifact was built. It records the source commit and build details. Digital signatures prevent tampering. Provenance is required for SLSA Level 2 and higher.
+    see:
+      - title: "SLSA Provenance"
+        page: enforce/slsa-provenance/slsa-provenance.md
+      - title: "Verification Workflows"
+        page: enforce/slsa-provenance/verification-workflows.md
+  - id: attestation
+    collection: supply-chain-security
+    pref: "Attestation"
+    tooltip: "A signed statement about software artifacts covering builds, tests, or scans using cryptographic signatures"
+    definition: |-
+      An attestation is a signed statement about software artifacts. It uses cryptographic signatures. This makes verifiable claims about builds, tests, or scans.
+    see:
+      - title: "SLSA Provenance"
+        page: enforce/slsa-provenance/slsa-provenance.md
+      - title: "Policy Templates"
+        page: enforce/slsa-provenance/policy-templates.md
+  - id: sbom
+    collection: supply-chain-security
+    pref: "SBOM"
+    expansion: "Software Bill of Materials"
+    tooltip: "A complete list of all software components including all libraries and dependencies"
+    definition: |-
+      An SBOM is a complete list of all software components. This includes all libraries and dependencies. It helps with vulnerability tracking and license compliance.
+    see:
+      - title: "SBOM Generation"
+        page: secure/sbom/sbom-generation.md
+      - title: "SLSA vs SBOM"
+        page: enforce/slsa-provenance/slsa-vs-sbom.md
+  - id: sigstore
+    collection: supply-chain-security
+    pref: "Sigstore"
+    tooltip: "An open-source project for signing software with free code signing, short-lived certificates, and transparency logs"
+    definition: |-
+      Sigstore is an open-source project for signing software.
+
+      It provides free code signing. It uses short-lived certificates and maintains transparency logs. No key management is needed. OpenSSF and GitHub Actions use Sigstore.
+    see:
+      - title: "SLSA Provenance"
+        page: enforce/slsa-provenance/slsa-provenance.md
+      - title: "Container Release"
+        page: secure/github-actions-security/examples/release-workflow/container-release.md
+  - id: cosign
+    collection: supply-chain-security
+    pref: "Cosign"
+    tooltip: "A tool for signing container images, part of Sigstore, integrating with OCI registries and admission controllers"
+    definition: |-
+      Cosign is a tool for signing container images.
+
+      It is part of Sigstore. Cosign signs container images. It stores these signatures in OCI registries. It also integrates with admission controllers.
+    see:
+      - title: "Image Signing"
+        page: enforce/policy-as-code/template-library/kyverno/image/signing.md
+      - title: "Image Verification"
+        page: enforce/policy-as-code/template-library/opa/image/verification.md
+
+  # Policy & Compliance
+  - id: policy-as-code
+    collection: policy-and-compliance
+    pref: "Policy-as-Code"
+    tooltip: "Security and compliance policies expressed as executable code that can be version controlled, tested, and automatically enforced"
+    definition: |-
+      Policy-as-Code involves writing security and compliance policies. These policies are version-controlled, testable, and executable code. Tools like OPA, Kyverno, and Gatekeeper implement this concept.
+    see:
+      - title: "Policy-as-Code Overview"
+        page: enforce/policy-as-code/index.md
+      - title: "Policy Templates"
+        page: enforce/policy-as-code/template-library/index.md
+  - id: opa
+    collection: policy-and-compliance
+    pref: "OPA"
+    expansion: "Open Policy Agent"
+    tooltip: "A policy engine that uses Rego language for rules, evaluating policies across cloud-native stacks"
+    definition: |-
+      OPA is a policy engine. It uses the Rego language. OPA enforces policies across the cloud-native stack. It is often used with Gatekeeper for Kubernetes.
+    see:
+      - title: "OPA Templates"
+        page: enforce/policy-as-code/template-library/opa/index.md
+      - title: "OPA vs Kyverno"
+        page: enforce/policy-as-code/template-library/opa-kyverno-comparison.md
+  - id: kyverno
+    collection: policy-and-compliance
+    pref: "Kyverno"
+    tooltip: "A Kubernetes-native policy engine using YAML that validates and mutates resources at local dev, CI, and runtime"
+    definition: |-
+      Kyverno is a Kubernetes-native policy engine. It validates, mutates, and generates resources using YAML. This enables policy enforcement during local development, CI, and runtime.
+    see:
+      - title: "Kyverno Basics"
+        page: enforce/policy-as-code/kyverno/index.md
+      - title: "Kyverno Templates"
+        page: enforce/policy-as-code/template-library/kyverno/index.md
+      - title: "CI/CD Integration"
+        page: enforce/policy-as-code/kyverno/ci-cd-integration.md
+  - id: gatekeeper
+    collection: policy-and-compliance
+    pref: "Gatekeeper"
+    tooltip: "OPA integration for Kubernetes using Rego policies deployed as a webhook with reusable constraint templates"
+    definition: |-
+      Gatekeeper integrates OPA with Kubernetes. It uses Rego policies. Gatekeeper validates and mutates resources through an admission controller webhook.
+    see:
+      - title: "OPA Templates"
+        page: enforce/policy-as-code/template-library/opa/index.md
+      - title: "Migration Guide"
+        page: enforce/policy-as-code/template-library/opa-kyverno-migration.md
+  - id: admission-controllers
+    collection: policy-and-compliance
+    pref: "Admission Controllers"
+    tooltip: "Kubernetes components that intercept API requests before persistence to validate or mutate resources"
+    definition: |-
+      Admission controllers are Kubernetes components. They intercept API requests before these requests are saved. This allows for validation and mutation of resources. Kyverno and Gatekeeper are examples of admission controllers.
+    see:
+      - title: "Policy-as-Code"
+        page: enforce/policy-as-code/index.md
+      - title: "Runtime Deployment"
+        page: enforce/policy-as-code/runtime-deployment/index.md
+  - id: scorecard
+    collection: policy-and-compliance
+    pref: "Scorecard"
+    tooltip: "OpenSSF tool that measures security practices by evaluating 18 checks scoring 0 to 10"
+    definition: |-
+      Scorecard is an OpenSSF tool. It measures security best practices. It runs 18 checks and scores each from 0 to 10. High scores show a strong security posture.
+    see:
+      - title: "Scorecard Guide"
+        page: secure/scorecard/index.md
+      - title: "Score Progression"
+        page: secure/scorecard/score-progression.md
+      - title: "CI Integration"
+        page: secure/scorecard/ci-integration.md
+
+  # Architecture Patterns
+  - id: hub-and-spoke
+    collection: architecture-patterns
+    pref: "Hub-and-Spoke"
+    tooltip: "A centralized distribution pattern where the hub controls many spoke repositories for organization-wide policies"
+    definition: |-
+      Hub-and-Spoke is a centralized distribution pattern. A central hub repository controls many spoke repositories. This provides centralized control for policies across an organization.
+    see:
+      - title: "GitHub Actions Integration"
+        page: patterns/github-actions/actions-integration/index.md
+  - id: three-stage-design
+    collection: architecture-patterns
+    pref: "Three-Stage Design"
+    tooltip: "A workflow with three phases - Discovery, Distribution, and Summary - with clear success criteria and rollback capability"
+    definition: |-
+      This workflow has three phases: Discovery, Distribution, and Summary. It makes errors visible. Each phase can roll back independently.
+    see:
+      - title: "GitHub Actions Integration"
+        page: patterns/github-actions/actions-integration/index.md
+      - title: "Three-Stage Design"
+        page: patterns/architecture/three-stage-design.md
+  - id: strangler-fig
+    collection: architecture-patterns
+    pref: "Strangler Fig"
+    tooltip: "Incremental migration pattern for replacing legacy systems by running old and new in parallel with gradual traffic shifting"
+    definition: |-
+      Strangler Fig is an incremental migration pattern. It helps replace old systems. Both old and new systems run in parallel. Traffic gradually shifts to the new system with no downtime.
+    see:
+      - title: "Strangler Fig Overview"
+        page: patterns/architecture/strangler-fig/index.md
+      - title: "Traffic Routing"
+        page: patterns/architecture/strangler-fig/traffic-routing.md
+      - title: "Migration Guide"
+        page: patterns/architecture/strangler-fig/migration-guide.md
+  - id: separation-of-concerns
+    collection: architecture-patterns
+    pref: "Separation of Concerns"
+    tooltip: "Single-responsibility components with clear boundaries where orchestration is separated from business logic"
+    definition: |-
+      This design principle states that components should have a single responsibility. They should also have clear boundaries. This separates orchestration from business logic. It improves maintainability.
+    see:
+      - title: "Separation of Concerns"
+        page: patterns/architecture/separation-of-concerns/index.md
+      - title: "Implementation"
+        page: patterns/architecture/separation-of-concerns/implementation.md
+      - title: "Go CLI Architecture"
+        page: build/go-cli-architecture/index.md
+  - id: matrix-distribution
+    collection: architecture-patterns
+    pref: "Matrix Distribution"
+    tooltip: "Run operations in parallel across targets using matrix strategies with discovery and parallel distribution"
+    definition: |-
+      Matrix distribution is a CI/CD pattern. It runs operations in parallel. It uses a dynamic set of targets. This enables parallel processing and conditional execution.
+    see:
+      - title: "Matrix Distribution"
+        page: patterns/architecture/matrix-distribution/index.md
+      - title: "Conditional Distribution"
+        page: patterns/architecture/matrix-distribution/conditional-distribution.md
+  - id: environment-progression
+    collection: architecture-patterns
+    pref: "Environment Progression"
+    tooltip: "Progressive deployment across environments - dev, staging, production - with realistic testing and automated rollback"
+    definition: |-
+      Environment progression is a deployment strategy. It moves code through a series of environments (like dev, staging, prod). This validates changes and automates rollbacks.
+    see:
+      - title: "Environment Progression"
+        page: patterns/architecture/environment-progression.md
+      - title: "Operations"
+        page: patterns/architecture/environment-progression-operations.md
+      - title: "Testing Blog"
+        page: blog/posts/2025-12-16-environment-progression-testing.md
+  - id: reconciliation-loop
+    collection: architecture-patterns
+    pref: "Reconciliation Loop"
+    tooltip: "A controller's continuous cycle: read the desired state, read the live state, correct the difference"
+    definition: |-
+      A reconciliation loop is a controller's continuous cycle. It reads the desired state, reads the live state, and corrects the difference. ArgoCD runs one: it reads the desired state from Git and the live state from the cluster. With self-heal on, it reverts drift on the next pass.
+    see:
+      - title: "Drift Detection and Reconciliation Loop"
+        page: patterns/architecture/gitops-applicationset/index.md
+
+  # Efficiency Patterns
+  - id: idempotency
+    collection: efficiency-patterns
+    pref: "Idempotency"
+    tooltip: "An operation that always gives the same result whether run once or a thousand times, making retries safe"
+    definition: |-
+      Idempotency is an operation. It can be run multiple times. The result does not change after the initial application. This makes retries safe and automation reliable.
+    see:
+      - title: "Idempotency Overview"
+        page: patterns/efficiency/idempotency/index.md
+      - title: "Idempotent Automation"
+        page: blog/posts/2025-11-27-idempotent-automation.md
+      - title: "Decision Matrix"
+        page: patterns/efficiency/idempotency/decision-matrix.md
+  - id: work-avoidance
+    collection: efficiency-patterns
+    pref: "Work Avoidance"
+    tooltip: "Patterns for skipping unnecessary work to reduce runtime and costs using change detection and caching"
+    definition: |-
+      Work avoidance uses patterns to skip unnecessary work. It uses techniques like change detection and caching. This reduces runtime and cost.
+    see:
+      - title: "Work Avoidance Overview"
+        page: patterns/efficiency/work-avoidance/index.md
+      - title: "5 Seconds to 5 Milliseconds"
+        page: blog/posts/2025-11-29-from-5-seconds-to-5-milliseconds.md
+      - title: "Techniques"
+        page: patterns/efficiency/work-avoidance/techniques/index.md
+  - id: check-before-act
+    collection: efficiency-patterns
+    pref: "Check-Before-Act"
+    tooltip: "Check if state exists before creating it - the most common idempotency pattern"
+    definition: |-
+      This is the most common idempotency pattern. It checks if a resource exists before creating it. This avoids errors and redundant work. However, it is subject to race conditions.
+    see:
+      - title: "Check-Before-Act Pattern"
+        page: patterns/efficiency/idempotency/patterns/check-before-act.md
+      - title: "Idempotency Patterns"
+        page: patterns/efficiency/idempotency/patterns/index.md
+  - id: tombstone-markers
+    collection: efficiency-patterns
+    pref: "Tombstone Markers"
+    tooltip: "Leave marker files when operations complete to track progress and skip work on reruns"
+    definition: |-
+      Tombstone markers are a work-avoidance technique. They leave a marker (like a file) after a task is done. This allows later runs to skip the operation.
+    see:
+      - title: "Tombstone Markers"
+        page: patterns/efficiency/idempotency/patterns/tombstone-markers/index.md
+  - id: content-hashing
+    collection: efficiency-patterns
+    pref: "Content Hashing"
+    tooltip: "Use cryptographic hashes to detect changes - if hashes match, content is identical"
+    definition: |-
+      Content hashing is a change-detection technique. It uses cryptographic hashes. This determines if content has changed. It helps avoid unnecessary processing.
+    see:
+      - title: "Content Hashing"
+        page: patterns/efficiency/work-avoidance/techniques/content-hashing.md
+      - title: "Cache-Based Skip"
+        page: patterns/efficiency/work-avoidance/techniques/cache-based-skip.md
+  - id: caching
+    collection: efficiency-patterns
+    pref: "Caching"
+    tooltip: "Store results for reuse, designing for cache hits but surviving cache misses"
+    definition: |-
+      Caching means storing the results of expensive operations. These results can be reused later. Effective cache invalidation is critical for this pattern.
+    see:
+      - title: "Cache Considerations"
+        page: patterns/efficiency/idempotency/caches.md
+      - title: "Cache-Based Skip"
+        page: patterns/efficiency/work-avoidance/techniques/cache-based-skip.md
+
+  # CI/CD & Automation
+  - id: github-actions
+    collection: ci-cd-and-automation
+    pref: "GitHub Actions"
+    tooltip: "GitHub CI/CD platform where workflows run on events, jobs run in parallel, and steps execute commands"
+    definition: |-
+      GitHub Actions is GitHub's CI/CD platform. It automates workflows. Workflows are triggered by events. Jobs run in parallel, and steps execute commands.
+    see:
+      - title: "GitHub Actions Integration"
+        page: patterns/github-actions/actions-integration/index.md
+      - title: "File Distribution"
+        page: patterns/github-actions/use-cases/file-distribution/index.md
+      - title: "Work Avoidance"
+        page: patterns/github-actions/use-cases/work-avoidance/index.md
+  - id: github-apps
+    collection: ci-cd-and-automation
+    pref: "GitHub Apps"
+    tooltip: "Organization-level applications for authentication providing machine identity with auditable actions and higher rate limits"
+    definition: |-
+      GitHub Apps are applications at the organization level. They provide a secure and auditable machine identity. They also have higher rate limits. This is critical for operations across multiple repositories.
+    see:
+      - title: "GitHub Core App"
+        page: secure/github-apps/index.md
+      - title: "Token Generation"
+        page: patterns/github-actions/actions-integration/token-generation/index.md
+      - title: "Token Lifecycle"
+        page: patterns/github-actions/actions-integration/token-lifecycle/index.md
+  - id: argo-workflows
+    collection: ci-cd-and-automation
+    pref: "Argo Workflows"
+    tooltip: "Kubernetes workflow engine defining workflows in YAML, running steps in containers with retry and error handling"
+    definition: |-
+      Argo Workflows is a Kubernetes-native workflow engine. It uses YAML to define complex, container-based workflows. It supports retries, error handling, and templates.
+    see:
+      - title: "Argo Workflows Patterns"
+        page: patterns/argo-workflows/index.md
+      - title: "WorkflowTemplate Patterns"
+        page: patterns/argo-workflows/templates/index.md
+      - title: "Workflow Composition"
+        page: patterns/argo-workflows/composition/index.md
+  - id: argo-events
+    collection: ci-cd-and-automation
+    pref: "Argo Events"
+    tooltip: "Event-driven framework for Kubernetes connecting external systems to reactive workflows without polling"
+    definition: |-
+      Argo Events is an event-driven workflow automation framework for Kubernetes. It connects different systems. It uses event sources and sensors to trigger reactive workflows.
+    see:
+      - title: "Argo Events Overview"
+        page: patterns/argo-events/index.md
+      - title: "Event Routing"
+        page: patterns/argo-events/routing/index.md
+      - title: "Reliability Patterns"
+        page: patterns/argo-events/reliability/index.md
+  - id: release-please
+    collection: ci-cd-and-automation
+    pref: "Release-Please"
+    tooltip: "Automated versioning tool that reads commit history, generates changelogs, and creates release PRs"
+    definition: |-
+      Release-Please is an automated versioning tool. It generates changelogs and creates release pull requests. It also tags releases based on Conventional Commit messages.
+    see:
+      - title: "Release-Please Configuration"
+        page: build/release-pipelines/release-please/index.md
+      - title: "Workflow Integration"
+        page: build/release-pipelines/release-please/workflow-integration.md
+  - id: pre-commit-hooks
+    collection: ci-cd-and-automation
+    pref: "Pre-commit Hooks"
+    tooltip: "Git hooks that run before commits to block bad code from history and check for secrets and violations"
+    definition: |-
+      Pre-commit hooks are Git hooks. They run before a commit is created. They provide fast feedback by blocking secrets and other violations. This prevents them from entering the codebase.
+    see:
+      - title: "Pre-commit Hooks"
+        page: enforce/pre-commit-hooks/pre-commit-hooks.md
+      - title: "Pre-commit Patterns"
+        page: enforce/pre-commit-hooks/pre-commit-hooks-patterns.md
+  - id: reusable-workflows
+    collection: ci-cd-and-automation
+    pref: "Reusable Workflows"
+    tooltip: "Parameterized GitHub Actions workflows that can be called from multiple repositories to centralize logic"
+    definition: |-
+      Reusable workflows are parameterized GitHub Actions workflows. Other workflows can call them. This centralizes logic and allows reuse across many repositories.
+    see:
+      - title: "GitHub Actions Integration"
+        page: patterns/github-actions/actions-integration/index.md
+      - title: "File Distribution"
+        page: patterns/github-actions/use-cases/file-distribution/index.md
+  - id: conventional-commits
+    collection: ci-cd-and-automation
+    pref: "Conventional Commits"
+    tooltip: "Structured commit message format (type(scope): description) enabling automated changelog and version bumps"
+    definition: |-
+      Conventional Commits use a structured message format (e.g., 'type(scope): description'). This format enables automation for changelog generation and version bumps.
+    see:
+      - title: "Release-Please Configuration"
+        page: build/release-pipelines/release-please/index.md
+      - title: "Versioned Docs"
+        page: build/versioned-docs/index.md
+  - id: workflowtemplate
+    collection: ci-cd-and-automation
+    pref: "WorkflowTemplate"
+    tooltip: "Reusable Argo Workflow definitions stored in Kubernetes that can be referenced and parameterized"
+    definition: |-
+      A WorkflowTemplate is a reusable Argo Workflow definition. It can be parameterized. Other workflows can reference it. This helps compose complex pipelines in Kubernetes.
+    see:
+      - title: "WorkflowTemplate Patterns"
+        page: patterns/argo-workflows/templates/index.md
+      - title: "Workflow Composition"
+        page: patterns/argo-workflows/composition/index.md
+
+  # Security & Hardening
+  - id: zero-trust
+    collection: security-and-hardening
+    pref: "Zero Trust"
+    tooltip: "Security model with no implicit trust where every request needs verification regardless of network location"
+    definition: |-
+      Zero Trust means no implicit trust.
+
+      Every request needs verification. Network location does not matter. Verification happens at every layer.
+    see:
+      - title: "Secure-by-Design"
+        page: patterns/security/secure-by-design/zero-trust.md
+  - id: defense-in-depth
+    collection: security-and-hardening
+    pref: "Defense in Depth"
+    tooltip: "Multiple independent security layers where one breach cannot destroy everything"
+    definition: |-
+      Defense in Depth uses multiple security layers.
+
+      Each layer adds protection. The layers work independently. A single breach cannot destroy everything.
+    see:
+      - title: "Defense in Depth"
+        page: patterns/security/secure-by-design/defense-in-depth.md
+  - id: least-privilege
+    collection: security-and-hardening
+    pref: "Least Privilege"
+    tooltip: "Minimum permissions principle giving only what is needed to limit damage from breaches"
+    definition: |-
+      Least Privilege means giving only the minimum permissions needed.
+
+      This limits damage from breaches. It is required for good security.
+    see:
+      - title: "Least Privilege"
+        page: patterns/security/secure-by-design/least-privilege.md
+  - id: fail-secure
+    collection: security-and-hardening
+    pref: "Fail Secure"
+    tooltip: "Failures default to safe states - when controls fail, deny access to prevent bypass"
+    definition: |-
+      Fail Secure means failures default to safe states.
+
+      When controls fail, access is denied. This prevents bypass. Kubernetes uses 'failurePolicy: Fail'.
+    see:
+      - title: "Fail Secure"
+        page: patterns/security/secure-by-design/fail-secure.md
+      - title: "Integration"
+        page: patterns/security/secure-by-design/integration.md
+  - id: branch-protection
+    collection: security-and-hardening
+    pref: "Branch Protection"
+    tooltip: "GitHub rules enforcing security on branches requiring code review, blocking force pushes, and requiring status checks"
+    definition: |-
+      Branch protection consists of GitHub rules. These rules enforce security on branches.
+
+      It requires code review and blocks force pushes. It also requires status checks. Drift is common, but automated enforcement fixes it.
+    see:
+      - title: "Branch Protection"
+        page: enforce/branch-protection/index.md
+      - title: "Security Tiers"
+        page: enforce/branch-protection/security-tiers.md
+      - title: "Drift Detection"
+        page: enforce/branch-protection/drift-detection.md
+  - id: commit-signing
+    collection: security-and-hardening
+    pref: "Commit Signing"
+    tooltip: "Cryptographic proof of authorship using GPG signatures to prove commits since Git author fields are trivial to forge"
+    definition: |-
+      Commit signing provides cryptographic proof of authorship.
+
+      Git author fields are easy to forge. GPG signatures prove who made a commit. This is required for audits.
+    see:
+      - title: "Commit Signing"
+        page: enforce/commit-signing/commit-signing.md
+      - title: "Implementation Roadmap"
+        page: enforce/implementation-roadmap/index.md
+  - id: workload-identity
+    collection: security-and-hardening
+    pref: "Workload Identity"
+    tooltip: "Cloud authentication without static keys where containers use auto-rotating JWT tokens instead of keys"
+    definition: |-
+      Workload Identity enables cloud authentication without static keys.
+
+      Containers use JWT tokens instead of static keys. These tokens rotate automatically. This removes a large attack surface.
+    see:
+      - title: "Workload Identity"
+        page: secure/cloud-native/workload-identity/index.md
+      - title: "Migration Guide"
+        page: secure/cloud-native/workload-identity/migration-guide.md
+  - id: gke-hardening
+    collection: security-and-hardening
+    pref: "GKE Hardening"
+    tooltip: "Defense in depth security for Google Kubernetes Engine using private clusters, Workload Identity, and Binary Authorization"
+    definition: |-
+      GKE Hardening improves security for Google Kubernetes Engine.
+
+      It includes private clusters, Workload Identity, Binary Authorization, and Infrastructure as Code.
+    see:
+      - title: "GKE Hardening"
+        page: secure/cloud-native/gke-hardening/index.md
+      - title: "Cluster Configuration"
+        page: secure/cloud-native/gke-hardening/cluster-configuration/index.md
+      - title: "Network Security"
+        page: secure/cloud-native/gke-hardening/network-security/index.md
+
+  # Abbreviations
+  - id: ci-cd
+    collection: abbreviations
+    pref: "CI/CD"
+    expansion: "Continuous Integration/Continuous Deployment"
+  - id: yaml
+    collection: abbreviations
+    pref: "YAML"
+    expansion: "YAML Ain't Markup Language"
+  - id: json
+    collection: abbreviations
+    pref: "JSON"
+    expansion: "JavaScript Object Notation"
+  - id: jwt
+    collection: abbreviations
+    pref: "JWT"
+    expansion: "JSON Web Token"
+  - id: oci
+    collection: abbreviations
+    pref: "OCI"
+    expansion: "Open Container Initiative"
+  - id: openssf
+    collection: abbreviations
+    pref: "OpenSSF"
+    expansion: "Open Source Security Foundation"
+  - id: gpg
+    collection: abbreviations
+    pref: "GPG"
+    expansion: "GNU Privacy Guard"
+  - id: gke
+    collection: abbreviations
+    pref: "GKE"
+    expansion: "Google Kubernetes Engine"
+  - id: iam
+    collection: abbreviations
+    pref: "IAM"
+    expansion: "Identity and Access Management"
+  - id: rbac
+    collection: abbreviations
+    pref: "RBAC"
+    expansion: "Role-Based Access Control"
+  - id: api
+    collection: abbreviations
+    pref: "API"
+    expansion: "Application Programming Interface"
+  - id: cve
+    collection: abbreviations
+    pref: "CVE"
+    expansion: "Common Vulnerabilities and Exposures"
+  - id: tls
+    collection: abbreviations
+    pref: "TLS"
+    expansion: "Transport Layer Security"
+  - id: vpc
+    collection: abbreviations
+    pref: "VPC"
+    expansion: "Virtual Private Cloud"
+  - id: dag
+    collection: abbreviations
+    pref: "DAG"
+    expansion: "Directed Acyclic Graph"
+
+  # Video terms: Your Agent Has Org Admin
+  - id: amplified-permissions
+    scheme: video
+    pref: "same permissions, amplified"
+    definition: |-
+      An agent that runs with its owner's permissions holds the same access, but it is faster and runs in a loop. A human runs a few commands an hour and reads each one first. An agent runs hundreds of operations a minute, and you read the output after it ran. One wrong loop does more damage than one wrong command.
+    source: {ref: org-admin-talk, at: 90, slides: "5-7"}
+    match:
+      related: [least-privilege]
+  - id: neighbours-factory
+    scheme: video
+    pref: "the neighbour's factory"
+    alt: ["factories burning down"]
+    definition: |-
+      A public incident at another organisation that creates the pressure to act on your own access before you have an incident. The talk credits the image to a DEF CON talk and pairs it with the saying "never let a good crisis go to waste".
+    source: {ref: org-admin-talk, at: 175, slides: "8-12"}
+  - id: funnel
+    scheme: video
+    pref: "the funnel"
+    definition: |-
+      The one path every access grant takes: user, group, role, permission, resource. People join groups, groups get roles, roles carry permissions and permissions reach resources. Granting a role or a permission straight to a user skips the funnel and adds layers of complexity.
+    source: {ref: org-admin-talk, at: 322, slides: "15-19"}
+    match:
+      broad: [rbac]
+      related: [least-privilege]
+  - id: funnel-user
+    scheme: video
+    pref: "user"
+    broader: [funnel]
+    definition: |-
+      Any identity that can act: a person, a service account, an agent. The first stage of the funnel.
+    source: {ref: org-admin-talk, at: 322, slides: "15"}
+  - id: funnel-group
+    scheme: video
+    pref: "group"
+    broader: [funnel]
+    definition: |-
+      A named set of users who need the same access, and the only thing access is granted to. No groups of one: a one-member group is a direct grant in disguise.
+    source: {ref: org-admin-talk, at: 322, slides: "15"}
+  - id: funnel-role
+    scheme: video
+    pref: "role"
+    broader: [funnel]
+    definition: |-
+      A named bundle of permissions for one job, for example "read production logs".
+    source: {ref: org-admin-talk, at: 322, slides: "16"}
+  - id: funnel-permission
+    scheme: video
+    pref: "permission"
+    broader: [funnel]
+    definition: |-
+      One allowed action on one kind of resource, for example "read objects in a bucket".
+    source: {ref: org-admin-talk, at: 322, slides: "17"}
+  - id: funnel-resource
+    scheme: video
+    pref: "resource"
+    broader: [funnel]
+    definition: |-
+      The thing being protected: a database, a bucket, a cluster, a secret.
+    source: {ref: org-admin-talk, at: 322, slides: "18"}
+  - id: direct-grant
+    scheme: video
+    pref: "direct grant"
+    alt: ["skipping the funnel"]
+    related: [funnel]
+    definition: |-
+      A role or a permission granted straight to a user instead of through a group. The talk counts these as grants that skip the funnel, and as complexity to clean up.
+    source: {ref: org-admin-talk, at: 322, slides: "15, 19, 34"}
+  - id: limbo
+    scheme: video
+    pref: "the limbo"
+    definition: |-
+      Lowering the bar on standing access, round by round, to the least standing access people can still do their job with. Named after the game: who still passes under the lowest bar wins. Everything above the bar becomes a reviewed, time-boxed privilege elevation.
+    source: {ref: org-admin-talk, at: 461, slides: "20-25"}
+    related: [standing-privilege, temporary-elevation]
+    match:
+      close: [least-privilege]
+  - id: standing-privilege
+    scheme: video
+    pref: "standing privilege"
+    alt: ["standing access"]
+    definition: |-
+      Privilege that is always on, whether you need it or not. After the limbo it is the least you need to do your job, and typically read only.
+    source: {ref: org-admin-talk, at: 545, slides: "26-27"}
+  - id: temporary-elevation
+    scheme: video
+    pref: "temporary elevation"
+    alt: ["elevated privilege", "time-boxed privilege elevation"]
+    definition: |-
+      Privilege you ask for when you need it. You say why, someone checks the request, often against a ticket, and you get it for a while, for example two hours. Then it expires, and nobody has to remember to take it back. The talk names privileged access management (PAM) as the way to run it.
+    source: {ref: org-admin-talk, at: 545, slides: "25-28"}
+    match:
+      related: [least-privilege]
+  - id: bouncer
+    scheme: video
+    pref: "the bouncer"
+    definition: |-
+      The enforcement layer. Like the bouncer at a club's door, it checks everyone against the policy, such as age or a dress code. And it is at the door every night, not once.
+    source: {ref: org-admin-talk, at: 607, slides: "29"}
+    match:
+      related: [policy-as-code, admission-controllers]
+  - id: access-reconciliation-loop
+    scheme: video
+    pref: "reconciliation loop"
+    alt: ["declare, report, alert, review"]
+    definition: |-
+      The talk's way to keep access at least privilege over time. Declare the access as code, reviewed in a pull request. A machine writes a regular report of what the cloud actually grants, measured against what was declared. A grant that violates policy raises an alert. A quarterly access review closes the loop. Not a project, a loop.
+    source: {ref: org-admin-talk, at: 636, slides: "30-33"}
+    match:
+      related: [reconciliation-loop, policy-as-code]
+  - id: quarterly-access-review
+    scheme: video
+    pref: "quarterly access review"
+    alt: ["access review"]
+    broader: [access-reconciliation-loop]
+    definition: |-
+      At least once a quarter, application owners and the security team check every standing permission and every elevation. Are the people still here? Do they still need the access? Is the system still in place? The talk compares it to brushing your teeth: hygiene, done regularly.
+    source: {ref: org-admin-talk, at: 730, slides: "33"}
