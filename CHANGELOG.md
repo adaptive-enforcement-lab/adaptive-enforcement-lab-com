@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.1](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.15.0...1.15.1) (2026-12-06)
+
+
+### Documentation Updates
+
+* **roadmap:** rewrite as now, next, later and recently shipped ([#438](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/438)) ([0e235c7](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/0e235c75e7084087553b14e6d77544e157d0327a))
+
 ## [1.15.0](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.14.1...1.15.0) (2026-12-06)
 
 
