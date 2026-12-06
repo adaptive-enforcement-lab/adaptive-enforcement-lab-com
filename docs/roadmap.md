@@ -63,7 +63,7 @@ The last three months, newest first.
 - **6 Dec**: [Glossary](glossary/index.md) built from one vocabulary for the site and the talks (release 1.15.0).
 - **5 Dec**: [Privacy policy](privacy.md) and [terms of use](terms.md), first published 1 December.
 - **3 Dec**: Talk video [Your Agent Has Org Admin](blog/posts/2026-12-03-your-agent-has-org-admin.md), with chapters and slides ([YouTube](https://youtu.be/B0sMZkrLlIk)).
-- **1 Dec**: [Lab introduction video](blog/posts/2026-12-01-adaptive-enforcement-lab-introduction.md), and its first Short, "Policies Without Controls Are Wishes".
+- **1 Dec**: [Lab introduction video](blog/posts/2026-12-01-adaptive-enforcement-lab-introduction.md), and its first Short, [Policies Without Controls Are Wishes](https://www.youtube.com/shorts/RKk3_SINrH0).
 - **1 Dec**: [New site design](index.md).
 - **30 Nov to 2 Dec**: Three posts:
   [The Label You Have to Earn](blog/posts/2026-11-30-the-label-you-have-to-earn.md),
@@ -101,3 +101,4 @@ Every site change, release by release: [CHANGELOG](https://github.com/adaptive-e
 
     Open an issue or a pull request on [GitHub](https://github.com/adaptive-enforcement-lab),
     or reach out on [LinkedIn](about/connect.md).
+    New videos land on the [YouTube channel](https://www.youtube.com/@AdaptiveEnforcementLab).
