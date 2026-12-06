@@ -332,6 +332,9 @@ plugins:
       draft_if_future_date: true
       authors_profiles: true
       post_excerpt_max_authors: 2
+# Glossary, tooltips, first-use links and vocabulary exports, all from vocabulary.yml
+hooks:
+  - hooks/vocabulary.py
 markdown_extensions:
   - admonition
   - attr_list
@@ -359,8 +362,6 @@ markdown_extensions:
   - pymdownx.mark
   - pymdownx.snippets:
       base_path: docs
-      auto_append:
-        - includes/abbreviations.md
   - abbr
   - pymdownx.superfences:
       custom_fences:
@@ -1150,4 +1151,5 @@ nav:
       - Authoritative Architectural Documentation and Data Contracts: patterns/authoritative-architectural-documentation-and-data-contracts/index.md
       - "Stage-Enum Runners": patterns/deduplicating-multi-stage-evaluation-pipelines-in-kubernetes/index.md
   - Roadmap: roadmap.md
+  - Glossary: glossary/index.md
   - Tags: tags.md

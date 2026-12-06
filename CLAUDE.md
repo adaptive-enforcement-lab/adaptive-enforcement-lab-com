@@ -191,6 +191,11 @@ The operator manual covers GitHub Actions automation patterns:
 - Code examples use YAML for workflows, bash for scripts
 - Tables document permissions, configuration options, and troubleshooting
 
+## Vocabulary
+
+`vocabulary.yml` is the single source for the glossary, the tooltips, first-use links and the video term list (see [CONTRIBUTING.md](CONTRIBUTING.md#glossary-and-vocabulary)). Check it before introducing a term; add new terms there, never in a page.
+`docs/glossary/` and `docs/includes/abbreviations.md` no longer exist: `hooks/vocabulary.py` generates the glossary at build time.
+
 ## Blog Post Standards
 
 See [CONTRIBUTING.md](CONTRIBUTING.md#blog-posts) for full details.

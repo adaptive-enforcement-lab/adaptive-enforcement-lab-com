@@ -114,6 +114,21 @@ Machine drafts arrive as `machine`. The reviewer keeps that label or changes it 
 `scripts/check-provenance.sh` runs as a pre-commit hook and in CI. It fails a page with no or an unknown `provenance` value, a page that lists `content-machine` as an author,
 a blog post whose authors are not exactly `[mark]`, and a file that claims `human` although its first commit (renames followed) is by `ael-content-machine[bot]`.
 
+## Glossary and Vocabulary
+
+Every glossary term lives in one file, `vocabulary.yml` at the repository root, in SKOS shape. Nothing in `docs/` holds a definition: `hooks/vocabulary.py` builds the rest at build time.
+
+- The glossary page (`/glossary/`), with an anchor per term (`#id`).
+- A tooltip on every exact, case-sensitive use of a website term's labels.
+- A link from the first use of each website term on a page to its glossary entry.
+- A schema.org `DefinedTermSet` on the glossary page.
+- `glossary/vocabulary.ttl` (SKOS) and `glossary/video-terms.txt` / `.json`, the spellings for transcription prompts and caption checks.
+
+The file holds two schemes. **Website** terms are the site's written words. **Video** terms are the words a talk uses, each with a definition taken from the talk and a `source` (talk, time, slides).
+Where a talk uses different words for a site concept, link the two with `match` (`exact`, `close`, `broad`, `narrow` or `related`) instead of copying the definition.
+
+To link a term by hand, use its anchor: `[OPA](../glossary/index.md#opa)`. `mkdocs build --strict` fails on an invalid `vocabulary.yml` and on a link to a glossary anchor that has no entry. Hook tests: `python3 -m unittest scripts/tests/test_vocabulary.py`.
+
 ## Pre-commit Hooks
 
 The repository uses markdownlint. Run `pre-commit install` to set up hooks locally.
