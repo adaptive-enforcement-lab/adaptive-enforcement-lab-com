@@ -87,11 +87,11 @@ docker run --rm -v $(pwd):/workspace policy-toolkit:latest bash -c '\
 
 ```dockerfile
 # Build tools in separate stages
-FROM alpine:3.24.4 AS builder
+FROM alpine:3.25.0 AS builder
 RUN apk add build-base
 
 # Final image only has binaries
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 COPY --from=builder /usr/local/bin/kyverno /usr/local/bin/
 ```
 
