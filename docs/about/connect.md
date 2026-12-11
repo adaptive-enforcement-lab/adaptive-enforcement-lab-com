@@ -12,10 +12,15 @@ provenance: human
 
     - [GitHub](https://github.com/adaptive-enforcement-lab)
     - [LinkedIn](https://www.linkedin.com/in/markcheret/)
+    - [YouTube](https://www.youtube.com/@AdaptiveEnforcementLab)
 
 ## GitHub
 
 Our repositories contain the implementations, workflows, and configurations we discuss. Fork, contribute, or use them as starting points for your own enforcement patterns.
+
+## YouTube
+
+Talks, introductions and Shorts go to the [YouTube channel](https://www.youtube.com/@AdaptiveEnforcementLab). Subscribe to catch new videos.
 
 ## Contributions
 
