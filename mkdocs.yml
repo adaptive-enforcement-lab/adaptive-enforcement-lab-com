@@ -18,6 +18,8 @@ extra:
       link: https://github.com/adaptive-enforcement-lab
     - icon: fontawesome/brands/linkedin
       link: https://www.linkedin.com/in/markcheret/
+    - icon: fontawesome/brands/youtube
+      link: https://www.youtube.com/@AdaptiveEnforcementLab
     - icon: material/rss
       link: /feed_rss_created.xml
   # Video on the home page and in its post; nothing loads from YouTube before the click
