@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.0](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.15.1...1.16.0) (2026-12-11)
+
+
+### New Content
+
+* **social:** link the YouTube channel ([#443](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/443)) ([a2ea20c](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/a2ea20c5adcdd4661f02757143f865104b60cc7b))
+
 ## [1.15.1](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.15.0...1.15.1) (2026-12-06)
 
 
