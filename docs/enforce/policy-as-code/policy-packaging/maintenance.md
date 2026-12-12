@@ -65,7 +65,7 @@ tests/
 **Tools**:
 
 ```dockerfile
-FROM alpine:3.24.4  # Not :latest
+FROM alpine:3.25.0  # Not :latest
 RUN curl ...v1.13.2/kyverno...  # Not /latest/
 ```
 
