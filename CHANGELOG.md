@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.16.0](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.15.1...1.16.0) (2026-12-16)
+
+
+### New Content
+
+* **social:** link the YouTube channel ([#443](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/443)) ([a2ea20c](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/a2ea20c5adcdd4661f02757143f865104b60cc7b))
+
+
+### Maintenance
+
+* consolidate renovate dependency updates ([#446](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/446)) ([b5ebde5](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/b5ebde54391c252a01d2986c8b28988008d98494))
+* **pki:** publish the estate trust bundle ([#445](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/445)) ([6c651c6](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/6c651c6ba59cf59c7b9fb5e6ba83650add54ddce))
+
 ## [1.15.1](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.15.0...1.15.1) (2026-12-06)
 
 
