@@ -91,7 +91,7 @@ The policy-toolkit container aggregates policies from multiple sources:
 FROM security-rules-repo:main AS security_rules_repo
 FROM ops-rules-repo:main AS ops_rules_repo
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add helm kyverno pluto spectral
 
 COPY --from=security_rules_repo /repos/security-rules/ /repos/security-rules/

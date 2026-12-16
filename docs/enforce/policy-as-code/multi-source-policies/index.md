@@ -78,7 +78,7 @@ FROM europe-west6-docker.pkg.dev/ops/charts/security-rules-repo:main AS security
 FROM europe-west6-docker.pkg.dev/ops/charts/service-charts-repo:main AS service_charts_repo
 
 # Final stage: Combine everything
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 # Install policy tools
 RUN apk add --no-cache \

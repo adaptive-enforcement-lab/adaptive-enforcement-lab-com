@@ -35,7 +35,7 @@ FROM security-rules-repo:main AS security_rules_repo
 FROM ops-rules-repo:main AS ops_rules_repo
 
 # Alpine base with all tools
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add curl bash ca-certificates git helm yq
 
 # Install Kyverno CLI
