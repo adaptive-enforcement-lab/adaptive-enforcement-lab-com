@@ -60,7 +60,7 @@ overrides:
       min_ease: 0
       min_admonitions: -1
   # The three pillars music credit contains one dash.
-  - path: docs/blog/posts/2026-12-23-three-pillars-of-adaptive-enforcement.md
+  - path: docs/blog/posts/2026-12-21-three-pillars-of-adaptive-enforcement.md
     thresholds:
       max_grade: 12
       max_ari: 12

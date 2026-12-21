@@ -1,6 +1,6 @@
 ---
 title: "Three Pillars of Adaptive Enforcement: People, Process, Technology"
-date: 2026-12-23
+date: 2026-12-21
 authors:
   - mark
 categories:
@@ -13,7 +13,7 @@ video:
   id: OikaUqC-h1s
   title: "Three Pillars of Adaptive Enforcement: People, Process, Technology"
   duration: PT13M14S
-  published: "2026-12-23T16:00:00+00:00"
+  published: "2026-12-21T16:00:00+00:00"
   poster: assets/ael-three-pillars-poster.webp
   alt: People, process, technology. With a photo of Mark Cheret.
 ---

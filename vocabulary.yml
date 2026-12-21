@@ -63,7 +63,7 @@ sources:
   - id: foundations-talk
     title: Three Pillars of Adaptive Enforcement
     video: https://youtu.be/OikaUqC-h1s
-    post: blog/posts/2026-12-23-three-pillars-of-adaptive-enforcement.md
+    post: blog/posts/2026-12-21-three-pillars-of-adaptive-enforcement.md
     slides: assets/three-pillars-of-adaptive-enforcement-slides.pdf
   - id: leavitt-1964
     title: >-
