@@ -779,21 +779,21 @@ concepts:
     alt: ["the people pillar"]
     broader: [three-pillars]
     definition: |-
-      The first pillar: a person who knows the rule, and who learns when it breaks. Awareness and training is a people job, and respond and recover run on people: staff them, train them, give them a path. The pillar's practices are counting who reports, not who clicks, and reviews without blame. In one line: people who report.
+      The first pillar: a person who knows the rule, and who learns when it breaks. Awareness and Training is a people job, and respond and recover run on people: staff them, train them, give them a path. The pillar's practices are counting who reports, not who clicks, and reviews without blame. In one line: people who report.
     source: {ref: foundations-talk, slides: ["Three pillars", "Count who reports, not who clicks.", "Building resilience"]}
   - id: process-pillar
     scheme: video
     pref: "process"
     broader: [three-pillars]
     definition: |-
-      The second pillar: a path that every change takes, with a gate on it. Policy and oversight are process, governance is mostly process, and process runs under everything. The pillar's practice is giving every exception an owner and an end date. In one line: process that moves the gate on evidence.
+      The second pillar: a path that every change takes, with a gate on it. Policy and Oversight are process, governance is mostly process, and process runs under everything. The pillar's practice is giving every exception an owner and an end date. In one line: process that moves the gate on evidence.
     source: {ref: foundations-talk, slides: ["Three pillars", "Every exception runs out.", "Building resilience"]}
   - id: technology-pillar
     scheme: video
     pref: "technology"
     broader: [three-pillars]
     definition: |-
-      The third pillar: a check that runs every time, without anybody having to ask. Continuous monitoring and platform security are mostly checks that run by themselves, and technology carries identify and protect. The pillar's practices are warning before you block and crashing the rule before it's live. In one line: technology that warns before it blocks.
+      The third pillar: a check that runs every time, without anybody having to ask. Continuous Monitoring and Platform Security are mostly checks that run by themselves, and technology carries identify and protect. The pillar's practices are warning before you block and crashing the rule before it's live. In one line: technology that warns before it blocks.
     source: {ref: foundations-talk, slides: ["Three pillars", "Warn before you block.", "Building resilience"]}
   - id: count-who-reports
     scheme: video
