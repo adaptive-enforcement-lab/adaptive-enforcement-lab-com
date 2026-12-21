@@ -42,6 +42,8 @@ jobs:
               - requirements.txt
               - overrides/**
               - layouts/**
+              - hooks/**
+              - vocabulary.yml
             workflows:
               - .github/workflows/**
 

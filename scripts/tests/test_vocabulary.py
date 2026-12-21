@@ -22,6 +22,8 @@ collections:
   - {id: col, title: Col}
 sources:
   - {id: talk, title: T, video: https://youtu.be/x, post: p.md, slides: s.pdf}
+  - {id: deck, title: D}
+  - {id: paper, title: P, url: https://doi.org/10.1/x}
 concepts:
 """
 
@@ -72,6 +74,28 @@ class Validation(unittest.TestCase):
             - {id: b, scheme: video, pref: b, definition: y.}
         """, "need source.ref")
 
+    def test_published_video_needs_time(self):
+        self.assertInvalid("""
+            - {id: b, scheme: video, pref: b, definition: y., source: {ref: talk, slides: "3"}}
+        """, "source.at (seconds) is required")
+
+    def test_unpublished_talk_and_citation_need_no_time(self):
+        vocab = load_text("""
+            - {id: b, scheme: video, pref: b, definition: y., source: {ref: deck, slides: [Intro]}}
+            - {id: c, scheme: video, pref: c, definition: z., source: {ref: paper}}
+        """)
+        self.assertEqual(len(vocab.in_scheme(v.VIDEO)), 2)
+
+    def test_unknown_source_key(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".yml", delete=False) as fh:
+            fh.write(HEAD.replace("{id: deck, title: D}", "{id: deck, title: D, vidoe: x}"))
+        try:
+            with self.assertRaises(ValueError) as ctx:
+                v.load(fh.name)
+        finally:
+            os.unlink(fh.name)
+        self.assertIn("source deck: unknown keys", str(ctx.exception))
+
     def test_definition_required(self):
         self.assertInvalid("""
             - {id: a, collection: col, pref: A}
@@ -96,6 +120,22 @@ class Rendering(unittest.TestCase):
         out = v.link_first_use(html, {"OPA": "opa"}, "../glossary/")
         self.assertEqual(out.count('class="glossary-term"'), 1)
         self.assertIn('<a class="glossary-term" href="../glossary/#opa"><abbr title="t">OPA</abbr></a> and', out)
+
+    def test_source_lines(self):
+        vocab = load_text("""
+            - {id: a, scheme: video, pref: a, definition: x., source: {ref: talk, at: 75, slides: "3-4"}}
+            - {id: b, scheme: video, pref: b, definition: y., source: {ref: deck, slides: [Intro, End]}}
+            - {id: c, scheme: video, pref: c, definition: z., source: {ref: paper}}
+        """)
+        page = v.render_glossary(vocab, "https://example.org/repo")
+        self.assertIn("**Source**: [T, 1:15](https://youtu.be/x?t=75), [slides 3-4](../s.pdf#page=3) | [post](../p.md)",
+                      page)
+        self.assertIn("**Source**: D, slides \u201cIntro\u201d, \u201cEnd\u201d\n", page)
+        self.assertIn("**Source**: [P](https://doi.org/10.1/x)\n", page)
+        ttl = v.render_turtle(vocab, "https://example.org/glossary/", lambda p: p)
+        self.assertIn('dct:source "D, slides \u201cIntro\u201d, \u201cEnd\u201d"@en', ttl)
+        self.assertIn("dct:source <https://doi.org/10.1/x>", ttl)
+        self.assertIn("dct:source <https://youtu.be/x?t=75>", ttl)
 
     def test_glossary_link_pattern(self):
         md = "[a](../glossary/#opa) [b](../../glossary/index.md#nope) [c](https://csrc.nist.gov/glossary/#x)"
