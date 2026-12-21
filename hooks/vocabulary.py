@@ -51,6 +51,7 @@ MATCH_WORDS = {"exact": "same concept", "close": "close match", "broad": "broade
                "related": "related"}
 CONCEPT_KEYS = {"id", "scheme", "collection", "pref", "expansion", "alt", "hidden", "definition", "tooltip",
                 "see", "broader", "related", "match", "source"}
+SOURCE_KEYS = {"id", "title", "video", "post", "slides", "url"}
 ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
@@ -131,12 +132,19 @@ def load(path: str, docs_dir: str | None = None) -> Vocabulary:
     with open(path, encoding="utf-8") as fh:
         raw = yaml.safe_load(fh) or {}
     errors: list[str] = []
-    schemes = {s["id"]: s for s in raw.get("schemes", [])}
-    collections = {c["id"]: c for c in raw.get("collections", [])}
-    sources = {s["id"]: s for s in raw.get("sources", [])}
+    schemes = {s["id"]: s for s in (raw.get("schemes") or [])}
+    collections = {c["id"]: c for c in (raw.get("collections") or [])}
+    sources = {s["id"]: s for s in (raw.get("sources") or [])}
     concepts: dict[str, Concept] = {}
 
-    for entry in raw.get("concepts", []):
+    for sid, src in sources.items():
+        unknown = set(src) - SOURCE_KEYS
+        if unknown:
+            errors.append(f"source {sid}: unknown keys {sorted(unknown)}")
+        if not src.get("title"):
+            errors.append(f"source {sid}: title is required")
+
+    for entry in (raw.get("concepts") or []):
         cid = entry.get("id", "?")
         unknown = set(entry) - CONCEPT_KEYS
         if unknown:
@@ -181,8 +189,13 @@ def load(path: str, docs_dir: str | None = None) -> Vocabulary:
             if c.collection:
                 errors.append(f"{c.id}: video terms take no collection")
             src = c.source or {}
-            if src.get("ref") not in sources or not isinstance(src.get("at"), int):
-                errors.append(f"{c.id}: video terms need source.ref (a known source) and source.at (seconds)")
+            ref = sources.get(src.get("ref"))
+            if ref is None:
+                errors.append(f"{c.id}: video terms need source.ref (a known source)")
+            elif ref.get("video") and not isinstance(src.get("at"), int):
+                errors.append(f"{c.id}: source {src['ref']} has a video, so source.at (seconds) is required")
+            elif "at" in src and not isinstance(src["at"], int):
+                errors.append(f"{c.id}: source.at must be whole seconds")
         elif c.source:
             errors.append(f"{c.id}: only video terms take a source")
         labels = [c.pref, *c.alt, *c.hidden] + ([c.expansion] if c.expansion else [])
@@ -234,9 +247,32 @@ def load(path: str, docs_dir: str | None = None) -> Vocabulary:
 # Renderers
 
 
-def _video_url(vocab: Vocabulary, c: Concept) -> str:
+def _video_url(vocab: Vocabulary, c: Concept) -> str | None:
     src = vocab.sources[c.source["ref"]]
-    return f"{src['video']}?t={c.source['at']}"
+    if src.get("video") and isinstance(c.source.get("at"), int):
+        return f"{src['video']}?t={c.source['at']}"
+    return None
+
+
+def _source_url(vocab: Vocabulary, c: Concept) -> str | None:
+    """The source as a link: the video at the term's time, or the cited work."""
+    return _video_url(vocab, c) or vocab.sources[c.source["ref"]].get("url")
+
+
+def _slide_text(slides) -> str:
+    """Slide numbers ("15-19") as given; slide titles, for a deck that is not published, in quotes."""
+    if isinstance(slides, list):
+        word = "slide" if len(slides) == 1 else "slides"
+        return f"{word} " + ", ".join(f"\u201c{s}\u201d" for s in slides)
+    word = "slide" if str(slides).isdigit() else "slides"
+    return f"{word} {slides}"
+
+
+def _source_text(vocab: Vocabulary, c: Concept) -> str:
+    """Plain-text form of the source, for the SKOS export when there is no URL."""
+    src = vocab.sources[c.source["ref"]]
+    slides = c.source.get("slides")
+    return src["title"] + (f", {_slide_text(slides)}" if slides else "")
 
 
 def _timestamp(seconds: int) -> str:
@@ -315,12 +351,20 @@ def render_glossary(vocab: Vocabulary, repo_url: str) -> str:
     for c in vocab.in_scheme(VIDEO):
         src = vocab.sources[c.source["ref"]]
         slides = c.source.get("slides")
-        first_slide = re.match(r"\d+", str(slides or ""))
-        source = f"**Source**: [{src['title']}, {_timestamp(c.source['at'])}]({_video_url(vocab, c)})"
-        if slides and first_slide:
-            word = "slide" if str(slides).isdigit() else "slides"
-            source += f", [{word} {slides}](../{src['slides']}#page={first_slide.group(0)})"
-        source += f" | [post](../{src['post']})"
+        first_slide = re.match(r"\d+", str(slides or "")) if not isinstance(slides, list) else None
+        video = _video_url(vocab, c)
+        if video:
+            source = f"**Source**: [{src['title']}, {_timestamp(c.source['at'])}]({video})"
+        elif src.get("url"):
+            source = f"**Source**: [{src['title']}]({src['url']})"
+        else:
+            source = f"**Source**: {src['title']}"
+        if slides and first_slide and src.get("slides"):
+            source += f", [{_slide_text(slides)}](../{src['slides']}#page={first_slide.group(0)})"
+        elif slides:
+            source += f", {_slide_text(slides)}"
+        if src.get("post"):
+            source += f" | [post](../{src['post']})"
         out += [f"### {c.heading} {{#{c.id}}}", "", c.definition, ""]
         out += [line + "\n" for line in _relations(vocab, c)]
         out += [source, ""]
@@ -424,7 +468,8 @@ def render_turtle(vocab: Vocabulary, base: str, page_url) -> str:
         if c.see:
             props.append(("rdfs:seeAlso", [f"<{page_url(s['page'])}>" for s in c.see]))
         if c.source:
-            props.append(("dct:source", [f"<{_video_url(vocab, c)}>"]))
+            url = _source_url(vocab, c)
+            props.append(("dct:source", [f"<{url}>" if url else _lit(_source_text(vocab, c))]))
         body = " ;\n".join(f"    {p} " + ", ".join(v) for p, v in props)
         out += [f"ael:{c.id} a skos:Concept ;", body + " .", ""]
     return "\n".join(out)

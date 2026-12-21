@@ -127,6 +127,11 @@ Every glossary term lives in one file, `vocabulary.yml` at the repository root, 
 The file holds two schemes. **Website** terms are the site's written words. **Video** terms are the words a talk uses, each with a definition taken from the talk and a `source` (talk, time, slides).
 Where a talk uses different words for a site concept, link the two with `match` (`exact`, `close`, `broad`, `narrow` or `related`) instead of copying the definition.
 
+A source is a talk or a cited work. A talk that is recorded but not yet published has no `video`,
+so its terms take no time and cite slides by title (`slides: ["Warn before you block."]`).
+When the talk is published, add `video` and `post` to the source: the build then fails until every term from it has a time.
+A cited work, such as the primary source of a model the talk credits, takes a `url`.
+
 To link a term by hand, use its anchor: `[OPA](../glossary/index.md#opa)`. `mkdocs build --strict` fails on an invalid `vocabulary.yml` and on a link to a glossary anchor that has no entry. Hook tests: `python3 -m unittest scripts/tests/test_vocabulary.py`.
 
 ## Pre-commit Hooks
