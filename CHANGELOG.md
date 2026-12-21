@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.0](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.16.0...1.17.0) (2026-12-21)
+
+
+### New Content
+
+* **glossary:** add the three pillars and the foundations practices ([#450](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/450)) ([8c7a1b2](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/8c7a1b2e0e4377918ba76d4ccace2eb61b9e6c55))
+
 ## [1.16.0](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.15.1...1.16.0) (2026-12-16)
 
 
