@@ -10,7 +10,7 @@ description: >-
 slug: three-pillars-of-adaptive-enforcement
 provenance: human
 video:
-  id: VIDEO_ID_PENDING
+  id: OikaUqC-h1s
   title: "Three Pillars of Adaptive Enforcement: People, Process, Technology"
   duration: PT13M14S
   published: "2026-12-23T16:00:00+00:00"
@@ -28,22 +28,22 @@ Slides: [Three Pillars of Adaptive Enforcement (PDF, 1.2 MB)](../../assets/three
 
 ## Chapters
 
-- [0:00](https://youtu.be/VIDEO_ID_PENDING?t=0) Welcome
-- [0:11](https://youtu.be/VIDEO_ID_PENDING?t=11) Three pillars: people, process, technology
-- [0:24](https://youtu.be/VIDEO_ID_PENDING?t=24) The pillars across the NIST Cybersecurity Framework 2.0
-- [1:28](https://youtu.be/VIDEO_ID_PENDING?t=88) Who carries each function
-- [2:14](https://youtu.be/VIDEO_ID_PENDING?t=134) People: count who reports, not who clicks
-- [2:58](https://youtu.be/VIDEO_ID_PENDING?t=178) People: reviews without blame
-- [3:44](https://youtu.be/VIDEO_ID_PENDING?t=224) Process: every exception runs out
-- [5:58](https://youtu.be/VIDEO_ID_PENDING?t=358) Technology: warn before you block
-- [6:56](https://youtu.be/VIDEO_ID_PENDING?t=416) Crash it before it's live
-- [7:47](https://youtu.be/VIDEO_ID_PENDING?t=467) The rule everybody walks around
-- [8:31](https://youtu.be/VIDEO_ID_PENDING?t=511) Every layer has holes
-- [9:30](https://youtu.be/VIDEO_ID_PENDING?t=570) The holes move
-- [10:23](https://youtu.be/VIDEO_ID_PENDING?t=623) Building resilience
-- [11:19](https://youtu.be/VIDEO_ID_PENDING?t=679) Your homework for Monday
-- [12:22](https://youtu.be/VIDEO_ID_PENDING?t=742) Next: the retrospectives series
-- [12:38](https://youtu.be/VIDEO_ID_PENDING?t=758) Questions
+- [0:00](https://youtu.be/OikaUqC-h1s?t=0) Welcome
+- [0:11](https://youtu.be/OikaUqC-h1s?t=11) Three pillars: people, process, technology
+- [0:24](https://youtu.be/OikaUqC-h1s?t=24) The pillars across the NIST Cybersecurity Framework 2.0
+- [1:28](https://youtu.be/OikaUqC-h1s?t=88) Who carries each function
+- [2:14](https://youtu.be/OikaUqC-h1s?t=134) People: count who reports, not who clicks
+- [2:58](https://youtu.be/OikaUqC-h1s?t=178) People: reviews without blame
+- [3:44](https://youtu.be/OikaUqC-h1s?t=224) Process: every exception runs out
+- [5:58](https://youtu.be/OikaUqC-h1s?t=358) Technology: warn before you block
+- [6:56](https://youtu.be/OikaUqC-h1s?t=416) Crash it before it's live
+- [7:47](https://youtu.be/OikaUqC-h1s?t=467) The rule everybody walks around
+- [8:31](https://youtu.be/OikaUqC-h1s?t=511) Every layer has holes
+- [9:30](https://youtu.be/OikaUqC-h1s?t=570) The holes move
+- [10:23](https://youtu.be/OikaUqC-h1s?t=623) Building resilience
+- [11:19](https://youtu.be/OikaUqC-h1s?t=679) Your homework for Monday
+- [12:22](https://youtu.be/OikaUqC-h1s?t=742) Next: the retrospectives series
+- [12:38](https://youtu.be/OikaUqC-h1s?t=758) Questions
 
 ## Sources
 
