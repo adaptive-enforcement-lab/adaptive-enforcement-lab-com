@@ -60,9 +60,11 @@ sources:
     video: https://youtu.be/B0sMZkrLlIk
     post: blog/posts/2026-12-03-your-agent-has-org-admin.md
     slides: assets/your-agent-has-org-admin-slides.pdf
-  # Recorded, not yet published: add video, post and every term's source.at on release.
   - id: foundations-talk
     title: Three Pillars of Adaptive Enforcement
+    video: https://youtu.be/OikaUqC-h1s
+    post: blog/posts/2026-12-21-three-pillars-of-adaptive-enforcement.md
+    slides: assets/three-pillars-of-adaptive-enforcement-slides.pdf
   - id: leavitt-1964
     title: >-
       Leavitt, H. J. (1964), Applied organization change in industry: structural,
@@ -780,28 +782,28 @@ concepts:
     broader: [three-pillars]
     definition: |-
       The first pillar: a person who knows the rule, and who learns when it breaks. Awareness and Training is a people job, and respond and recover run on people: staff them, train them, give them a path. The pillar's practices are counting who reports, not who clicks, and reviews without blame. In one line: people who report.
-    source: {ref: foundations-talk, slides: ["Three pillars", "Count who reports, not who clicks.", "Building resilience"]}
+    source: {ref: foundations-talk, at: 11, slides: "5, 9, 17"}
   - id: process-pillar
     scheme: video
     pref: "process"
     broader: [three-pillars]
     definition: |-
       The second pillar: a path that every change takes, with a gate on it. Policy and Oversight are process, governance is mostly process, and process runs under everything. The pillar's practice is giving every exception an owner and an end date. In one line: process that moves the gate on evidence.
-    source: {ref: foundations-talk, slides: ["Three pillars", "Every exception runs out.", "Building resilience"]}
+    source: {ref: foundations-talk, at: 11, slides: "5, 11, 17"}
   - id: technology-pillar
     scheme: video
     pref: "technology"
     broader: [three-pillars]
     definition: |-
       The third pillar: a check that runs every time, without anybody having to ask. Continuous Monitoring and Platform Security are mostly checks that run by themselves, and technology carries identify and protect. The pillar's practices are warning before you block and crashing the rule before it's live. In one line: technology that warns before it blocks.
-    source: {ref: foundations-talk, slides: ["Three pillars", "Warn before you block.", "Building resilience"]}
+    source: {ref: foundations-talk, at: 11, slides: "5, 12, 17"}
   - id: count-who-reports
     scheme: video
     pref: "count who reports, not who clicks"
     broader: [people-pillar]
     definition: |-
       Judge security awareness by who reports a test phishing mail, not by who clicks one. Put one report button in every mail client, track reports per week instead of click rates, and drop the click-shaming training. The talk cites a 15-month study with more than 14,000 employees: embedded training did not make them more resilient to phishing, and reporting worked. Your people are the fire alarm.
-    source: {ref: foundations-talk, slides: ["Count who reports, not who clicks."]}
+    source: {ref: foundations-talk, at: 134, slides: "9"}
   - id: blameless-review
     scheme: video
     pref: "reviews without blame"
@@ -809,14 +811,14 @@ concepts:
     broader: [people-pillar]
     definition: |-
       Reviews that ask what happened, not who did it. Open every review with the Prime Directive, and agree the review triggers before the incident. The aim, after John Allspaw at Etsy: engineers give a detailed account without fear of punishment or retribution. Blame stops the reports. Safety brings the details.
-    source: {ref: foundations-talk, slides: ["No blame. All the details.", "Monday."]}
+    source: {ref: foundations-talk, at: 178, slides: "10, 18"}
   - id: prime-directive
     scheme: video
     pref: "the Prime Directive"
     broader: [blameless-review]
     definition: |-
       Norm Kerth's opening for every review: "Regardless of what we discover, we understand and truly believe that everyone did the best job they could, given what they knew at the time, their skills and abilities, the resources available, and the situation at hand."
-    source: {ref: foundations-talk, slides: ["No blame. All the details."]}
+    source: {ref: foundations-talk, at: 178, slides: "10"}
   - id: postmortem-triggers
     scheme: video
     pref: "postmortem triggers"
@@ -824,7 +826,7 @@ concepts:
     broader: [blameless-review]
     definition: |-
       What forces a review, decided before the incident and agreed with the team. The talk quotes Google's triggers: user-visible downtime or degradation beyond a threshold, data loss of any kind, on-call engineer intervention, a resolution time above a threshold, and a monitoring failure. The homework: write down three, and agree them with your team.
-    source: {ref: foundations-talk, slides: ["No blame. All the details.", "Monday."]}
+    source: {ref: foundations-talk, at: 178, slides: "10, 18"}
   - id: exception-end-date
     scheme: video
     pref: "exception with an end date"
@@ -832,7 +834,7 @@ concepts:
     broader: [process-pillar]
     definition: |-
       Every exception gets an owner and an end date. An exception with an end date is a decision; without one, it is the new rule. In Kubernetes, a Kyverno PolicyException carrying a cleanup TTL label is deleted when the time is up. The homework: list your open exceptions, and give every one an owner and an end date.
-    source: {ref: foundations-talk, slides: ["Every exception runs out.", "Monday."]}
+    source: {ref: foundations-talk, at: 224, slides: "11, 18"}
     match:
       related: [kyverno]
   - id: warn-before-block
@@ -842,7 +844,7 @@ concepts:
     broader: [technology-pillar]
     definition: |-
       Don't switch a new rule straight to blocking. Put it into warn mode, read the warnings for a week, and enforce when the report is empty. Kubernetes Pod Security Admission has warn, audit and enforce modes per namespace, and Kyverno has the same switch per rule. Amber first. Red when nothing shows up in amber any more.
-    source: {ref: foundations-talk, slides: ["Warn before you block.", "Monday."]}
+    source: {ref: foundations-talk, at: 358, slides: "12, 18"}
     match:
       related: [admission-controllers, kyverno]
   - id: crash-before-live
@@ -852,14 +854,14 @@ concepts:
     broader: [technology-pillar]
     definition: |-
       Test the rule against everything that runs today, before it's live: dry-run it against live workloads, and fix every warning before you enforce. Carmakers crash the car in the lab so nobody crashes it on the road. Every warning you see now is an outage you don't have later.
-    source: {ref: foundations-talk, slides: ["Crash it before it's live."]}
+    source: {ref: foundations-talk, at: 416, slides: "13"}
     related: [warn-before-block]
   - id: rule-everybody-walks-around
     scheme: video
     pref: "the rule everybody walks around"
     definition: |-
       The rule that's still on the books while everybody walks around it: the paved path goes one way, the worn path in the grass shows where people actually go. Too tight, and people route around it. Too loose, and it stops nothing. A rule that never moves ends up as one of the two.
-    source: {ref: foundations-talk, slides: ["The rule everybody walks around."]}
+    source: {ref: foundations-talk, at: 467, slides: "14"}
     related: [adaptive-enforcement]
   - id: swiss-cheese-model
     scheme: video
@@ -867,7 +869,7 @@ concepts:
     alt: ["slices of Swiss cheese"]
     definition: |-
       James Reason's picture of defences: each defensive layer is like a slice of Swiss cheese, with many holes, and the holes keep opening, shutting and shifting. A bad outcome usually needs the holes in many layers to line up. His layers are the three pillars: engineered defences, people, and procedures and administrative controls.
-    source: {ref: foundations-talk, slides: ["Every layer has holes.", "The holes move."]}
+    source: {ref: foundations-talk, at: 511, slides: "15-16"}
     related: [three-pillars]
     match:
       related: [defense-in-depth]
@@ -876,14 +878,14 @@ concepts:
     pref: "adaptive enforcement"
     definition: |-
       How each layer keeps adjusting, on evidence, so the holes stop lining up: people who report, process that moves the gate on evidence, technology that warns before it blocks. You can't set the layers once and walk away.
-    source: {ref: foundations-talk, slides: ["The holes move.", "Building resilience"]}
+    source: {ref: foundations-talk, at: 570, slides: "16-17"}
     related: [swiss-cheese-model]
   - id: cyber-defense-matrix
     scheme: video
     pref: "Cyber Defense Matrix"
     definition: |-
       Sounil Yu's matrix: the NIST functions across, the things you protect down, and a bar underneath for what you depend on. Technology carries identify and protect, the dependency on people grows through detect, respond and recover, and the dependency on process stays the same throughout.
-    source: {ref: foundations-talk, slides: ["Technology, people, process across the CSF"]}
+    source: {ref: foundations-talk, at: 24, slides: "6"}
     related: [three-pillars, nist-csf]
   - id: nist-csf
     scheme: video
@@ -891,4 +893,4 @@ concepts:
     alt: ["CSF"]
     definition: |-
       Six functions, govern, identify, protect, detect, respond and recover, with 22 categories under them. The framework tells you what to achieve. It doesn't tell you who carries it. So for every category, ask: is this a person, a path, or a check? And who owns it?
-    source: {ref: foundations-talk, slides: ["Ask who carries each function"]}
+    source: {ref: foundations-talk, at: 88, slides: "7"}

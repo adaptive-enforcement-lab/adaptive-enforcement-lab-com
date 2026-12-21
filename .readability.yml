@@ -59,6 +59,14 @@ overrides:
       max_ari: 12
       min_ease: 0
       min_admonitions: -1
+  # The three pillars music credit contains one dash.
+  - path: docs/blog/posts/2026-12-21-three-pillars-of-adaptive-enforcement.md
+    thresholds:
+      max_grade: 12
+      max_ari: 12
+      min_ease: 0
+      min_admonitions: -1
+      max_dash_density: 50
 
   # Blog posts: MIL-STD-38784 level (accessible to broader audience)
   # Note: Blog posts don't need min_ease enforcement (narrative style varies)
