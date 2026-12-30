@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.18.0](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.17.0...1.18.0) (2026-12-30)
+
+
+### New Content
+
+* **blog:** add the Three Pillars of Adaptive Enforcement video post ([#452](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/452)) ([8c0c2ec](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/8c0c2ec36f674baa75737b038779e7bf74bbe518))
+
+
+### Maintenance
+
+* consolidate renovate dependency updates ([#454](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/454)) ([23c5ea3](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/23c5ea3512d2cbc19323963ac21f25a75b25cdc9))
+
 ## [1.17.0](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.16.0...1.17.0) (2026-12-21)
 
 
