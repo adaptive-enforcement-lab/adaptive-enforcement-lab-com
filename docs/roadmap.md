@@ -35,12 +35,12 @@ January to March 2027.
 
 - Your agent needs a gateway.
 - An identity of its own.
-- An access review: the [quarterly access review](glossary/index.md#quarterly-access-review).
+- An access review: the quarterly access review.
 - A break-glass plan.
-- Access that expires: [temporary elevation](glossary/index.md#temporary-elevation).
-- In limbo: lowering standing access, round by round ([the limbo](glossary/index.md#limbo)).
+- Access that expires: temporary elevation.
+- In limbo: lowering standing access, round by round (the limbo).
 - Drift: measure access and alert on it.
-- Through [the funnel](glossary/index.md#funnel).
+- Through the funnel.
 - Access as code.
 
 ---
@@ -60,7 +60,7 @@ Ideas. No date yet.
 
 The last three months, newest first.
 
-- **6 Dec**: [Glossary](glossary/index.md) built from one vocabulary for the site and the talks (release 1.15.0).
+- **6 Dec**: Glossary built from one vocabulary for the site and the talks (release 1.15.0).
 - **5 Dec**: [Privacy policy](privacy.md) and [terms of use](terms.md), first published 1 December.
 - **3 Dec**: Talk video [Your Agent Has Org Admin](blog/posts/2026-12-03-your-agent-has-org-admin.md), with chapters and slides ([YouTube](https://youtu.be/B0sMZkrLlIk)).
 - **1 Dec**: [Lab introduction video](blog/posts/2026-12-01-adaptive-enforcement-lab-introduction.md), and its first Short, [Policies Without Controls Are Wishes](https://www.youtube.com/shorts/RKk3_SINrH0).
