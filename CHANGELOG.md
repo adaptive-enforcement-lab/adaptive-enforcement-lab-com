@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.18.1](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.18.0...1.18.1) (2027-01-01)
+
+
+### Documentation Updates
+
+* **roadmap:** update for January 2027 ([#455](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/455)) ([b3184b2](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/commit/b3184b272c56b32ab77ba5ceae9f45db24f4a26a))
+
 ## [1.18.0](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/compare/1.17.0...1.18.0) (2026-12-30)
 
 
