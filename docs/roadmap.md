@@ -3,7 +3,7 @@ title: Roadmap
 description: >-
   What Adaptive Enforcement Lab is making now, what comes next, and what
   shipped recently: videos, talks, posts and site features.
-date: 2026-12-06
+date: 2027-01-01
 provenance: human
 ---
 
@@ -11,17 +11,16 @@ provenance: human
 
 What the lab is making now, what comes next, and what shipped recently.
 
-**Last updated: 6 December 2026.** Reviewed every month.
+**Last updated: 1 January 2027.** Reviewed every month.
 
 ---
 
 ## Now
 
-December 2026.
+January 2027.
 
-- **Shorts from the talk.** Eight short clips from [Your Agent Has Org Admin](blog/posts/2026-12-03-your-agent-has-org-admin.md), one a day from 4 to 12 December.
-- **Three pillars of adaptive enforcement.** The next video: the foundations of the lab. The script is in review.
-- **Retrospectives are a powerful culture.** A video. The script is being written.
+- **Three Pillars Shorts.** Short clips from [Three Pillars of Adaptive Enforcement](blog/posts/2026-12-21-three-pillars-of-adaptive-enforcement.md), one every two days. Five of eight are out, starting with [The rule everybody walks around](https://youtu.be/J6rDXImsi7Y); the rest follow through 6 January.
+- **Retrospectives are a powerful culture.** The first video of a series on retrospectives, after the foundations video. The script is being written.
 
 ---
 
@@ -29,9 +28,7 @@ December 2026.
 
 January to March 2027.
 
-- **Your agent has an identity crisis.** A talk for SecurityNative Zürich on 28 January 2027, at the call-for-papers stage. It picks up where the last talk ended: agents need an identity of their own.
-
-**Org Admin follow-ups.** A video series that takes one idea from the talk at a time. Topics on the list, order not yet set:
+**Org Admin follow-ups.** A video series that takes one idea from [Your Agent Has Org Admin](blog/posts/2026-12-03-your-agent-has-org-admin.md) at a time. Topics on the list, order not yet set:
 
 - Your agent needs a gateway.
 - An identity of its own.
@@ -49,6 +46,8 @@ January to March 2027.
 
 Ideas. No date yet.
 
+- **Firm yet forgiving: how enforcement adapts.** A foundations video, at the idea stage.
+- **Your agent has an identity crisis.** A talk for SecurityNative Zürich. The organiser moved it into 2027; no date is set and nothing is submitted yet.
 - Call-to-action blocks on the home page: RSS feed, GitHub, newsletter ([#1](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/1)).
 - A resources section ([#4](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/4)).
 - Cross-posting to LinkedIn and Medium ([#31](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/issues/31)).
@@ -60,6 +59,10 @@ Ideas. No date yet.
 
 The last three months, newest first.
 
+- **21 Dec**: Video [Three Pillars of Adaptive Enforcement](blog/posts/2026-12-21-three-pillars-of-adaptive-enforcement.md), with chapters and slides ([YouTube](https://youtu.be/OikaUqC-h1s)).
+  Its terms are in the glossary: [three pillars](glossary/index.md#three-pillars) and the practices (release 1.17.0).
+- **11 Dec**: The [YouTube channel](https://www.youtube.com/@AdaptiveEnforcementLab) linked from the footer, the [connect page](about/connect.md) and every video (release 1.16.0).
+- **4 to 12 Dec**: Nine Shorts from [Your Agent Has Org Admin](blog/posts/2026-12-03-your-agent-has-org-admin.md), one a day.
 - **6 Dec**: [Glossary](glossary/index.md) built from one vocabulary for the site and the talks (release 1.15.0).
 - **5 Dec**: [Privacy policy](privacy.md) and [terms of use](terms.md), first published 1 December.
 - **3 Dec**: Talk video [Your Agent Has Org Admin](blog/posts/2026-12-03-your-agent-has-org-admin.md), with chapters and slides ([YouTube](https://youtu.be/B0sMZkrLlIk)).
@@ -70,10 +73,6 @@ The last three months, newest first.
   [Green Is Not Published](blog/posts/2026-12-01-green-is-not-published.md),
   [A Promotion Is One Line](blog/posts/2026-12-02-a-promotion-is-one-line.md).
 - **26 Nov**: Talk "Your Agent Has Org Admin" given live at SecurityNative Europe in Zürich ([talks](about/operator.md)).
-- **7 to 14 Sep**: Three posts on CI and releases:
-  [A Single Dependency Upgrade Broke Our Entire Release Pipeline](blog/posts/2026-09-07-a-single-dependency-upgrade-broke-our-entire-release-pipeline.md),
-  [From 220 Lines of Debt to a Single CI Template](blog/posts/2026-09-11-from-220-lines-of-debt-to-a-single-ci-template.md),
-  [The 15-Minute Performance Test](blog/posts/2026-09-14-the-15-minute-performance-test.md).
 
 Every site change, release by release: [CHANGELOG](https://github.com/adaptive-enforcement-lab/adaptive-enforcement-lab-com/blob/main/CHANGELOG.md).
 
@@ -83,6 +82,10 @@ Every site change, release by release: [CHANGELOG](https://github.com/adaptive-e
 
 ??? note "Earlier milestones"
 
+    - **September 2026**: Three posts on CI and releases:
+      [A Single Dependency Upgrade Broke Our Entire Release Pipeline](blog/posts/2026-09-07-a-single-dependency-upgrade-broke-our-entire-release-pipeline.md),
+      [From 220 Lines of Debt to a Single CI Template](blog/posts/2026-09-11-from-220-lines-of-debt-to-a-single-ci-template.md),
+      [The 15-Minute Performance Test](blog/posts/2026-09-14-the-15-minute-performance-test.md).
     - **July 2026**: Claude Code skills generated from these docs, in the
       [claude-skills marketplace](https://github.com/adaptive-enforcement-lab/claude-skills).
       Story: [The Docs Nobody Read](blog/posts/2026-07-21-docs-nobody-read.md).
