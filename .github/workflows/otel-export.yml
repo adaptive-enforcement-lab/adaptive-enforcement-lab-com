@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Export Workflow Trace
-        uses: corentinmusard/otel-cicd-action@4826b79d63662fa91657272e7711420cb6aea543 # 4.2.0
+        uses: corentinmusard/otel-cicd-action@600fdb40afdc2422fb18bc151f912627bb023b44 # 4.2.1
         with:
           otlpEndpoint: ${{ secrets.DASH0_OTLP_ENDPOINT }}
           otlpHeaders: ${{ secrets.DASH0_OTLP_HEADERS }}
